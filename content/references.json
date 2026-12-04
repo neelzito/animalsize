@@ -1,0 +1,65 @@
+[
+  {
+    "id": "human",
+    "name": "Human",
+    "shape": "human",
+    "scaleMetric": "height",
+    "heightCm": 175,
+    "lengthCm": 50,
+    "weightKg": 75,
+    "customizable": true,
+    "minHeightCm": 90,
+    "maxHeightCm": 215,
+    "autoRangeCm": [30, 800]
+  },
+  {
+    "id": "sedan",
+    "name": "Standard Car",
+    "shape": "car",
+    "scaleMetric": "length",
+    "heightCm": 145,
+    "lengthCm": 460,
+    "weightKg": 1600,
+    "autoRangeCm": [180, 1400]
+  },
+  {
+    "id": "school-bus",
+    "name": "School Bus",
+    "shape": "bus",
+    "scaleMetric": "length",
+    "heightCm": 320,
+    "lengthCm": 1200,
+    "weightKg": 11500,
+    "autoRangeCm": [500, 4000]
+  },
+  {
+    "id": "doorway",
+    "name": "Doorway",
+    "shape": "doorway",
+    "scaleMetric": "height",
+    "heightCm": 205,
+    "lengthCm": 90,
+    "weightKg": null,
+    "autoRangeCm": [50, 450]
+  },
+  {
+    "id": "basketball",
+    "name": "Basketball",
+    "shape": "ball",
+    "scaleMetric": "height",
+    "heightCm": 24,
+    "lengthCm": 24,
+    "weightKg": 0.62,
+    "autoRangeCm": [5, 100]
+  },
+  {
+    "id": "human-hand",
+    "name": "Human Hand",
+    "shape": "hand",
+    "scaleMetric": "height",
+    "heightCm": 19,
+    "lengthCm": 10,
+    "weightKg": null,
+    "autoRangeCm": [1, 45]
+  }
+]

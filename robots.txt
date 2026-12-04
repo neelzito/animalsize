@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://animalsize.com/sitemap.xml

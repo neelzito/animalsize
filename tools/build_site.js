@@ -1,0 +1,596 @@
+#!/usr/bin/env node
+/**
+ * Static site generator for animalsize.com
+ * Reads content/animals.json, content/references.json, content/comparisons.json, content/site.json
+ * and generates:
+ *   - js/animals-data.js
+ *   - animals/index.html & animals/<id>/index.html
+ *   - compare/index.html & compare/<a-vs-b>/index.html
+ *   - speed/index.html
+ *   - sitemap.xml & robots.txt
+ */
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+
+const site = readJson("content/site.json");
+const animals = readJson("content/animals.json");
+const references = readJson("content/references.json");
+const comparisons = readJson("content/comparisons.json");
+const photos = fs.existsSync(path.join(ROOT, "content/photos.json")) ? readJson("content/photos.json") : {};
+
+function readAnimalMd(id) {
+  const fp = path.join(ROOT, "content", "animals", `${id}.md`);
+  if (!fs.existsSync(fp)) return "";
+  const raw = fs.readFileSync(fp, "utf8").trim();
+  if (!raw) return "";
+  return raw
+    .split(/\n\s*\n/)
+    .map((para) => {
+      const html = esc(para.trim()).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return `<p style="margin:0 0 10px;color:var(--ink-2);">${html}</p>`;
+    })
+    .join("");
+}
+
+function analyticsTag() {
+  const a = site.analytics || {};
+  if (!a.provider || !a.id) return "";
+  if (a.provider === "cloudflare") {
+    return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(a.id)}"}'></script>`;
+  }
+  if (a.provider === "plausible") {
+    return `<script defer data-domain="${esc(a.id)}" src="https://plausible.io/js/script.js"></script>`;
+  }
+  if (a.provider === "goatcounter") {
+    return `<script data-goatcounter="https://${esc(a.id)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`;
+  }
+  return "";
+}
+const R = require(path.join(ROOT, "js/animal-renderer.js")) || globalThis.AnimalRenderer;
+
+// Load AnimalRenderer cleanly in Node
+if (!globalThis.AnimalRenderer) {
+  require(path.join(ROOT, "js/animal-renderer.js"));
+}
+const Renderer = globalThis.AnimalRenderer;
+
+const BY_ID = Object.fromEntries(animals.map((a) => [a.id, a]));
+
+function ensureDir(dir) {
+  fs.mkdirSync(dir, { recursive: true });
+}
+
+function writeOut(rel, content) {
+  const full = path.join(ROOT, rel);
+  ensureDir(path.dirname(full));
+  fs.writeFileSync(full, content, "utf8");
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function mid(pair) {
+  return pair ? (pair[0] + pair[1]) / 2 : null;
+}
+
+function fmtLen(cm) {
+  if (cm == null) return "—";
+  if (cm >= 200) return `${(cm / 100).toFixed(2).replace(/\.00$/, "")} m`;
+  if (cm < 10) return `${cm.toFixed(1)} cm`;
+  return `${Math.round(cm)} cm`;
+}
+
+function fmtRangeLen(pair) {
+  if (!pair) return "—";
+  if (pair[1] >= 200) return `${(pair[0] / 100).toFixed(1)}–${(pair[1] / 100).toFixed(1)} m`;
+  if (pair[1] < 10) return `${pair[0]}–${pair[1]} cm`;
+  return `${Math.round(pair[0])}–${Math.round(pair[1])} cm`;
+}
+
+function fmtRangeKg(pair) {
+  if (!pair) return "—";
+  if (pair[1] >= 1000) return `${(pair[0] / 1000).toFixed(1)}–${(pair[1] / 1000).toFixed(1)} t`;
+  if (pair[1] < 0.1) return `${Math.round(pair[0] * 1000)}–${Math.round(pair[1] * 1000)} g`;
+  return `${pair[0].toLocaleString()}–${pair[1].toLocaleString()} kg`;
+}
+
+function primaryCm(a) {
+  const p = a.postures.default;
+  const obj = a.size[p.scaleMetric] || a.size.shoulderHeight || a.size.totalHeight || a.size.length || a.size.wingspan;
+  return mid(obj && (obj.m || obj.f)) || 100;
+}
+
+function weightMidKg(a) {
+  const w = a.size.weight;
+  return mid(w && (w.m || w.f)) || 0;
+}
+
+function scaleCompareSvg(items) {
+  // items: [{ name, shape, scaleMetric, valueCm, color, opacity }]
+  const W = 760, H = 260, padL = 24, padR = 24, padT = 20, padB = 42;
+  const groundY = H - padB;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const dims = items.map((it) => ({
+    ...it,
+    ...Renderer.dimensionsCm(it.shape, it.scaleMetric, it.valueCm)
+  }));
+
+  const maxH = Math.max(...dims.map((d) => d.hCm));
+  const gapCm = Math.max(maxH * 0.15, 14);
+  const totalW = dims.reduce((acc, d) => acc + d.wCm, 0) + gapCm * Math.max(0, dims.length - 1);
+  const scale = Math.min(plotH / (maxH * 1.08), plotW / (totalW * 1.02));
+  let x = padL + Math.max(0, (plotW - totalW * scale) / 2);
+
+  let body = `<line x1="${padL}" y1="${groundY}" x2="${W - padR}" y2="${groundY}" stroke="var(--ink-3)" stroke-width="1.2"/>`;
+  for (const d of dims) {
+    const s = Renderer.getShape(d.shape);
+    const drawW = Math.max(d.wCm * scale, 3);
+    const drawH = Math.max(d.hCm * scale, 3);
+    const y = groundY - drawH;
+    body += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(drawW / s.vb[0]).toFixed(4)},${(drawH / s.vb[1]).toFixed(4)})"><path d="${s.d}" fill="${d.color}" fill-opacity="${d.opacity ?? 0.9}" fill-rule="evenodd"/></g>`;
+    const cx = x + drawW / 2;
+    body += `<text x="${cx.toFixed(1)}" y="${groundY + 17}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">${esc(d.name)}</text>`;
+    body += `<text x="${cx.toFixed(1)}" y="${groundY + 32}" text-anchor="middle" fill="var(--ink-3)" font-size="11">${esc(fmtLen(d.valueCm))}</text>`;
+    x += d.wCm * scale + gapCm * scale;
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="To-scale silhouette comparison">${body}</svg>`;
+}
+
+function layout({ title, description, canonicalPath, depth, bodyHtml, extraScripts = "", ogImage = "", ldJson = null }) {
+  const root = "../".repeat(depth);
+  const canonical = `${site.domain}${canonicalPath}`;
+  const ogImgTag = ogImage
+    ? `<meta property="og:image" content="${esc(`${site.domain}/${ogImage}`)}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`
+    : "";
+  const ldTag = ldJson ? `<script type="application/ld+json">${JSON.stringify(ldJson)}</script>` : "";
+  return `<!doctype html>
+<html lang="en" data-root="${root}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${esc(site.name)}" />
+  <meta property="og:url" content="${esc(canonical)}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  ${ogImgTag}
+  <meta name="twitter:card" content="summary_large_image" />
+  ${ldTag}
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#131512" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="${root}css/styles.css" />
+  <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  ${analyticsTag()}
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="${root}index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16v2H4v-2Zm2-3h3V9H6v6Zm4.5 0h3V5h-3v10Zm4.5 0h3v-4h-3v4Z"/></svg>
+        Animal Size
+      </a>
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="nav-search" type="search" placeholder="Jump to animal…" autocomplete="off" />
+        <ul id="nav-results" class="quick-results" role="listbox" hidden></ul>
+      </div>
+      <nav class="topnav" aria-label="Main">
+        <a href="${root}animals/index.html">Animals</a>
+        <a href="${root}compare/index.html">Matchups</a>
+        <a href="${root}speed/index.html">Speed Race</a>
+        <a class="nav-cta" href="${root}index.html">Size Tool</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+      </nav>
+    </div>
+  </header>
+  ${bodyHtml}
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>© 2026 ${esc(site.publisher)} · <strong>animalsize.com</strong></span>
+      <div class="footer-links">
+        <a href="${root}animals/index.html">All Animals</a>
+        <a href="${root}compare/index.html">Popular Matchups</a>
+        <a href="${root}speed/index.html">Speed Race</a>
+        <a href="${esc(site.sisterSite.url)}" target="_blank" rel="noopener">${esc(site.sisterSite.name)} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script src="${root}js/animals-data.js"></script>
+  <script src="${root}js/animal-renderer.js"></script>
+  <script src="${root}js/site.js"></script>
+  ${extraScripts}
+</body>
+</html>`;
+}
+
+// 1. Write browser data bundle
+writeOut(
+  "js/animals-data.js",
+  `/* Auto-generated by tools/build_site.js — do not edit by hand. */\nwindow.ANIMALS_DATA = ${JSON.stringify({ animals, references, comparisons })};\n`
+);
+
+const sitemapUrls = [`${site.domain}/`, `${site.domain}/animals/`, `${site.domain}/compare/`, `${site.domain}/speed/`];
+
+// 2. Build /animals/ index
+const groups = [...new Set(animals.map((a) => a.groupLabel))];
+const animalsIndexBody = `
+  <header class="site-header"><div class="wrap">
+    <h1>All Animals (${animals.length})</h1>
+    <p class="lede">Browse every wild and prehistoric animal in the Animal Size catalog. Click any species for to-scale silhouettes, speed, weight, and matchups.</p>
+  </div></header>
+  <main class="wrap">
+    <div class="filter-pills" id="group-filters">
+      <button type="button" data-g="all" aria-pressed="true">All (${animals.length})</button>
+      ${groups.map((g) => `<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("")}
+    </div>
+    <div class="grid-cards" id="animals-grid">
+      ${animals.map((a) => `
+        <a class="animal-card" data-group="${esc(a.groupLabel)}" href="${a.id}/index.html">
+          <div class="thumb">${Renderer.renderSvg(a.shape, a.extinct ? "var(--extinct)" : "var(--accent)")}</div>
+          <h3>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h3>
+          <div class="meta">${esc(a.groupLabel)} · ${fmtLen(primaryCm(a))} · ${a.speed ? `${a.speed.topKmh} km/h` : ""}</div>
+        </a>
+      `).join("")}
+    </div>
+  </main>
+  <script>
+    (function(){
+      var bar = document.getElementById("group-filters");
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#animals-grid .animal-card"));
+      bar.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-g]");
+        if(!b) return;
+        var g = b.dataset.g;
+        Array.prototype.forEach.call(bar.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+        cards.forEach(function(c){ c.style.display = (g === "all" || c.dataset.group === g) ? "" : "none"; });
+      });
+    })();
+  </script>
+`;
+writeOut("animals/index.html", layout({
+  title: `All Animals (${animals.length}) — Animal Size Comparison`,
+  description: `Browse ${animals.length} wild and prehistoric animals with verified sizes, weights, and speeds.`,
+  canonicalPath: "/animals/",
+  depth: 1,
+  bodyHtml: animalsIndexBody
+}));
+
+// 3. Build individual /animals/<id>/index.html pages
+for (const a of animals) {
+  sitemapUrls.push(`${site.domain}/animals/${a.id}/`);
+  const p = a.postures.default;
+  const valCm = primaryCm(a);
+  const svg = scaleCompareSvg([
+    { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, color: "var(--ink-3)", opacity: 0.35 },
+    { name: a.name, shape: p.shape, scaleMetric: p.scaleMetric, valueCm: valCm, color: a.extinct ? "var(--extinct)" : "var(--accent)", opacity: 0.92 }
+  ]);
+
+  const relatedMatchups = comparisons.filter((c) => c.a === a.id || c.b === a.id);
+  const photo = photos[a.id];
+  const aboutHtml = readAnimalMd(a.id);
+  const faqItems = [
+    {
+      q: `How big is a ${a.name} compared to a human?`,
+      a: `An average adult male ${a.name} measures around ${fmtLen(valCm)} (${a.postures.default.scaleMetric}) and weighs ${fmtRangeKg(a.size.weight.m)}, compared to a 175 cm, 75 kg human.`
+    },
+    ...(a.speed ? [{
+      q: `How fast can a ${a.name} move?`,
+      a: `A ${a.name} reaches a top ${a.speed.domain} speed of about ${a.speed.topKmh} km/h (${Math.round(a.speed.topKmh / 1.609344)} mph)${a.speed.est ? " (estimated)" : ""}.`
+    }] : []),
+    {
+      q: `How long does a ${a.name} live?`,
+      a: a.extras && a.extras.lifespan ? `Typical lifespan is ${a.extras.lifespan[0]}–${a.extras.lifespan[1]} years.` : `Lifespan varies by habitat and population.`
+    }
+  ];
+
+  const ldJson = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Animal Size", "item": `${site.domain}/` },
+          { "@type": "ListItem", "position": 2, "name": "Animals", "item": `${site.domain}/animals/` },
+          { "@type": "ListItem", "position": 3, "name": a.name, "item": `${site.domain}/animals/${a.id}/` }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqItems.map((f) => ({
+          "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      }
+    ]
+  };
+
+  const bodyHtml = `
+    <header class="site-header"><div class="wrap">
+      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../index.html">Animals</a> · ${esc(a.groupLabel)} · <em>${esc(a.latin)}</em></div>
+      <h1>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h1>
+      <p class="lede">${esc(a.region)}${a.size.record && a.size.record.note ? " — " + esc(a.size.record.note) : ""}</p>
+    </div></header>
+    <main class="wrap">
+      <section class="stage-card">
+        <div class="stage-meta">
+          <span><strong>${esc(a.name)}</strong> next to a 175 cm human (to scale)</span>
+          <a class="btn" href="../../index.html?a=${a.id}">Open in Size Tool →</a>
+        </div>
+        ${svg}
+      </section>
+
+      <div class="facts-grid">
+        ${a.size.shoulderHeight ? `<div class="fact-tile"><div class="k">Shoulder height (♂)</div><div class="v">${fmtRangeLen(a.size.shoulderHeight.m)}</div></div>` : ""}
+        ${a.size.totalHeight ? `<div class="fact-tile"><div class="k">Total height (♂)</div><div class="v">${fmtRangeLen(a.size.totalHeight.m)}</div></div>` : ""}
+        ${a.size.standingHeight ? `<div class="fact-tile"><div class="k">Standing upright (♂)</div><div class="v">${fmtRangeLen(a.size.standingHeight.m)}</div></div>` : ""}
+        ${a.size.length ? `<div class="fact-tile"><div class="k">Body length (♂)</div><div class="v">${fmtRangeLen(a.size.length.m)}</div></div>` : ""}
+        ${a.size.wingspan ? `<div class="fact-tile"><div class="k">Wingspan (♂)</div><div class="v">${fmtRangeLen(a.size.wingspan.m)}</div></div>` : ""}
+        <div class="fact-tile"><div class="k">Weight (♂)</div><div class="v">${fmtRangeKg(a.size.weight.m)}</div></div>
+        ${a.speed ? `<div class="fact-tile"><div class="k">Top speed (${esc(a.speed.domain)})</div><div class="v">${a.speed.topKmh} km/h${a.speed.est ? " (est.)" : ""}</div></div>` : ""}
+        ${a.extras && a.extras.bitePsi ? `<div class="fact-tile"><div class="k">Bite force</div><div class="v">${a.extras.bitePsi.toLocaleString()} PSI</div></div>` : ""}
+        ${a.extras && a.extras.lifespan ? `<div class="fact-tile"><div class="k">Lifespan</div><div class="v">${a.extras.lifespan[0]}–${a.extras.lifespan[1]} yr</div></div>` : ""}
+      </div>
+
+      ${photo ? `<section class="card"><figure style="margin:0;"><img src="../../${esc(photo.file)}" alt="${esc(a.name)}" style="max-width:100%;max-height:360px;border-radius:10px;display:block;" loading="lazy"/><figcaption class="muted" style="font-size:12px;margin-top:8px;">Photo: ${esc(photo.artist)} (<a href="${esc(photo.url)}" target="_blank" rel="noopener">${esc(photo.license)}</a>)</figcaption></figure></section>` : ""}
+
+      ${aboutHtml ? `<section class="card"><h2>About the ${esc(a.name)}</h2>${aboutHtml}</section>` : ""}
+
+      ${a.speed && a.speed.note ? `<section class="card"><h2>Speed &amp; Movement</h2><p style="margin:0;color:var(--ink-2);">${esc(a.speed.note)} <a href="../../speed/index.html">Test in the Speed Race Simulator →</a></p></section>` : ""}
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        ${faqItems.map((f, i) => `<details${i === 0 ? " open" : ""} style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:600;">${esc(f.q)}</summary><p class="muted" style="margin:5px 0 0;font-weight:400;">${esc(f.a)}</p></details>`).join("")}
+      </section>
+
+      ${relatedMatchups.length ? `
+        <section class="card">
+          <h2>Popular ${esc(a.name)} Comparisons</h2>
+          <div class="grid-cards">
+            ${relatedMatchups.map((m) => {
+              const other = BY_ID[m.a === a.id ? m.b : m.a];
+              if (!other) return "";
+              const slug = `${m.a}-vs-${m.b}`;
+              return `<a class="animal-card" href="../../compare/${slug}/index.html"><h3>${esc(a.name)} vs. ${esc(other.name)}</h3><div class="meta">Side-by-side scale &amp; stats →</div></a>`;
+            }).join("")}
+          </div>
+        </section>
+      ` : ""}
+    </main>
+  `;
+  writeOut(`animals/${a.id}/index.html`, layout({
+    title: `How Big Is a ${a.name}? Size, Weight & Speed — Animal Size`,
+    description: `${a.name} size compared to a human, plus typical male and female weight, length, and top speed.`,
+    canonicalPath: `/animals/${a.id}/`,
+    depth: 2,
+    ogImage: `img/og/animal-${a.id}.png`,
+    ldJson,
+    bodyHtml
+  }));
+}
+
+// 4. Build /compare/ index and individual matchup pages
+const validComparisons = comparisons.filter((c) => BY_ID[c.a] && BY_ID[c.b]);
+
+writeOut("compare/index.html", layout({
+  title: "Animal Size Matchups — Side-by-Side Comparisons",
+  description: "Explore popular animal size comparisons drawn to scale: Polar Bear vs Grizzly, Orca vs Great White Shark, T. rex vs Elephant, and more.",
+  canonicalPath: "/compare/",
+  depth: 1,
+  bodyHtml: `
+    <header class="site-header"><div class="wrap">
+      <h1>Popular Animal Size Matchups</h1>
+      <p class="lede">Head-to-head size, weight, and speed comparisons drawn strictly to scale.</p>
+    </div></header>
+    <main class="wrap">
+      <div class="grid-cards">
+        ${validComparisons.map((c) => {
+          const A = BY_ID[c.a], B = BY_ID[c.b];
+          const slug = `${c.a}-vs-${c.b}`;
+          return `<a class="animal-card" href="${slug}/index.html">
+            <div class="meta">${esc(c.tag || "Comparison")}</div>
+            <h3>${esc(A.name)} vs. ${esc(B.name)}</h3>
+            <div class="meta">${fmtLen(primaryCm(A))} vs. ${fmtLen(primaryCm(B))}</div>
+          </a>`;
+        }).join("")}
+      </div>
+    </main>
+  `
+}));
+
+for (const c of validComparisons) {
+  const A = BY_ID[c.a], B = BY_ID[c.b];
+  const slug = `${c.a}-vs-${c.b}`;
+  sitemapUrls.push(`${site.domain}/compare/${slug}/`);
+
+  const svg = scaleCompareSvg([
+    { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, color: "var(--ink-3)", opacity: 0.32 },
+    { name: A.name, shape: A.postures.default.shape, scaleMetric: A.postures.default.scaleMetric, valueCm: primaryCm(A), color: "#266b4e", opacity: 0.92 },
+    { name: B.name, shape: B.postures.default.shape, scaleMetric: B.postures.default.scaleMetric, valueCm: primaryCm(B), color: "#2b6cb0", opacity: 0.92 }
+  ]);
+
+  const wA = weightMidKg(A), wB = weightMidKg(B);
+  const heavier = wA >= wB ? A : B;
+  const lighter = wA >= wB ? B : A;
+  const weightRatio = lighter && weightMidKg(lighter) > 0 ? (weightMidKg(heavier) / weightMidKg(lighter)).toFixed(1) : null;
+
+  const faster = (A.speed && B.speed) ? (A.speed.topKmh >= B.speed.topKmh ? A : B) : null;
+  const cmpFaq = [
+    {
+      q: `Which is heavier, a ${A.name} or a ${B.name}?`,
+      a: weightRatio ? `The ${heavier.name} is heavier on average — roughly ${weightRatio}× the mass of the ${lighter.name} (${fmtRangeKg(heavier.size.weight.m)} vs. ${fmtRangeKg(lighter.size.weight.m)} for adult males).` : `See the weight table above for full male and female ranges.`
+    },
+    ...(faster ? [{
+      q: `Which is faster, a ${A.name} or a ${B.name}?`,
+      a: `The ${faster.name} has the higher top speed at ${faster.speed.topKmh} km/h, compared to ${(faster === A ? B : A).speed.topKmh} km/h for the ${(faster === A ? B : A).name}.`
+    }] : [])
+  ];
+  const cmpLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Animal Size", "item": `${site.domain}/` },
+          { "@type": "ListItem", "position": 2, "name": "Matchups", "item": `${site.domain}/compare/` },
+          { "@type": "ListItem", "position": 3, "name": `${A.name} vs. ${B.name}`, "item": `${site.domain}/compare/${slug}/` }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": cmpFaq.map((f) => ({
+          "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
+      }
+    ]
+  };
+
+  writeOut(`compare/${slug}/index.html`, layout({
+    title: `${A.name} vs. ${B.name} Size Comparison — Animal Size`,
+    description: `Compare ${A.name} and ${B.name} side by side, drawn to scale next to a human, with weight, length, and top speed.`,
+    canonicalPath: `/compare/${slug}/`,
+    depth: 2,
+    ogImage: `img/og/compare-${slug}.png`,
+    ldJson: cmpLd,
+    bodyHtml: `
+      <header class="site-header"><div class="wrap">
+        <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../index.html">Matchups</a> · ${esc(c.tag || "Comparison")}</div>
+        <h1>${esc(A.name)} vs. ${esc(B.name)}</h1>
+        <p class="lede">${weightRatio ? `By typical adult male mass, the ${esc(heavier.name)} is roughly ${weightRatio}× heavier than the ${esc(lighter.name)}.` : `Side-by-side scale comparison of ${esc(A.name)} and ${esc(B.name)}.`}</p>
+      </div></header>
+      <main class="wrap">
+        <section class="stage-card">
+          <div class="stage-meta">
+            <span>Drawn to scale next to a 175 cm human</span>
+            <a class="btn" href="../../index.html?a=${A.id},${B.id}">Customize in Size Tool →</a>
+          </div>
+          ${svg}
+        </section>
+        <section class="card">
+          <h2>Key Numbers Side by Side</h2>
+          <div class="table-wrap">
+            <table class="specs">
+              <thead><tr><th>Metric</th><th><a href="../../animals/${A.id}/index.html">${esc(A.name)}</a></th><th><a href="../../animals/${B.id}/index.html">${esc(B.name)}</a></th></tr></thead>
+              <tbody>
+                <tr><td>Primary size (♂)</td><td class="num-col">${fmtLen(primaryCm(A))}</td><td class="num-col">${fmtLen(primaryCm(B))}</td></tr>
+                <tr><td>Body length (♂)</td><td class="num-col">${fmtRangeLen(A.size.length && A.size.length.m)}</td><td class="num-col">${fmtRangeLen(B.size.length && B.size.length.m)}</td></tr>
+                <tr><td>Weight (♂)</td><td class="num-col">${fmtRangeKg(A.size.weight && A.size.weight.m)}</td><td class="num-col">${fmtRangeKg(B.size.weight && B.size.weight.m)}</td></tr>
+                <tr><td>Weight (♀)</td><td class="num-col">${fmtRangeKg(A.size.weight && A.size.weight.f)}</td><td class="num-col">${fmtRangeKg(B.size.weight && B.size.weight.f)}</td></tr>
+                <tr><td>Top speed</td><td class="num-col">${A.speed ? `${A.speed.topKmh} km/h` : "—"}</td><td class="num-col">${B.speed ? `${B.speed.topKmh} km/h` : "—"}</td></tr>
+                <tr><td>Bite force</td><td class="num-col">${A.extras && A.extras.bitePsi ? `${A.extras.bitePsi.toLocaleString()} PSI` : "—"}</td><td class="num-col">${B.extras && B.extras.bitePsi ? `${B.extras.bitePsi.toLocaleString()} PSI` : "—"}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Quick Answers</h2>
+          ${cmpFaq.map((f, i) => `<details${i === 0 ? " open" : ""} style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:600;">${esc(f.q)}</summary><p class="muted" style="margin:5px 0 0;font-weight:400;">${esc(f.a)}</p></details>`).join("")}
+        </section>
+      </main>
+    `
+  }));
+}
+
+// 5. Build /speed/index.html
+const fastestByDomain = (dom) => animals
+  .filter((a) => a.speed && a.speed.domain === dom)
+  .sort((a, b) => b.speed.topKmh - a.speed.topKmh)
+  .slice(0, 8);
+
+const speedTableRows = (list) => list.map((a, i) => `
+  <tr>
+    <td class="num-col">${i + 1}</td>
+    <td><a href="../animals/${a.id}/index.html"><strong>${esc(a.name)}</strong></a></td>
+    <td class="num-col">${a.speed.topKmh} km/h (${Math.round(a.speed.topKmh / 1.609344)} mph)${a.speed.est ? " est." : ""}</td>
+    <td class="num-col">${a.speed.sustainedKmh ? `${a.speed.sustainedKmh} km/h` : "—"}</td>
+  </tr>
+`).join("");
+
+writeOut("speed/index.html", layout({
+  title: "Animal Speed Race Simulator: Land, Air & Water — Animal Size",
+  description: "Race wild animals side by side across Land, Air, and Water. Compare 100 m burst speed, 1 km endurance, and relative body-lengths-per-second speed against Usain Bolt.",
+  canonicalPath: "/speed/",
+  depth: 1,
+  bodyHtml: `
+    <header class="site-header"><div class="wrap">
+      <h1>Animal Speed Race Simulator</h1>
+      <p class="lede">Pick up to 5 animals across Land, Air, or Water and watch them race in real time — or switch to Endurance and Body-Lengths/sec modes.</p>
+    </div></header>
+    <main class="wrap">
+      <section class="panel">
+        <div class="presets" id="race-presets" style="margin-bottom:14px;"></div>
+        <div class="race-controls">
+          <div class="control">
+            <span class="control-label">Domain</span>
+            <div class="seg" id="race-domain" role="group">
+              <button type="button" data-v="land" aria-pressed="true">Land</button>
+              <button type="button" data-v="air" aria-pressed="false">Air</button>
+              <button type="button" data-v="water" aria-pressed="false">Water</button>
+              <button type="button" data-v="all" aria-pressed="false">All-Terrain</button>
+            </div>
+          </div>
+          <div class="control">
+            <span class="control-label">Race Mode</span>
+            <div class="seg" id="race-mode" role="group">
+              <button type="button" data-v="burst" aria-pressed="true">100 m Burst</button>
+              <button type="button" data-v="endurance" aria-pressed="false">1 km Endurance</button>
+              <button type="button" data-v="relative" aria-pressed="false">Body Lengths / s</button>
+            </div>
+          </div>
+          <div class="control">
+            <span class="control-label">Units</span>
+            <div class="seg" id="race-units" role="group">
+              <button type="button" data-v="metric" aria-pressed="true">km/h</button>
+              <button type="button" data-v="imperial" aria-pressed="false">mph</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="race-selects" id="race-selects"></div>
+        <div class="race-bench" id="race-bench"></div>
+
+        <div class="race-bar">
+          <button type="button" class="btn" id="race-go">Start Race</button>
+          <button type="button" class="btn-ghost" id="race-reset">Reset</button>
+          <span class="race-clock" id="race-clock">0.00 s</span>
+          <span class="muted" id="race-sub" style="font-size:13.5px;"></span>
+        </div>
+
+        <ul class="lanes" id="race-lanes"></ul>
+        <div class="race-result" id="race-result"></div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+        <section class="card">
+          <h2>Fastest Land Animals</h2>
+          <div class="table-wrap"><table class="specs"><thead><tr><th>#</th><th>Animal</th><th>Top Speed</th><th>Sustained</th></tr></thead><tbody>${speedTableRows(fastestByDomain("land"))}</tbody></table></div>
+        </section>
+        <section class="card">
+          <h2>Fastest in Air &amp; Water</h2>
+          <div class="table-wrap"><table class="specs"><thead><tr><th>#</th><th>Animal</th><th>Top Speed</th><th>Sustained</th></tr></thead><tbody>${speedTableRows([...fastestByDomain("air").slice(0, 4), ...fastestByDomain("water").slice(0, 4)])}</tbody></table></div>
+        </section>
+      </div>
+    </main>
+  `,
+  extraScripts: `<script src="../js/race.js"></script>`
+}));
+
+// 6. Sitemap & robots.txt
+writeOut(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`
+);
+writeOut("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
+
+console.log(`Built animalsize.com: ${animals.length} animal pages, ${validComparisons.length} comparison pages, speed race, sitemap (${sitemapUrls.length} URLs).`);

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animal Size Comparison: Compare Wild &amp; Prehistoric Animals to Scale</title>
+  <meta name="description" content="Compare animal sizes side by side, drawn to scale. Compare bears, big cats, sharks, whales, birds by wingspan, and prehistoric giants next to a human, car, or school bus." />
+  <link rel="canonical" href="https://animalsize.com/" />
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#131512" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Animal Size" />
+  <meta property="og:url" content="https://animalsize.com/" />
+  <meta property="og:title" content="Animal Size Comparison: Compare Wild &amp; Prehistoric Animals to Scale" />
+  <meta property="og:description" content="Compare 100+ wild and prehistoric animals side by side, drawn to scale next to a human, car, or school bus." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://animalsize.com/#website","name":"Animal Size","url":"https://animalsize.com/"},{"@type":"WebApplication","name":"Animal Size Comparison","url":"https://animalsize.com/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare wild and prehistoric animal sizes, weights, and speeds side by side, drawn to scale."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are animal sizes scaled on Animal Size?","acceptedAnswer":{"@type":"Answer","text":"Each animal is scaled by its primary anatomical axis: shoulder height for quadrupeds (bears, big cats, elephants), total height for upright species (giraffes, ostriches, humans), body length for marine and crawling species (whales, sharks, crocodiles, snakes), and wingspan for soaring birds."}},{"@type":"Question","name":"What is the difference between Typical, Large adult, and Record sizes?","acceptedAnswer":{"@type":"Answer","text":"Typical shows the midpoint of normal adult measurements, Large adult shows the upper end of the typical range, and Record shows verified scientific maximums where documented."}},{"@type":"Question","name":"Which animal is the fastest on Earth?","acceptedAnswer":{"@type":"Answer","text":"In the air, the Peregrine Falcon reaches over 320 km/h in a hunting dive. On land, the Cheetah holds the fastest measured sprint at 104 km/h, while the Pronghorn and Ostrich dominate sustained endurance speeds."}}]}]}</script>
+  <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16v2H4v-2Zm2-3h3V9H6v6Zm4.5 0h3V5h-3v10Zm4.5 0h3v-4h-3v4Z"/></svg>
+        Animal Size
+      </a>
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="nav-search" type="search" placeholder="Jump to animal…" autocomplete="off" />
+        <ul id="nav-results" class="quick-results" role="listbox" hidden></ul>
+      </div>
+      <nav class="topnav" aria-label="Main">
+        <a href="animals/index.html">Animals</a>
+        <a href="compare/index.html">Matchups</a>
+        <a href="speed/index.html">Speed Race</a>
+        <a class="nav-cta" href="index.html">Size Tool</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Animal Size Comparison</h1>
+      <p class="lede">Put up to 8 wild or prehistoric animals side by side, drawn to scale. Toggle standing postures, wingspans, verified records, and real-world reference objects.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-label="Comparison controls">
+      <div class="add-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+          <input id="quick-search" type="search" placeholder="Add an animal… (e.g. Grizzly, Blue Whale, T. rex, Bald Eagle)" autocomplete="off" />
+          <ul id="quick-results" class="quick-results" role="listbox" hidden></ul>
+        </div>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <ul id="chips" class="chips" aria-label="Selected animals"></ul>
+
+      <div class="controls">
+        <div class="control">
+          <span class="control-label">Sex</span>
+          <div class="seg" id="sex-seg" role="group">
+            <button type="button" data-v="m" aria-pressed="true">♂ Male</button>
+            <button type="button" data-v="f" aria-pressed="false">♀ Female</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label">Size basis</span>
+          <div class="seg" id="basis-seg" role="group">
+            <button type="button" data-v="avg" aria-pressed="true">Typical</button>
+            <button type="button" data-v="max" aria-pressed="false">Large adult</button>
+            <button type="button" data-v="record" aria-pressed="false">Record</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label">Units</span>
+          <div class="seg" id="units-seg" role="group">
+            <button type="button" data-v="metric" aria-pressed="true">m · cm · kg</button>
+            <button type="button" data-v="imperial" aria-pressed="false">ft · in · lb</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label">Reference object</span>
+          <div class="ref-ctl">
+            <select id="ref-select" aria-label="Reference object"></select>
+            <span id="human-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;">
+              <input type="range" id="human-h" min="90" max="215" value="175" step="1" aria-label="Human height" />
+              <output id="human-h-out">175 cm</output>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-card" aria-label="To-scale comparison stage">
+      <div class="stage-meta">
+        <span id="stage-summary">Drawn strictly to scale</span>
+        <button type="button" id="copy-link" class="btn-ghost">Copy comparison link</button>
+      </div>
+      <div class="stage-wrap">
+        <svg id="stage-svg" viewBox="0 0 1100 420" role="img" aria-label="Animal size comparison diagram"></svg>
+      </div>
+      <div class="stage-legend" id="stage-legend"></div>
+    </section>
+
+    <section class="card" id="ratio-section" aria-label="Weight equivalents">
+      <div class="card-head">
+        <h2>Weight &amp; Mass Equivalents</h2>
+        <span class="muted" style="font-size:13px;">How many of each equal the heaviest animal in your lineup</span>
+      </div>
+      <div class="ratio-grid" id="ratio-grid"></div>
+    </section>
+
+    <section class="card" aria-label="Detailed comparison table">
+      <div class="card-head">
+        <h2>Side-by-Side Specs</h2>
+        <a href="speed/index.html" style="font-size:13.5px;font-weight:600;">Race these animals in Speed Simulator →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="specs">
+          <thead>
+            <tr>
+              <th>Animal</th>
+              <th>Scaled By</th>
+              <th>Length</th>
+              <th>Weight</th>
+              <th>Top Speed</th>
+              <th>Bite Force</th>
+              <th>Lifespan</th>
+            </tr>
+          </thead>
+          <tbody id="specs-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" aria-label="Frequently asked questions">
+      <h2>Frequently Asked Questions</h2>
+      <details open style="margin-bottom:10px;">
+        <summary style="cursor:pointer;font-weight:600;">How are different animals scaled accurately next to each other?</summary>
+        <p class="muted" style="margin:6px 0 0;font-weight:400;">Quadrupeds (bears, big cats, elephants) are scaled by shoulder height; tall species (giraffes, ostriches) by total height; whales, sharks, crocodiles, and snakes by body length; and raptors/seabirds by wingspan or perched height. You can switch postures directly on any animal chip.</p>
+      </details>
+      <details style="margin-bottom:10px;">
+        <summary style="cursor:pointer;font-weight:600;">Why separate Typical, Large adult, and Record sizes?</summary>
+        <p class="muted" style="margin:6px 0 0;font-weight:400;">Online animal charts often mix average adults with one-off record giants. Defaulting to typical adult ranges keeps everyday comparisons honest, while Record mode lets you inspect verified maximums.</p>
+      </details>
+      <details>
+        <summary style="cursor:pointer;font-weight:600;">Where can I compare individual dog breeds?</summary>
+        <p class="muted" style="margin:6px 0 0;font-weight:400;">We include the Great Dane, Greyhound, and Northwestern Wolf as benchmarks here. For 250+ dog breeds side by side, visit our sister site <a href="https://dogsizecomparison.com" target="_blank" rel="noopener">dogsizecomparison.com ↗</a>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>© 2026 MILIVON · <strong>animalsize.com</strong></span>
+      <div class="footer-links">
+        <a href="animals/index.html">All Animals</a>
+        <a href="compare/index.html">Popular Matchups</a>
+        <a href="speed/index.html">Speed Race</a>
+        <a href="https://dogsizecomparison.com" target="_blank" rel="noopener">Dog Size Comparison ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/animals-data.js"></script>
+  <script src="js/animal-images.js"></script>
+  <script src="js/animal-renderer.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

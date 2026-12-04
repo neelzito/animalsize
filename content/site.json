@@ -1,0 +1,13 @@
+{
+  "name": "Animal Size",
+  "domain": "https://animalsize.com",
+  "publisher": "MILIVON",
+  "sisterSite": {
+    "name": "Dog Size Comparison",
+    "url": "https://dogsizecomparison.com"
+  },
+  "analytics": {
+    "provider": "",
+    "id": ""
+  }
+}
