@@ -158,6 +158,9 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="icon" href="${root}favicon.ico" sizes="any" />
+  <link rel="icon" href="${root}img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="${root}img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${esc(site.name)}" />
   <meta property="og:url" content="${esc(canonical)}" />

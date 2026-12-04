@@ -1,1 +1,608 @@
-{}
+{
+  "african-bush-elephant": {
+    "artist": "Giles Laurent",
+    "file": "img/photos/african-bush-elephant.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "african-leopard": {
+    "artist": "Charles J. Sharp",
+    "file": "img/photos/african-leopard.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_Kruger.jpg"
+  },
+  "african-lion": {
+    "artist": "Giles Laurent",
+    "file": "img/photos/african-lion.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "african-wild-dog": {
+    "artist": "AfricanConservation",
+    "file": "img/photos/african-wild-dog.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:African_Wild_Dog_at_Working_with_Wildlife.jpg"
+  },
+  "american-alligator": {
+    "artist": "User:Postdlf",
+    "file": "img/photos/american-alligator.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:American_Alligator.jpg"
+  },
+  "american-bison": {
+    "artist": "Jack Dykinga",
+    "file": "img/photos/american-bison.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg"
+  },
+  "american-black-bear": {
+    "artist": "Diginatur",
+    "file": "img/photos/american-black-bear.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:01_Schwarzb%C3%A4r.jpg"
+  },
+  "andean-condor": {
+    "artist": "Greg Hume",
+    "file": "img/photos/andean-condor.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:AndeanCondorMale.jpg"
+  },
+  "arabian-horse": {
+    "artist": "Ealdgyth",
+    "file": "img/photos/arabian-horse.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Halterstandingshotarabianone.jpg"
+  },
+  "argentinosaurus": {
+    "artist": "William Irvin Sellers, Lee Margetts, Rodolfo An\u00edbal Coria, Phillip Lars Manning",
+    "file": "img/photos/argentinosaurus.webp",
+    "license": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_skeleton,_PLoS_ONE.png"
+  },
+  "asian-elephant": {
+    "artist": "Yathin S Krishnappa",
+    "file": "img/photos/asian-elephant.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg"
+  },
+  "bald-eagle": {
+    "artist": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+    "file": "img/photos/bald-eagle.webp",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg"
+  },
+  "basking-shark": {
+    "artist": "Greg Skomal / NOAA Fisheries Service",
+    "file": "img/photos/basking-shark.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Cetorhinus_maximus_by_greg_skomal.JPG"
+  },
+  "bee-hummingbird": {
+    "artist": "Charles J. Sharp",
+    "file": "img/photos/bee-hummingbird.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bee_hummingbird_(Mellisuga_helenae)_adult_male_in_flight-cropped.jpg"
+  },
+  "beluga-whale": {
+    "artist": "Javier Yaya Tur / CIUDAD DE LAS ARTES Y LAS CIENCIAS from Valencia, Espa\u00f1a",
+    "file": "img/photos/beluga-whale.webp",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Oceanogr%C3%A0fic_29102004.jpg"
+  },
+  "bengal-tiger": {
+    "artist": "Tisha Mukherjee",
+    "file": "img/photos/bengal-tiger.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg"
+  },
+  "black-mamba": {
+    "artist": "TimVickers",
+    "file": "img/photos/black-mamba.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Dendroaspis_polylepis_(14).jpg"
+  },
+  "black-rhinoceros": {
+    "artist": "AfricanConservation",
+    "file": "img/photos/black-rhinoceros.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_Rhino_at_Working_with_Wildlife.jpg"
+  },
+  "blue-whale": {
+    "artist": "NOAA Photo Library",
+    "file": "img/photos/blue-whale.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+  },
+  "blue-wildebeest": {
+    "artist": "Muhammad Mahdi Karim",
+    "file": "img/photos/blue-wildebeest.webp",
+    "license": "GFDL 1.2",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_Wildebeest,_Ngorongoro.jpg"
+  },
+  "bluefin-tuna": {
+    "artist": "Unknown authorUnknown author",
+    "file": "img/photos/bluefin-tuna.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Bluefin-big.jpg"
+  },
+  "bornean-orangutan": {
+    "artist": "Nanosanchez",
+    "file": "img/photos/bornean-orangutan.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tanjung_Puting30477.jpg"
+  },
+  "bottlenose-dolphin": {
+    "artist": "NASA",
+    "file": "img/photos/bottlenose-dolphin.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
+  },
+  "bull-shark": {
+    "artist": "Jo\u00e3o D'Andretta",
+    "file": "img/photos/bull-shark.webp",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bull_shark_(Carcharhinus_leucas).jpg"
+  },
+  "cape-buffalo": {
+    "artist": "Charles J. Sharp",
+    "file": "img/photos/cape-buffalo.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:African_buffalo_(Syncerus_caffer_caffer)_male_with_cattle_egret.jpg"
+  },
+  "capybara": {
+    "artist": "Giles Laurent",
+    "file": "img/photos/capybara.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Capybaracropped.jpg"
+  },
+  "cheetah": {
+    "artist": "AfricanConservation",
+    "file": "img/photos/cheetah.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Male_cheetah_facing_left_in_South_Africa.jpg"
+  },
+  "chimpanzee": {
+    "artist": "Giles Laurent",
+    "file": "img/photos/chimpanzee.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "cougar": {
+    "artist": "National Park Service",
+    "file": "img/photos/cougar.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Mountain_Lion_in_Glacier_National_Park.jpg"
+  },
+  "coyote": {
+    "artist": "Yathin S Krishnappa",
+    "file": "img/photos/coyote.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2009-Coyote-Yosemite.jpg"
+  },
+  "domestic-cat": {
+    "artist": "Karin Langner-Bahmann, upload von Martin Bahmann",
+    "file": "img/photos/domestic-cat.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg"
+  },
+  "dromedary-camel": {
+    "artist": "Florian Prischl",
+    "file": "img/photos/dromedary-camel.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
+  },
+  "eastern-gorilla": {
+    "artist": "Daniel Aufgang",
+    "file": "img/photos/eastern-gorilla.webp",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Male_Gorilla_(181091305).jpg"
+  },
+  "elk": {
+    "artist": "Membeth",
+    "file": "img/photos/elk.webp",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Jasper.Wapiti-Hirsch.P1033401.jpg"
+  },
+  "emperor-penguin": {
+    "artist": "Ian Duffy from UK",
+    "file": "img/photos/emperor-penguin.webp",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+  },
+  "eurasian-lynx": {
+    "artist": "Aconcagua (talk)",
+    "file": "img/photos/eurasian-lynx.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lynx_Nationalpark_Bayerischer_Wald_01.jpg"
+  },
+  "fin-whale": {
+    "artist": "Aqqa Rosing-Asvid - Visit Greenland",
+    "file": "img/photos/fin-whale.webp",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Finhval_(1).jpg"
+  },
+  "galapagos-tortoise": {
+    "artist": "Mfield, Matthew Field, http://www.photography.mattfield.com",
+    "file": "img/photos/galapagos-tortoise.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg"
+  },
+  "gentoo-penguin": {
+    "artist": "Nrg800",
+    "file": "img/photos/gentoo-penguin.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gentoo_Penguin.png"
+  },
+  "giant-manta-ray": {
+    "artist": "jon hanson from london, UK",
+    "file": "img/photos/giant-manta-ray.webp",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Manta_birostris-Thailand4.jpg"
+  },
+  "giant-panda": {
+    "artist": "J. Patrick Fischer",
+    "file": "img/photos/giant-panda.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
+  },
+  "giraffe": {
+    "artist": "Muhammad Mahdi Karim Facebook The making of this document was supported by Wikimedia CH. (Submit your project!) For all the files concerned, please see the category Supported by Wikimedia CH. \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u2219 \u09ac\u09be\u0982\u09b2\u09be \u2219 \u010de\u0161tina \u2219 Deutsch \u2219 English \u2219 Esperanto \u2219 espa\u00f1ol \u2219 fran\u00e7ais \u2219 galego \u2219 \u0939\u093f\u0928\u094d\u0926\u0940 \u2219 magyar \u2219 italiano \u2219 \u65e5\u672c\u8a9e \u2219 \u043c\u0430\u043a\u0435\u0434\u043e\u043d\u0441\u043a\u0438 \u2219 Nederlands \u2219 portugu\u00eas do Brasil \u2219 rumantsch \u2219 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u2219 sicilianu \u2219 sloven\u0161\u010dina \u2219 \u0ba4\u0bae\u0bbf\u0bb4\u0bcd \u2219 \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430 \u2219 \u4e2d\u6587 \u2219 +/\u2212",
+    "file": "img/photos/giraffe.webp",
+    "license": "GFDL 1.2",
+    "url": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
+  },
+  "golden-eagle": {
+    "artist": "Giles Laurent",
+    "file": "img/photos/golden-eagle.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg"
+  },
+  "great-hammerhead": {
+    "artist": "Albert kok",
+    "file": "img/photos/great-hammerhead.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Great_hammerhead2.jpg"
+  },
+  "great-horned-owl": {
+    "artist": "Greg Hume",
+    "file": "img/photos/great-horned-owl.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bubo_virginianus_06.jpg"
+  },
+  "great-white-shark": {
+    "artist": "Pterantula (Terry Goss) at en.wikipedia",
+    "file": "img/photos/great-white-shark.webp",
+    "license": "CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
+  },
+  "green-anaconda": {
+    "artist": "MKAMPIS",
+    "file": "img/photos/green-anaconda.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sucuri_verde.jpg"
+  },
+  "grizzly-bear": {
+    "artist": "Jean Beaufort",
+    "file": "img/photos/grizzly-bear.webp",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:GrizzlyBearJeanBeaufort.jpg"
+  },
+  "harpy-eagle": {
+    "artist": "http://www.birdphotos.com",
+    "file": "img/photos/harpy-eagle.webp",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Harpia_harpyja_001_800.jpg"
+  },
+  "hippopotamus": {
+    "artist": "Muhammad Mahdi Karim",
+    "file": "img/photos/hippopotamus.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg"
+  },
+  "honey-badger": {
+    "artist": "Sumeet Moghe",
+    "file": "img/photos/honey-badger.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Honey_Badger.jpg"
+  },
+  "humpback-whale": {
+    "artist": "Juan Cruzado Cort\u00e9s",
+    "file": "img/photos/humpback-whale.webp",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg"
+  },
+  "impala": {
+    "artist": "Charles J. Sharp",
+    "file": "img/photos/impala.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg"
+  },
+  "jaguar": {
+    "artist": "USFWS",
+    "file": "img/photos/jaguar.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg"
+  },
+  "king-cobra": {
+    "artist": "Michael Allen Smith from Seattle, USA",
+    "file": "img/photos/king-cobra.webp",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:12_-_The_Mystical_King_Cobra_and_Coffee_Forests.jpg"
+  },
+  "kodiak-bear": {
+    "artist": "Yathin S Krishnappa",
+    "file": "img/photos/kodiak-bear.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg"
+  },
+  "komodo-dragon": {
+    "artist": "James Jolokia (james1203)",
+    "file": "img/photos/komodo-dragon.webp",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg"
+  },
+  "leatherback-sea-turtle": {
+    "artist": "U.S. Fish and Wildlife Service Southeast Region",
+    "file": "img/photos/leatherback-sea-turtle.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg"
+  },
+  "mandrill": {
+    "artist": "Katma0601",
+    "file": "img/photos/mandrill.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mandrill_Albert_September_2015_Zoo_Berlin_(2).jpg"
+  },
+  "megalodon": {
+    "artist": "JJonahJackalope",
+    "file": "img/photos/megalodon.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Megalodon_jaw,_Tellus_Science_Museum.jpg"
+  },
+  "moose": {
+    "artist": "Paxson Woelber",
+    "file": "img/photos/moose.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg"
+  },
+  "nile-crocodile": {
+    "artist": "Dewet",
+    "file": "img/photos/nile-crocodile.webp",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg"
+  },
+  "olive-baboon": {
+    "artist": "Muhammad Mahdi Karim",
+    "file": "img/photos/olive-baboon.webp",
+    "license": "GFDL 1.2",
+    "url": "https://commons.wikimedia.org/wiki/File:Olive_baboon_Ngorongoro.jpg"
+  },
+  "orca": {
+    "artist": "Robert Pittman",
+    "file": "img/photos/orca.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg"
+  },
+  "ostrich": {
+    "artist": "Yathin S Krishnappa",
+    "file": "img/photos/ostrich.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg"
+  },
+  "peregrine-falcon": {
+    "artist": "Mykola Swarnyk",
+    "file": "img/photos/peregrine-falcon.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg"
+  },
+  "plains-zebra": {
+    "artist": "Yathin S Krishnappa",
+    "file": "img/photos/plains-zebra.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+  },
+  "pronghorn": {
+    "artist": "www.naturespicsonline.com",
+    "file": "img/photos/pronghorn.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Antilocapra_americana.jpg"
+  },
+  "quetzalcoatlus": {
+    "artist": "Ghedoghedo",
+    "file": "img/photos/quetzalcoatlus.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Quetzalcoatlus_northropi.jpg"
+  },
+  "red-fox": {
+    "artist": "ClaudiaTen",
+    "file": "img/photos/red-fox.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg"
+  },
+  "red-kangaroo": {
+    "artist": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
+    "file": "img/photos/red-kangaroo.webp",
+    "license": "GFDL 1.2",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
+  },
+  "reindeer": {
+    "artist": "Are G Nilsen",
+    "file": "img/photos/reindeer.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg"
+  },
+  "reticulated-python": {
+    "artist": "This photography was created by Mariluna. Other photos see here.",
+    "file": "img/photos/reticulated-python.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Python_reticulatus_%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D1%8B%D0%B9_%D0%BF%D0%B8%D1%82%D0%BE%D0%BD-2.jpg"
+  },
+  "ring-tailed-lemur": {
+    "artist": "Charles J. Sharp",
+    "file": "img/photos/ring-tailed-lemur.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg"
+  },
+  "sailfish": {
+    "artist": "Robert Webster",
+    "file": "img/photos/sailfish.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Istiophorus_platypterus_101956558.jpg"
+  },
+  "saltwater-crocodile": {
+    "artist": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm",
+    "file": "img/photos/saltwater-crocodile.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:SaltwaterCrocodile(%27Maximo%27).jpg"
+  },
+  "sea-otter": {
+    "artist": "Marshal Hedin from San Diego",
+    "file": "img/photos/sea-otter.webp",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg"
+  },
+  "shire-horse": {
+    "artist": "Anthony Appleyard at English Wikipedia",
+    "file": "img/photos/shire-horse.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aa_shirehorse.jpg"
+  },
+  "siberian-tiger": {
+    "artist": "Appaloosa",
+    "file": "img/photos/siberian-tiger.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:P.t.altaica_Tomak_Male.jpg"
+  },
+  "sloth-bear": {
+    "artist": "Asiir",
+    "file": "img/photos/sloth-bear.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Sloth_Bear_Washington_DC.JPG"
+  },
+  "snow-leopard": {
+    "artist": "Irbis1983",
+    "file": "img/photos/snow-leopard.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Irbis4.JPG"
+  },
+  "southern-cassowary": {
+    "artist": "Summerdrought",
+    "file": "img/photos/southern-cassowary.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Southern_Cassowary_7071.jpg"
+  },
+  "southern-elephant-seal": {
+    "artist": "Antoine Lamielle",
+    "file": "img/photos/southern-elephant-seal.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2020-11_Kerguelen_Islands_-_Southern_elephant_seal_30.jpg"
+  },
+  "sperm-whale": {
+    "artist": "Gabriel Barathieu",
+    "file": "img/photos/sperm-whale.webp",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg"
+  },
+  "spinosaurus": {
+    "artist": "3blindMies",
+    "file": "img/photos/spinosaurus.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg"
+  },
+  "spotted-hyena": {
+    "artist": "Charles J. Sharp",
+    "file": "img/photos/spotted-hyena.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spotted_hyena_(Crocuta_crocuta).jpg"
+  },
+  "sun-bear": {
+    "artist": "Rushenb",
+    "file": "img/photos/sun-bear.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sun-bear.jpg"
+  },
+  "three-toed-sloth": {
+    "artist": "amantedarmanin",
+    "file": "img/photos/three-toed-sloth.webp",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bradypus_variegatus_-_amantedarmanin_-_41347109.jpeg"
+  },
+  "tiger-shark": {
+    "artist": "Albert kok",
+    "file": "img/photos/tiger-shark.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tiger_shark.jpg"
+  },
+  "titanoboa": {
+    "artist": "Gretarsson",
+    "file": "img/photos/titanoboa.webp",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Titanoboa_paratype_precloacal_vertebra_UF-IGM_2_edited_with_scale_bar.jpg"
+  },
+  "triceratops": {
+    "artist": "IJReid",
+    "file": "img/photos/triceratops.webp",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg"
+  },
+  "tyrannosaurus-rex": {
+    "artist": "ScottRobertAnselmo",
+    "file": "img/photos/tyrannosaurus-rex.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg"
+  },
+  "velociraptor": {
+    "artist": "Eduard Sol\u00e0 V\u00e1zquez",
+    "file": "img/photos/velociraptor.webp",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg"
+  },
+  "walrus": {
+    "artist": "Nixette",
+    "file": "img/photos/walrus.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg"
+  },
+  "wandering-albatross": {
+    "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "file": "img/photos/wandering-albatross.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Diomedea_exulans_-_SE_Tasmania.jpg"
+  },
+  "whale-shark": {
+    "artist": "Abe Khao Lak",
+    "file": "img/photos/whale-shark.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Similan_Dive_Center_-_great_whale_shark.jpg"
+  },
+  "white-rhinoceros": {
+    "artist": "Giles Laurent",
+    "file": "img/photos/white-rhinoceros.webp",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg"
+  },
+  "white-tailed-deer": {
+    "artist": "USDA photo by Scott Bauer",
+    "file": "img/photos/white-tailed-deer.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg"
+  },
+  "wild-boar": {
+    "artist": "Valentin Panzirsch",
+    "file": "img/photos/wild-boar.webp",
+    "license": "CC BY-SA 3.0 at",
+    "url": "https://commons.wikimedia.org/wiki/File:Wildschwein,_N%C3%A4he_Pulverstampftor_(cropped).jpg"
+  },
+  "wolverine": {
+    "artist": "Esquilo",
+    "file": "img/photos/wolverine.webp",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:J%C3%A4rv1.jpg"
+  },
+  "woolly-mammoth": {
+    "artist": "Lou.gruber",
+    "file": "img/photos/woolly-mammoth.webp",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Siegsdorfer_Mammut.jpg"
+  }
+}

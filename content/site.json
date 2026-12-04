@@ -7,7 +7,7 @@
     "url": "https://dogsizecomparison.com"
   },
   "analytics": {
-    "provider": "",
-    "id": ""
+    "provider": "cloudflare",
+    "id": "2e89bffb6692479185a73411b20eda0d"
   }
 }
