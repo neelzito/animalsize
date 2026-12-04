@@ -180,10 +180,13 @@
 
     lanesEl.innerHTML = runners.map(function (r) {
       var title = r.url ? '<a href="' + r.url + '">' + r.name + '</a>' : '<span>' + r.name + '</span>';
-      var svg = R.renderSvg(r.shape, r.isRef ? "var(--ink-3)" : "var(--accent)");
+      var imgs = window.ANIMAL_IMAGES || {};
+      var pic = (!r.isRef && imgs[r.id])
+        ? '<img src="../img/animals/thumb/' + r.id + '.webp" alt="" style="height:34px;width:auto;max-width:68px;object-fit:contain;"/>'
+        : R.renderSvg(r.shape, r.isRef ? "var(--ink-3)" : "var(--accent)");
       return '<li class="lane' + (r.isRef ? " lane-ref" : "") + '">'
         + '<div class="lane-lbl">' + title + '<span class="lane-v">' + speedDisplay(r.kmh, r.blps, r.approx) + '</span></div>'
-        + '<div class="lane-track"><div class="runner" style="--x:0">' + svg + '</div><span class="lane-time"></span></div>'
+        + '<div class="lane-track"><div class="runner" style="--x:0">' + pic + '</div><span class="lane-time"></span></div>'
         + '</li>';
     }).join("");
 

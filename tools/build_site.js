@@ -20,6 +20,13 @@ const animals = readJson("content/animals.json");
 const references = readJson("content/references.json");
 const comparisons = readJson("content/comparisons.json");
 const photos = fs.existsSync(path.join(ROOT, "content/photos.json")) ? readJson("content/photos.json") : {};
+const ANIMAL_IMAGES = (() => {
+  const fp = path.join(ROOT, "js/animal-images.js");
+  if (!fs.existsSync(fp)) return {};
+  const raw = fs.readFileSync(fp, "utf8");
+  const i = raw.indexOf("{");
+  return i !== -1 ? JSON.parse(raw.slice(i).replace(/;\s*$/, "")) : {};
+})();
 
 function readAnimalMd(id) {
   const fp = path.join(ROOT, "content", "animals", `${id}.md`);
@@ -117,17 +124,29 @@ function fmtWeightShort(kg) {
   return `${Math.round(kg).toLocaleString()} kg`;
 }
 
-function scaleCompareSvg(items) {
-  // items: [{ name, shape, scaleMetric, valueCm, weightKg, color, opacity }]
+function scaleCompareSvg(items, rootPrefix = "../../") {
+  // items: [{ id, name, shape, scaleMetric, valueCm, weightKg, color, opacity }]
   const W = 760, H = 274, padL = 24, padR = 24, padT = 20, padB = 56;
   const groundY = H - padB;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
-  const dims = items.map((it) => ({
-    ...it,
-    ...Renderer.dimensionsCm(it.shape, it.scaleMetric, it.valueCm)
-  }));
+  const dims = items.map((it) => {
+    const raster = it.id ? ANIMAL_IMAGES[it.id] : null;
+    if (raster) {
+      const aspect = raster[0], anchorY = raster[1] || 0.82;
+      let wCm, hCm;
+      if (it.scaleMetric === "length" || it.scaleMetric === "wingspan") {
+        wCm = it.valueCm; hCm = it.valueCm / aspect;
+      } else if (it.scaleMetric === "shoulderHeight") {
+        hCm = it.valueCm / anchorY; wCm = hCm * aspect;
+      } else {
+        hCm = it.valueCm; wCm = it.valueCm * aspect;
+      }
+      return { ...it, wCm, hCm, rasterUrl: `${rootPrefix}img/animals/web/${it.id}.webp` };
+    }
+    return { ...it, ...Renderer.dimensionsCm(it.shape, it.scaleMetric, it.valueCm) };
+  });
 
   const maxH = Math.max(...dims.map((d) => d.hCm));
   const gapCm = Math.max(maxH * 0.15, 14);
@@ -141,7 +160,11 @@ function scaleCompareSvg(items) {
     const drawW = Math.max(d.wCm * scale, 3);
     const drawH = Math.max(d.hCm * scale, 3);
     const y = groundY - drawH;
-    body += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(drawW / s.vb[0]).toFixed(4)},${(drawH / s.vb[1]).toFixed(4)})"><path d="${s.d}" fill="${d.color}" fill-opacity="${d.opacity ?? 0.9}" fill-rule="evenodd"/></g>`;
+    if (d.rasterUrl) {
+      body += `<image href="${d.rasterUrl}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${drawW.toFixed(1)}" height="${drawH.toFixed(1)}" preserveAspectRatio="none"/>`;
+    } else {
+      body += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(drawW / s.vb[0]).toFixed(4)},${(drawH / s.vb[1]).toFixed(4)})"><path d="${s.d}" fill="${d.color}" fill-opacity="${d.opacity ?? 0.9}" fill-rule="evenodd"/></g>`;
+    }
     const cx = x + drawW / 2;
     body += `<text x="${cx.toFixed(1)}" y="${groundY + 17}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">${esc(d.name)}</text>`;
     body += `<text x="${cx.toFixed(1)}" y="${groundY + 32}" text-anchor="middle" fill="var(--ink-3)" font-size="11">${esc(fmtLen(d.valueCm))}</text>`;
@@ -223,6 +246,7 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
     </div>
   </footer>
   <script src="${root}js/animals-data.js"></script>
+  <script src="${root}js/animal-images.js"></script>
   <script src="${root}js/animal-renderer.js"></script>
   <script src="${root}js/site.js"></script>
   ${extraScripts}
@@ -253,7 +277,7 @@ const animalsIndexBody = `
     <div class="grid-cards" id="animals-grid">
       ${animals.map((a) => `
         <a class="animal-card" data-group="${esc(a.groupLabel)}" href="${a.id}/index.html">
-          <div class="thumb">${Renderer.renderSvg(a.shape, a.extinct ? "var(--extinct)" : "var(--accent)")}</div>
+          <div class="thumb">${ANIMAL_IMAGES[a.id] ? `<img src="../img/animals/thumb/${a.id}.webp" alt="${esc(a.name)}" loading="lazy" style="max-height:66px;max-width:100%;object-fit:contain;"/>` : Renderer.renderSvg(a.shape, a.extinct ? "var(--extinct)" : "var(--accent)")}</div>
           <h3>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h3>
           <div class="meta">${esc(a.groupLabel)} · ${fmtLen(primaryCm(a))} · ${a.speed ? `${a.speed.topKmh} km/h` : ""}</div>
         </a>
@@ -289,7 +313,7 @@ for (const a of animals) {
   const valCm = primaryCm(a);
   const svg = scaleCompareSvg([
     { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, weightKg: 75, color: "var(--ink-3)", opacity: 0.35 },
-    { name: a.name, shape: p.shape, scaleMetric: p.scaleMetric, valueCm: valCm, weightKg: weightMidKg(a), color: a.extinct ? "var(--extinct)" : "var(--accent)", opacity: 0.92 }
+    { id: a.id, name: a.name, shape: p.shape, scaleMetric: p.scaleMetric, valueCm: valCm, weightKg: weightMidKg(a), color: a.extinct ? "var(--extinct)" : "var(--accent)", opacity: 0.92 }
   ]);
 
   const relatedMatchups = comparisons.filter((c) => c.a === a.id || c.b === a.id);
@@ -430,8 +454,8 @@ for (const c of validComparisons) {
 
   const svg = scaleCompareSvg([
     { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, weightKg: 75, color: "var(--ink-3)", opacity: 0.32 },
-    { name: A.name, shape: A.postures.default.shape, scaleMetric: A.postures.default.scaleMetric, valueCm: primaryCm(A), weightKg: weightMidKg(A), color: "#266b4e", opacity: 0.92 },
-    { name: B.name, shape: B.postures.default.shape, scaleMetric: B.postures.default.scaleMetric, valueCm: primaryCm(B), weightKg: weightMidKg(B), color: "#2b6cb0", opacity: 0.92 }
+    { id: A.id, name: A.name, shape: A.postures.default.shape, scaleMetric: A.postures.default.scaleMetric, valueCm: primaryCm(A), weightKg: weightMidKg(A), color: "#266b4e", opacity: 0.92 },
+    { id: B.id, name: B.name, shape: B.postures.default.shape, scaleMetric: B.postures.default.scaleMetric, valueCm: primaryCm(B), weightKg: weightMidKg(B), color: "#2b6cb0", opacity: 0.92 }
   ]);
 
   const wA = weightMidKg(A), wB = weightMidKg(B);
