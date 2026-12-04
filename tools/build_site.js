@@ -109,9 +109,17 @@ function weightMidKg(a) {
   return mid(w && (w.m || w.f)) || 0;
 }
 
+function fmtWeightShort(kg) {
+  if (!kg) return "";
+  if (kg >= 1000) return `${(kg / 1000).toFixed(1)} t`;
+  if (kg < 0.1) return `${Math.round(kg * 1000)} g`;
+  if (kg < 10) return `${kg.toFixed(1)} kg`;
+  return `${Math.round(kg).toLocaleString()} kg`;
+}
+
 function scaleCompareSvg(items) {
-  // items: [{ name, shape, scaleMetric, valueCm, color, opacity }]
-  const W = 760, H = 260, padL = 24, padR = 24, padT = 20, padB = 42;
+  // items: [{ name, shape, scaleMetric, valueCm, weightKg, color, opacity }]
+  const W = 760, H = 274, padL = 24, padR = 24, padT = 20, padB = 56;
   const groundY = H - padB;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
@@ -137,6 +145,9 @@ function scaleCompareSvg(items) {
     const cx = x + drawW / 2;
     body += `<text x="${cx.toFixed(1)}" y="${groundY + 17}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">${esc(d.name)}</text>`;
     body += `<text x="${cx.toFixed(1)}" y="${groundY + 32}" text-anchor="middle" fill="var(--ink-3)" font-size="11">${esc(fmtLen(d.valueCm))}</text>`;
+    if (d.weightKg) {
+      body += `<text x="${cx.toFixed(1)}" y="${groundY + 46}" text-anchor="middle" fill="var(--ink-3)" font-size="11">${esc(fmtWeightShort(d.weightKg))}</text>`;
+    }
     x += d.wCm * scale + gapCm * scale;
   }
 
@@ -277,8 +288,8 @@ for (const a of animals) {
   const p = a.postures.default;
   const valCm = primaryCm(a);
   const svg = scaleCompareSvg([
-    { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, color: "var(--ink-3)", opacity: 0.35 },
-    { name: a.name, shape: p.shape, scaleMetric: p.scaleMetric, valueCm: valCm, color: a.extinct ? "var(--extinct)" : "var(--accent)", opacity: 0.92 }
+    { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, weightKg: 75, color: "var(--ink-3)", opacity: 0.35 },
+    { name: a.name, shape: p.shape, scaleMetric: p.scaleMetric, valueCm: valCm, weightKg: weightMidKg(a), color: a.extinct ? "var(--extinct)" : "var(--accent)", opacity: 0.92 }
   ]);
 
   const relatedMatchups = comparisons.filter((c) => c.a === a.id || c.b === a.id);
@@ -418,9 +429,9 @@ for (const c of validComparisons) {
   sitemapUrls.push(`${site.domain}/compare/${slug}/`);
 
   const svg = scaleCompareSvg([
-    { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, color: "var(--ink-3)", opacity: 0.32 },
-    { name: A.name, shape: A.postures.default.shape, scaleMetric: A.postures.default.scaleMetric, valueCm: primaryCm(A), color: "#266b4e", opacity: 0.92 },
-    { name: B.name, shape: B.postures.default.shape, scaleMetric: B.postures.default.scaleMetric, valueCm: primaryCm(B), color: "#2b6cb0", opacity: 0.92 }
+    { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, weightKg: 75, color: "var(--ink-3)", opacity: 0.32 },
+    { name: A.name, shape: A.postures.default.shape, scaleMetric: A.postures.default.scaleMetric, valueCm: primaryCm(A), weightKg: weightMidKg(A), color: "#266b4e", opacity: 0.92 },
+    { name: B.name, shape: B.postures.default.shape, scaleMetric: B.postures.default.scaleMetric, valueCm: primaryCm(B), weightKg: weightMidKg(B), color: "#2b6cb0", opacity: 0.92 }
   ]);
 
   const wA = weightMidKg(A), wB = weightMidKg(B);

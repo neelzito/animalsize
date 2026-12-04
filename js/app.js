@@ -312,6 +312,7 @@
         isRef: true,
         name: ref.name,
         label: fmtLen(refVal),
+        weightLabel: ref.weightKg ? fmtWeight(ref.weightKg) : "",
         shape: ref.shape,
         wCm: refDim.wCm,
         hCm: refDim.hCm,
@@ -348,6 +349,7 @@
         name: a.name,
         label: fmtLen(valCm) + " (" + metricLabel(p.scaleMetric) + ")",
         shortLabel: fmtLen(valCm),
+        weightLabel: fmtWeight(weightValKg(a)),
         shape: p.shape,
         rasterUrl: raster ? "img/animals/web/" + imgKey + ".webp" : null,
         wCm: dim.wCm,
@@ -364,7 +366,7 @@
     }
 
     var W = 1100, H = 420;
-    var padL = 72, padR = 28, padT = 36, padB = 56;
+    var padL = 72, padR = 28, padT = 32, padB = 66;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
     var groundY = H - padB;
@@ -419,6 +421,10 @@
         + e.name + '</text>';
       bodiesHtml += '<text x="' + cx.toFixed(1) + '" y="' + (groundY + 34) + '" text-anchor="middle" fill="var(--ink-3)" font-size="11">'
         + (e.shortLabel || e.label) + '</text>';
+      if (e.weightLabel && e.weightLabel !== "—") {
+        bodiesHtml += '<text x="' + cx.toFixed(1) + '" y="' + (groundY + 48) + '" text-anchor="middle" fill="var(--ink-3)" font-size="11">'
+          + e.weightLabel + '</text>';
+      }
 
       xCursor += e.wCm * scale + gapCm * scale;
     });
