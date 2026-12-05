@@ -179,3 +179,18 @@ table.specs td.num-col { font-variant-numeric: tabular-nums; white-space: nowrap
   .nav-search { order: 3; flex: 1 1 100%; max-width: none; }
   .site-header { padding: 20px 0 14px; }
 }
+
+/* Multi-select compare on /animals/ */
+.animal-card-wrap { position: relative; }
+.animal-card-wrap .animal-card { height: 100%; }
+.animal-card-wrap.is-picked .animal-card { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+.pick-chk { position: absolute; top: 10px; right: 10px; z-index: 3; width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: transparent; cursor: pointer; display: grid; place-items: center; font-size: 15px; font-weight: 700; transition: all .12s; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.pick-chk:hover { border-color: var(--accent); color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.animal-card-wrap.is-picked .pick-chk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.compare-tray { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; width: min(760px, calc(100vw - 24px)); background: var(--surface); border: 1.5px solid var(--accent); border-radius: 16px; box-shadow: 0 14px 36px rgba(0,0,0,.2); padding: 10px 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.compare-tray[hidden] { display: none; }
+.tray-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 220px; }
+.tray-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px 3px 10px; font-size: 12.5px; font-weight: 550; }
+.tray-chip button { border: 0; background: transparent; cursor: pointer; color: var(--ink-3); font-size: 14px; line-height: 1; padding: 0 2px; }
+.tray-chip button:hover { color: var(--ink); }
+.tray-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }

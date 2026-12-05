@@ -267,7 +267,7 @@ const groups = [...new Set(animals.map((a) => a.groupLabel))];
 const animalsIndexBody = `
   <header class="site-header"><div class="wrap">
     <h1>All Animals (${animals.length})</h1>
-    <p class="lede">Browse every wild and prehistoric animal in the Animal Size catalog. Click any species for to-scale silhouettes, speed, weight, and matchups.</p>
+    <p class="lede">Browse every wild and prehistoric animal in the Animal Size catalog. Click any species for details, or tick up to 8 cards to compare them side by side.</p>
   </div></header>
   <main class="wrap">
     <div class="filter-pills" id="group-filters">
@@ -276,24 +276,81 @@ const animalsIndexBody = `
     </div>
     <div class="grid-cards" id="animals-grid">
       ${animals.map((a) => `
-        <a class="animal-card" data-group="${esc(a.groupLabel)}" href="${a.id}/index.html">
-          <div class="thumb">${ANIMAL_IMAGES[a.id] ? `<img src="../img/animals/thumb/${a.id}.webp" alt="${esc(a.name)}" loading="lazy" style="max-height:66px;max-width:100%;object-fit:contain;"/>` : Renderer.renderSvg(a.shape, a.extinct ? "var(--extinct)" : "var(--accent)")}</div>
-          <h3>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h3>
-          <div class="meta">${esc(a.groupLabel)} · ${fmtLen(primaryCm(a))} · ${a.speed ? `${a.speed.topKmh} km/h` : ""}</div>
-        </a>
+        <div class="animal-card-wrap" data-group="${esc(a.groupLabel)}" data-id="${a.id}" data-name="${esc(a.name)}">
+          <button type="button" class="pick-chk" aria-pressed="false" aria-label="Select ${esc(a.name)} to compare" title="Select to compare">✓</button>
+          <a class="animal-card" href="${a.id}/index.html">
+            <div class="thumb">${ANIMAL_IMAGES[a.id] ? `<img src="../img/animals/thumb/${a.id}.webp" alt="${esc(a.name)}" loading="lazy" style="max-height:66px;max-width:100%;object-fit:contain;"/>` : Renderer.renderSvg(a.shape, a.extinct ? "var(--extinct)" : "var(--accent)")}</div>
+            <h3>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h3>
+            <div class="meta">${esc(a.groupLabel)} · ${fmtLen(primaryCm(a))} · ${a.speed ? `${a.speed.topKmh} km/h` : ""}</div>
+          </a>
+        </div>
       `).join("")}
     </div>
   </main>
+  <div class="compare-tray" id="compare-tray" hidden aria-live="polite">
+    <div class="tray-chips" id="tray-chips"></div>
+    <div class="tray-actions">
+      <button type="button" class="btn-ghost" id="tray-clear">Clear</button>
+      <a class="btn" id="tray-go" href="../index.html">Compare →</a>
+    </div>
+  </div>
   <script>
     (function(){
       var bar = document.getElementById("group-filters");
-      var cards = Array.prototype.slice.call(document.querySelectorAll("#animals-grid .animal-card"));
+      var grid = document.getElementById("animals-grid");
+      var wraps = Array.prototype.slice.call(grid.querySelectorAll(".animal-card-wrap"));
+      var tray = document.getElementById("compare-tray");
+      var chipsEl = document.getElementById("tray-chips");
+      var clearBtn = document.getElementById("tray-clear");
+      var goLink = document.getElementById("tray-go");
+      var picked = [];
+
       bar.addEventListener("click", function(e){
         var b = e.target.closest("button[data-g]");
         if(!b) return;
         var g = b.dataset.g;
         Array.prototype.forEach.call(bar.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-        cards.forEach(function(c){ c.style.display = (g === "all" || c.dataset.group === g) ? "" : "none"; });
+        wraps.forEach(function(c){ c.style.display = (g === "all" || c.dataset.group === g) ? "" : "none"; });
+      });
+
+      function syncTray(){
+        wraps.forEach(function(w){
+          var on = picked.some(function(p){ return p.id === w.dataset.id; });
+          w.classList.toggle("is-picked", on);
+          w.querySelector(".pick-chk").setAttribute("aria-pressed", String(on));
+        });
+        if(!picked.length){ tray.hidden = true; return; }
+        tray.hidden = false;
+        chipsEl.innerHTML = picked.map(function(p){
+          return '<span class="tray-chip">' + p.name + '<button type="button" data-rm="' + p.id + '" aria-label="Remove ' + p.name + '">×</button></span>';
+        }).join("");
+        goLink.textContent = "Compare (" + picked.length + ") →";
+        goLink.href = "../index.html?a=" + picked.map(function(p){ return p.id; }).join(",");
+      }
+
+      grid.addEventListener("click", function(e){
+        var btn = e.target.closest(".pick-chk");
+        if(!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var w = btn.closest(".animal-card-wrap");
+        var id = w.dataset.id, name = w.dataset.name;
+        var idx = picked.findIndex(function(p){ return p.id === id; });
+        if(idx !== -1){ picked.splice(idx, 1); }
+        else if(picked.length < 8){ picked.push({ id: id, name: name }); }
+        syncTray();
+      });
+
+      chipsEl.addEventListener("click", function(e){
+        var rm = e.target.closest("button[data-rm]");
+        if(!rm) return;
+        picked = picked.filter(function(p){ return p.id !== rm.dataset.rm; });
+        syncTray();
+      });
+
+      clearBtn.addEventListener("click", function(){
+        picked = [];
+        syncTray();
       });
     })();
   </script>
