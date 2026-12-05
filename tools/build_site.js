@@ -241,6 +241,7 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
         <a href="${root}animals/index.html">All Animals</a>
         <a href="${root}compare/index.html">Popular Matchups</a>
         <a href="${root}speed/index.html">Speed Race</a>
+        <a href="${root}legal-notice/index.html">Legal Notice</a>
         <a href="${esc(site.sisterSite.url)}" target="_blank" rel="noopener">${esc(site.sisterSite.name)} ↗</a>
       </div>
     </div>
