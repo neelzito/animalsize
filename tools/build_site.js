@@ -681,6 +681,48 @@ writeOut("speed/index.html", layout({
   extraScripts: `<script src="../js/race.js"></script>`
 }));
 
+
+// 5b. Build /legal-notice/index.html
+sitemapUrls.push(`${site.domain}/legal-notice/`);
+writeOut("legal-notice/index.html", layout({
+  title: "Legal Notice — Animal Size",
+  description: "Publisher information, contact details, and sister sites for Animal Size (animalsize.com), published by MILIVON.",
+  canonicalPath: "/legal-notice/",
+  depth: 1,
+  bodyHtml: `
+    <header class="site-header"><div class="wrap">
+      <div class="muted" style="font-size:13px;margin-bottom:6px;">Legal notice</div>
+      <h1>Publisher</h1>
+      <p class="lede">Animal Size (<strong>animalsize.com</strong>) is published by MILIVON.</p>
+    </div></header>
+    <main class="wrap" style="max-width:780px;">
+      <section class="card">
+        <h2>Publisher</h2>
+        <p style="margin:0;color:var(--ink-2);line-height:1.7;">
+          <strong>MILIVON</strong><br />
+          Sole proprietorship registered in Singapore<br />
+          60 Paya Lebar Road, #06-28<br />
+          Paya Lebar Square<br />
+          Singapore 409051
+        </p>
+      </section>
+      <section class="card">
+        <h2>Contact</h2>
+        <p style="margin:0 0 10px;color:var(--ink-2);">Email: <a href="mailto:support@milivon.com">support@milivon.com</a></p>
+        <p style="margin:0;color:var(--ink-2);">Found a mistake in one of our animal measurements or speed figures? Please tell us — we verify and correct errors openly.</p>
+      </section>
+      <section class="card">
+        <h2>Data &amp; Credits</h2>
+        <p style="margin:0;color:var(--ink-2);">Animal dimensions, weights, and speeds are compiled from zoological references and published studies for general informational purposes. Individual animals can fall outside typical ranges. Species photographs are sourced from Wikimedia Commons under their respective free licences, with attribution shown on each animal page.</p>
+      </section>
+      <section class="card">
+        <h2>Sister sites</h2>
+        <p style="margin:0;color:var(--ink-2);">MILIVON also runs <a href="https://dogsizecomparison.com/" target="_blank" rel="noopener">Dog Size Comparison</a> and <a href="https://www.explainmyworld.com/" target="_blank" rel="noopener">Explain my World</a>.</p>
+      </section>
+    </main>
+  `
+}));
+
 // 6. Sitemap & robots.txt
 writeOut(
   "sitemap.xml",
