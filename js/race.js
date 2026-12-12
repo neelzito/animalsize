@@ -38,6 +38,18 @@
     bench: ["bolt", "human"]
   };
 
+  // Accept a shared lineup, keeping the normal race for incomplete links.
+  var requested = (new URLSearchParams(location.search).get("a") || "").split(",");
+  var lineup = Array.from(new Set(requested.filter(function (id) {
+    return Object.prototype.hasOwnProperty.call(BY_ID, id);
+  }))).slice(0, 5);
+  if (lineup.length >= 2) {
+    var domain = BY_ID[lineup[0]].speed.domain;
+    state.domain = lineup.every(function (id) { return BY_ID[id].speed.domain === domain; }) ? domain : "all";
+    state.selected = lineup;
+    state.bench = [];
+  }
+
   var selectsWrap = document.getElementById("race-selects");
   var benchWrap = document.getElementById("race-bench");
   var presetsWrap = document.getElementById("race-presets");

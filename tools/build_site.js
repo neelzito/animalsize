@@ -11,6 +11,7 @@
  *   - sitemap.xml & robots.txt
  */
 const fs = require("fs");
+const discover = require("./discover");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -195,6 +196,7 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   }).join("\n        ");
   const family = `<a href="${world}">Explain my World</a>
         <a href="${world}explore/">Explore topics</a>
+        <a href="${world}tools/">Interactive tools</a>
         <a href="${esc(site.sisterSite.url)}">${esc(site.sisterSite.name)}</a>`;
   const canonical = `${site.domain}${canonicalPath}`;
   const ogImgTag = ogImage
@@ -294,7 +296,8 @@ writeOut("index.html", layout({
   description: "Compare animal sizes side by side, drawn to scale. Compare bears, big cats, sharks, whales, birds by wingspan, and prehistoric giants next to a human, car, or school bus.",
   canonicalPath: "/",
   depth: 0,
-  bodyHtml: fs.readFileSync(path.join(__dirname, "home.html"), "utf8").trim(),
+  bodyHtml: fs.readFileSync(path.join(__dirname, "home.html"), "utf8").trim()
+    .replace("<!-- discover -->", discover("/")),
   ldJson: readJson("content/home-schema.json"),
   extraScripts: '<script src="js/app.js"></script>'
 }));
@@ -486,6 +489,7 @@ for (const a of animals) {
         ${faqItems.map((f, i) => `<details${i === 0 ? " open" : ""} style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:600;">${esc(f.q)}</summary><p class="muted" style="margin:5px 0 0;font-weight:400;">${esc(f.a)}</p></details>`).join("")}
       </section>
 
+${discover(a.id)}
       ${relatedMatchups.length ? `
         <section class="card">
           <h2>Popular ${esc(a.name)} Comparisons</h2>
@@ -708,6 +712,7 @@ writeOut("speed/index.html", layout({
         <ul class="lanes" id="race-lanes"></ul>
         <div class="race-result" id="race-result"></div>
       </section>
+      ${discover("/speed/")}
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;">
         <section class="card">
