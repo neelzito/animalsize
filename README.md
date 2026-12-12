@@ -4,13 +4,17 @@ Interactive, to-scale animal size & 3-domain speed comparison web app (sister pr
 
 ## Structure
 
-- `index.html` + `js/app.js` — Main interactive **Animal Size Comparison** tool (multi-axis scaling, posture toggles, reference objects, verified records, weight-ratio visualizer).
+- `tools/home.html` (generates `index.html`) + `js/app.js` — Main interactive **Animal Size Comparison** tool (multi-axis scaling, posture toggles, reference objects, verified records, weight-ratio visualizer).
 - `speed/index.html` + `js/race.js` — **3-Domain Speed Race Simulator** (Land / Air / Water / All-Terrain; 100 m Burst, 1 km Endurance, and Body-Lengths/sec modes).
 - `content/animals.json` — Master dataset of animals (dimensions, postures, records, speeds, bite force, lifespan).
 - `content/references.json` — Real-world scale anchors (Human, Car, School Bus, Doorway, Basketball, Human Hand).
 - `content/comparisons.json` — Curated head-to-head `/compare/<a-vs-b>/` matchup pages.
 - `js/animal-renderer.js` — Vector SVG silhouette renderer used for instant local preview and as fallback before raster WebP illustrations are generated.
 - `tools/build_site.js` — Zero-dependency Node static site generator.
+
+## Explain my World branding
+
+Edit the shared navigation and footer in `tools/build_site.js`, including for the homepage. Run the build after template changes. The star in `img/star.svg` and the licensed typefaces in `fonts/` are local copies from Explain my World. The palette and layout live in `css/styles.css`.
 
 ## Build & Preview Locally
 

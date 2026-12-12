@@ -3,6 +3,7 @@
  * Static site generator for animalsize.com
  * Reads content/animals.json, content/references.json, content/comparisons.json, content/site.json
  * and generates:
+ *   - index.html from tools/home.html
  *   - js/animals-data.js
  *   - animals/index.html & animals/<id>/index.html
  *   - compare/index.html & compare/<a-vs-b>/index.html
@@ -177,8 +178,24 @@ function scaleCompareSvg(items, rootPrefix = "../../") {
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="To-scale silhouette comparison">${body}</svg>`;
 }
 
+const world = "https://www.explainmyworld.com/en/";
+const sections = [
+  ["/", "Size Tool"],
+  ["/animals/", "Animals"],
+  ["/compare/", "Matchups"],
+  ["/speed/", "Speed Race"]
+];
+
 function layout({ title, description, canonicalPath, depth, bodyHtml, extraScripts = "", ogImage = "", ldJson = null }) {
   const root = "../".repeat(depth);
+  const navigation = sections.map(([url, label]) => {
+    const active = canonicalPath === url ? ' aria-current="page"'
+      : url !== "/" && canonicalPath.startsWith(url) ? ' aria-current="location"' : "";
+    return `<a href="${root}${url.slice(1)}index.html"${active}>${label}</a>`;
+  }).join("\n        ");
+  const family = `<a href="${world}">Explain my World</a>
+        <a href="${world}explore/">Explore topics</a>
+        <a href="${esc(site.sisterSite.url)}">${esc(site.sisterSite.name)}</a>`;
   const canonical = `${site.domain}${canonicalPath}`;
   const ogImgTag = ogImage
     ? `<meta property="og:image" content="${esc(`${site.domain}/${ogImage}`)}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`
@@ -200,50 +217,59 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
-  ${ogImgTag}
-  <meta name="twitter:card" content="summary_large_image" />
+  ${ogImgTag ? ogImgTag + "\n  " : ""}<meta name="twitter:card" content="summary_large_image" />
   ${ldTag}
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#131512" media="(prefers-color-scheme: dark)" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0b1c32" />
+  <link rel="icon" href="${root}img/star.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${root}css/styles.css" />
   <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
   ${analyticsTag()}
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="${root}index.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16v2H4v-2Zm2-3h3V9H6v6Zm4.5 0h3V5h-3v10Zm4.5 0h3v-4h-3v4Z"/></svg>
-        Animal Size
-      </a>
+      <div class="identity">
+        <a class="brand" href="${root}index.html"><img src="${root}img/star.svg" width="32" height="32" alt="" />Animal Size</a>
+        <details class="family">
+          <summary>An Explain my World project</summary>
+          <nav aria-label="Explore our world">
+            <strong>Explore our world</strong>
+            ${family}
+          </nav>
+        </details>
+      </div>
+      <button type="button" class="menu-btn" aria-controls="sections" aria-expanded="false">Menu</button>
+      <nav class="topnav" id="sections" aria-label="Main">
+        ${navigation}
+      </nav>
       <div class="nav-search">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-        <input id="nav-search" type="search" placeholder="Jump to animal…" autocomplete="off" />
-        <ul id="nav-results" class="quick-results" role="listbox" hidden></ul>
+        <input id="nav-search" aria-label="Jump to animal" type="search" placeholder="Jump to animal…" autocomplete="off" />
+        <ul id="nav-results" class="quick-results" aria-label="Animal search results" hidden></ul>
       </div>
-      <nav class="topnav" aria-label="Main">
-        <a href="${root}animals/index.html">Animals</a>
-        <a href="${root}compare/index.html">Matchups</a>
-        <a href="${root}speed/index.html">Speed Race</a>
-        <a class="nav-cta" href="${root}index.html">Size Tool</a>
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
-      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
     </div>
   </header>
   ${bodyHtml}
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span>© 2026 ${esc(site.publisher)} · <strong>animalsize.com</strong></span>
-      <div class="footer-links">
-        <a href="${root}animals/index.html">All Animals</a>
-        <a href="${root}compare/index.html">Popular Matchups</a>
-        <a href="${root}speed/index.html">Speed Race</a>
-        <a href="${root}legal-notice/index.html">Legal Notice</a>
-        <a href="${esc(site.sisterSite.url)}" target="_blank" rel="noopener">${esc(site.sisterSite.name)} ↗</a>
+      <div>
+        <a class="brand" href="${world}"><img src="${root}img/star.svg" width="28" height="28" alt="" />Explain my World</a>
+        <p>Complex things, simply shown.</p>
       </div>
+      <nav aria-label="Animal Size">
+        <strong>Animal Size</strong>
+        ${navigation}
+      </nav>
+      <nav aria-label="Explore our world">
+        <strong>Explore our world</strong>
+        ${family}
+      </nav>
+    </div>
+    <div class="wrap credits">
+      <span>© 2026 ${esc(site.publisher)} · animalsize.com</span>
+      <a href="${root}legal-notice/index.html">Legal Notice</a>
     </div>
   </footer>
   <script src="${root}js/animals-data.js"></script>
@@ -263,6 +289,16 @@ writeOut(
 
 const sitemapUrls = [`${site.domain}/`, `${site.domain}/animals/`, `${site.domain}/compare/`, `${site.domain}/speed/`];
 
+writeOut("index.html", layout({
+  title: "Animal Size Comparison: Compare Wild & Prehistoric Animals to Scale",
+  description: "Compare animal sizes side by side, drawn to scale. Compare bears, big cats, sharks, whales, birds by wingspan, and prehistoric giants next to a human, car, or school bus.",
+  canonicalPath: "/",
+  depth: 0,
+  bodyHtml: fs.readFileSync(path.join(__dirname, "home.html"), "utf8").trim(),
+  ldJson: readJson("content/home-schema.json"),
+  extraScripts: '<script src="js/app.js"></script>'
+}));
+
 // 2. Build /animals/ index
 const groups = [...new Set(animals.map((a) => a.groupLabel))];
 const animalsIndexBody = `
@@ -270,7 +306,7 @@ const animalsIndexBody = `
     <h1>All Animals (${animals.length})</h1>
     <p class="lede">Browse every wild and prehistoric animal in the Animal Size catalog. Click any species for details, or tick up to 8 cards to compare them side by side.</p>
   </div></header>
-  <main class="wrap">
+  <main id="main" class="wrap">
     <div class="filter-pills" id="group-filters">
       <button type="button" data-g="all" aria-pressed="true">All (${animals.length})</button>
       ${groups.map((g) => `<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(g)}</button>`).join("")}
@@ -418,7 +454,7 @@ for (const a of animals) {
       <h1>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h1>
       <p class="lede">${esc(a.region)}${a.size.record && a.size.record.note ? " — " + esc(a.size.record.note) : ""}</p>
     </div></header>
-    <main class="wrap">
+    <main id="main" class="wrap">
       <section class="stage-card">
         <div class="stage-meta">
           <span><strong>${esc(a.name)}</strong> next to a 175 cm human (to scale)</span>
@@ -489,7 +525,7 @@ writeOut("compare/index.html", layout({
       <h1>Popular Animal Size Matchups</h1>
       <p class="lede">Head-to-head size, weight, and speed comparisons drawn strictly to scale.</p>
     </div></header>
-    <main class="wrap">
+    <main id="main" class="wrap">
       <div class="grid-cards">
         ${validComparisons.map((c) => {
           const A = BY_ID[c.a], B = BY_ID[c.b];
@@ -505,10 +541,16 @@ writeOut("compare/index.html", layout({
   `
 }));
 
-for (const c of validComparisons) {
+// Keep previously published URLs on the shared layout without featuring them.
+const legacyComparisons = [
+  { a: "green-anaconda", b: "king-cobra", tag: "Reptiles" },
+  { a: "ostrich", b: "emperor-penguin", tag: "Birds" },
+  { a: "wandering-albatross", b: "bald-eagle", tag: "Birds" }
+];
+for (const c of [...validComparisons, ...legacyComparisons]) {
   const A = BY_ID[c.a], B = BY_ID[c.b];
   const slug = `${c.a}-vs-${c.b}`;
-  sitemapUrls.push(`${site.domain}/compare/${slug}/`);
+  if (!legacyComparisons.includes(c)) sitemapUrls.push(`${site.domain}/compare/${slug}/`);
 
   const svg = scaleCompareSvg([
     { name: "Human", shape: "human", scaleMetric: "totalHeight", valueCm: 175, weightKg: 75, color: "var(--ink-3)", opacity: 0.32 },
@@ -565,7 +607,7 @@ for (const c of validComparisons) {
         <h1>${esc(A.name)} vs. ${esc(B.name)}</h1>
         <p class="lede">${weightRatio ? `By typical adult male mass, the ${esc(heavier.name)} is roughly ${weightRatio}× heavier than the ${esc(lighter.name)}.` : `Side-by-side scale comparison of ${esc(A.name)} and ${esc(B.name)}.`}</p>
       </div></header>
-      <main class="wrap">
+      <main id="main" class="wrap">
         <section class="stage-card">
           <div class="stage-meta">
             <span>Drawn to scale next to a 175 cm human</span>
@@ -623,7 +665,7 @@ writeOut("speed/index.html", layout({
       <h1>Animal Speed Race Simulator</h1>
       <p class="lede">Pick up to 5 animals across Land, Air, or Water and watch them race in real time — or switch to Endurance and Body-Lengths/sec modes.</p>
     </div></header>
-    <main class="wrap">
+    <main id="main" class="wrap">
       <section class="panel">
         <div class="presets" id="race-presets" style="margin-bottom:14px;"></div>
         <div class="race-controls">
@@ -667,7 +709,7 @@ writeOut("speed/index.html", layout({
         <div class="race-result" id="race-result"></div>
       </section>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;">
         <section class="card">
           <h2>Fastest Land Animals</h2>
           <div class="table-wrap"><table class="specs"><thead><tr><th>#</th><th>Animal</th><th>Top Speed</th><th>Sustained</th></tr></thead><tbody>${speedTableRows(fastestByDomain("land"))}</tbody></table></div>
@@ -696,7 +738,7 @@ writeOut("legal-notice/index.html", layout({
       <h1>Publisher</h1>
       <p class="lede">Animal Size (<strong>animalsize.com</strong>) is published by MILIVON.</p>
     </div></header>
-    <main class="wrap" style="max-width:780px;">
+    <main id="main" class="wrap" style="max-width:780px;">
       <section class="card">
         <h2>Publisher</h2>
         <p style="margin:0;color:var(--ink-2);line-height:1.7;">

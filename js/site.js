@@ -25,6 +25,29 @@
     });
   }
 
+  var menu = document.querySelector(".menu-btn");
+  var family = document.querySelector(".family");
+  function closeMenu() {
+    menu.setAttribute("aria-expanded", "false");
+  }
+  menu.addEventListener("click", function () {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", function (event) {
+    if (!family.contains(event.target)) family.open = false;
+    if (!event.target.closest(".menu-btn, .topnav")) closeMenu();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (family.open) {
+      family.open = false;
+      family.querySelector("summary").focus();
+    } else if (menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
   // Quick search in topbar
   var input = document.getElementById("nav-search");
   var list = document.getElementById("nav-results");
@@ -41,15 +64,28 @@
           norm(a.groupLabel).indexOf(q) !== -1;
       }).slice(0, 8);
       if (!hits.length) { list.hidden = true; list.innerHTML = ""; return; }
-      list.innerHTML = hits.map(function (a) {
-        return '<li data-id="' + a.id + '"><span>' + a.name + '</span><small>' + a.groupLabel + '</small></li>';
-      }).join("");
+      list.replaceChildren();
+      hits.forEach(function (animal) {
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        var group = document.createElement("small");
+        link.href = rootPrefix + "animals/" + animal.id + "/index.html";
+        link.textContent = animal.name;
+        group.textContent = animal.groupLabel;
+        link.appendChild(group);
+        item.appendChild(link);
+        list.appendChild(item);
+      });
       list.hidden = false;
     });
-    list.addEventListener("click", function (e) {
-      var li = e.target.closest("li[data-id]");
-      if (!li) return;
-      window.location.href = rootPrefix + "animals/" + li.dataset.id + "/index.html";
+    input.parentElement.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !list.hidden) {
+        list.hidden = true;
+        input.focus();
+      }
+    });
+    input.parentElement.addEventListener("focusout", function (event) {
+      if (!this.contains(event.relatedTarget)) list.hidden = true;
     });
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".nav-search")) list.hidden = true;

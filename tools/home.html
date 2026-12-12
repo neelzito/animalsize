@@ -1,0 +1,118 @@
+<header class="site-header home-intro">
+    <div class="wrap">
+      <div class="herd" aria-hidden="true">
+        <img src="img/animals/web/african-bush-elephant.webp" alt="" />
+        <img src="img/animals/web/plains-zebra.webp" alt="" />
+        <img src="img/animals/web/giraffe.webp" alt="" />
+      </div>
+      <h1>Animal Size Comparison</h1>
+      <p class="lede">Compare up to eight animals side by side, drawn to scale. Add a person, a car or a school bus to see how big they really are.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="panel" aria-label="Comparison controls">
+      <div class="add-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+          <input id="quick-search" aria-label="Add an animal" type="search" placeholder="Add an animal…" autocomplete="off" />
+          <ul id="quick-results" class="quick-results" role="listbox" hidden></ul>
+        </div>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <ul id="chips" class="chips" aria-label="Selected animals"></ul>
+
+      <div class="controls">
+        <div class="control">
+          <span class="control-label">Sex</span>
+          <div class="seg" id="sex-seg" role="group">
+            <button type="button" data-v="m" aria-pressed="true">♂ Male</button>
+            <button type="button" data-v="f" aria-pressed="false">♀ Female</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label">Size basis</span>
+          <div class="seg" id="basis-seg" role="group">
+            <button type="button" data-v="avg" aria-pressed="true">Typical</button>
+            <button type="button" data-v="max" aria-pressed="false">Large adult</button>
+            <button type="button" data-v="record" aria-pressed="false">Record</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label">Units</span>
+          <div class="seg" id="units-seg" role="group">
+            <button type="button" data-v="metric" aria-pressed="true">m · cm · kg</button>
+            <button type="button" data-v="imperial" aria-pressed="false">ft · in · lb</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label">Reference object</span>
+          <div class="ref-ctl">
+            <select id="ref-select" aria-label="Reference object"></select>
+            <span id="human-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;">
+              <input type="range" id="human-h" min="90" max="215" value="175" step="1" aria-label="Human height" />
+              <output id="human-h-out">175 cm</output>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-card" aria-label="To-scale comparison stage">
+      <div class="stage-meta">
+        <span id="stage-summary">Drawn strictly to scale</span>
+        <button type="button" id="copy-link" class="btn-ghost">Copy comparison link</button>
+      </div>
+      <div class="stage-wrap">
+        <svg id="stage-svg" viewBox="0 0 1100 420" role="img" aria-label="Animal size comparison diagram"></svg>
+      </div>
+      <div class="stage-legend" id="stage-legend"></div>
+    </section>
+
+    <section class="card" id="ratio-section" aria-label="Weight equivalents">
+      <div class="card-head">
+        <h2>Weight &amp; Mass Equivalents</h2>
+        <span class="muted" style="font-size:13px;">How many of each equal the heaviest animal in your lineup</span>
+      </div>
+      <div class="ratio-grid" id="ratio-grid"></div>
+    </section>
+
+    <section class="card" aria-label="Detailed comparison table">
+      <div class="card-head">
+        <h2>Side-by-Side Specs</h2>
+        <a href="speed/index.html" style="font-size:13.5px;font-weight:600;">Race these animals in Speed Simulator →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="specs">
+          <thead>
+            <tr>
+              <th>Animal</th>
+              <th>Scaled By</th>
+              <th>Length</th>
+              <th>Weight</th>
+              <th>Top Speed</th>
+              <th>Bite Force</th>
+              <th>Lifespan</th>
+            </tr>
+          </thead>
+          <tbody id="specs-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" aria-label="Frequently asked questions">
+      <h2>Frequently Asked Questions</h2>
+      <details open style="margin-bottom:10px;">
+        <summary style="cursor:pointer;font-weight:600;">How are different animals scaled accurately next to each other?</summary>
+        <p class="muted" style="margin:6px 0 0;font-weight:400;">Quadrupeds (bears, big cats, elephants) are scaled by shoulder height; tall species (giraffes, ostriches) by total height; whales, sharks, crocodiles, and snakes by body length; and raptors/seabirds by wingspan or perched height. You can switch postures directly on any animal chip.</p>
+      </details>
+      <details style="margin-bottom:10px;">
+        <summary style="cursor:pointer;font-weight:600;">Why separate Typical, Large adult, and Record sizes?</summary>
+        <p class="muted" style="margin:6px 0 0;font-weight:400;">Online animal charts often mix average adults with one-off record giants. Defaulting to typical adult ranges keeps everyday comparisons honest, while Record mode lets you inspect verified maximums.</p>
+      </details>
+      <details>
+        <summary style="cursor:pointer;font-weight:600;">Where can I compare individual dog breeds?</summary>
+        <p class="muted" style="margin:6px 0 0;font-weight:400;">We include the Great Dane, Greyhound, and Northwestern Wolf as benchmarks here. For 250+ dog breeds side by side, visit our sister site <a href="https://dogsizecomparison.com" target="_blank" rel="noopener">dogsizecomparison.com ↗</a>.</p>
+      </details>
+    </section>
+  </main>
