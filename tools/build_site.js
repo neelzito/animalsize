@@ -222,7 +222,7 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   ${ogImgTag ? ogImgTag + "\n  " : ""}<meta name="twitter:card" content="summary_large_image" />
   ${ldTag}
   <meta name="theme-color" content="#0b1c32" />
-  <link rel="icon" href="${root}img/star.svg" type="image/svg+xml" />
+  <link rel="icon" href="${root}img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${root}css/styles.css" />${["/", "/speed/"].includes(canonicalPath) ? `
   <link rel="stylesheet" href="${root}css/challenge.css" />` : ""}
   <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -648,6 +648,7 @@ for (const c of [...validComparisons, ...legacyComparisons]) {
           <h2>Quick Answers</h2>
           ${cmpFaq.map((f, i) => `<details${i === 0 ? " open" : ""} style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:600;">${esc(f.q)}</summary><p class="muted" style="margin:5px 0 0;font-weight:400;">${esc(f.a)}</p></details>`).join("")}
         </section>
+${discover(slug, [c.a, c.b])}
       </main>
     `
   }));

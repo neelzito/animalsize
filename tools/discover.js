@@ -26,6 +26,27 @@ const journeys = {
   giraffe: ["giants"],
   "african-bush-elephant": ["giants", "dinosaur"]
 };
+// The ten animals in Explain my World's Prehistoric Giants tool, with the
+// living animal it shows them next to by default
+const prehistoric = {
+  argentinosaurus: ["Argentinosaurus", "blue-whale"],
+  spinosaurus: ["Spinosaurus", "saltwater-crocodile"],
+  velociraptor: ["Velociraptor", "human"],
+  "tyrannosaurus-rex": ["T. rex", "african-bush-elephant"],
+  triceratops: ["Triceratops", "white-rhinoceros"],
+  quetzalcoatlus: ["Quetzalcoatlus", "giraffe"],
+  titanoboa: ["Titanoboa", "reticulated-python"],
+  megalodon: ["Megalodon", "great-white-shark"],
+  smilodon: ["Smilodon", "african-lion"],
+  "woolly-mammoth": ["the woolly mammoth", "asian-elephant"]
+};
+const partners = new Set(["human", "school-bus", "african-bush-elephant", "asian-elephant", "giraffe", "white-rhinoceros", "african-lion", "saltwater-crocodile", "reticulated-python", "great-white-shark", "blue-whale", "ostrich", "wandering-albatross"]);
+function timeCard(id, other) {
+  const [name, partner] = prehistoric[id];
+  const b = partners.has(other) ? other : partner;
+  return [id, "Explain my World · Prehistoric Giants", world + "tools/prehistoric/?a=" + id + "&b=" + b, "When did " + name + " live?"];
+}
+
 const atlas = {
   africa: ["Africa", "giraffe", "african-bush-elephant", "cheetah", "african-lion", "plains-zebra", "ostrich", "african-wild-dog"],
   asia: ["Asia", "giant-panda", "asian-elephant", "bengal-tiger", "snow-leopard"],
@@ -36,8 +57,12 @@ const atlas = {
   antarctica: ["Antarctica", "emperor-penguin", "gentoo-penguin"]
 };
 
-module.exports = function discover(key) {
+// key is "/", "/speed/", an animal id, or "a-vs-b" for a matchup page
+module.exports = function discover(key, pair = []) {
   const links = (journeys[key] || []).map(id => cards[id]);
+  if (prehistoric[key]) links.unshift(timeCard(key));
+  const [a, b] = pair;
+  for (const [id, other] of [[a, b], [b, a]]) if (prehistoric[id]) links.push(timeCard(id, other));
   for (const [slug, [name, ...ids]] of Object.entries(atlas)) {
     if (ids.includes(key)) links.push([key, "Explain my World · Atlas", world + "explore/atlas/" + slug + "/", "Explore " + name + " on the map"]);
   }
