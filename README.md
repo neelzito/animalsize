@@ -55,3 +55,12 @@ Drop optional Markdown files into `content/animals/<id>.md` (see `content/animal
 ## Moving to Its Own Repository
 
 This folder is completely self-contained. When ready, move `animalsize/` to `MILIVON/Projects/animalsize` and run `git init`.
+
+## Explain my World comparison library
+
+Animal Size owns its animal measurements and illustrations. The shared importer
+in the apps checkout reads those files. Its public export refreshes
+`content/search-names.json` with German and available Traditional Chinese names.
+The site build adds those search terms to the browser data without changing the
+English records. Rebuild with `node tools/build_site.js` after refreshing the
+snapshot. No sibling repository is required for the website build.

@@ -1,0 +1,32 @@
+/* Optional predictions sit beside the controls, before the answer. */
+.guess {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.guess summary { cursor: pointer; padding: 12px 18px; font-weight: 800; color: var(--accent); }
+.guess summary span { padding-left: 32px; background: url(../img/star.svg) left center / 23px no-repeat; }
+.guess[open] { border-color: var(--accent); }
+.guess-body { padding: 0 18px 16px; }
+.guess .guess-body h2 { font: 660 clamp(20px, 2.4vw, 27px)/1.2 var(--font-display); margin: 0 0 14px; letter-spacing: -.025em; }
+.guess-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.guess-options button { background: var(--surface-2); color: var(--ink); min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 24px; cursor: pointer; font-weight: 750; max-width: 100%; }
+.guess-options button:hover { border-color: var(--accent); }
+.guess-options button[aria-pressed="true"] { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
+.guess-options button:disabled { cursor: default; }
+.guess [role="status"]:not(:empty) { font-weight: 750; margin-top: 14px; }
+.guess-body p { margin: 6px 0 0; color: var(--ink-2); }
+.guess-body p:empty { display: none; }
+.guess[open]:not([hidden], .solved) + .stage-card { visibility: hidden; max-height: 0; padding-block: 0; margin: 0; border-block: 0; }
+.guess[open]:not([hidden], .solved) ~ :is(.insight, .data-grid, #ratio-section, .card:has(#specs-body, #data-table)) { display: none; }
+body:has(.guess[open]:not([hidden], .solved)) .lane-v { visibility: hidden; }
+
+.guess-scale:not(:empty) { max-width: 560px; margin-block: 14px; }
+.guess-scale strong { display: block; padding: 6px 10px; text-align: center; background: var(--accent); color: var(--accent-ink); border-radius: 6px; }
+.guess-scale > div { display: flex; margin-top: 4px; }
+.guess-scale span { min-width: 0; line-height: 30px; text-align: center; font-weight: 850; color: var(--midnight); background: var(--gold); border-radius: 5px; box-shadow: inset 0 0 0 1px var(--surface); }
+.guess-scale .partial { background: repeating-linear-gradient(120deg, var(--gold) 0 4px, var(--cream) 4px 8px); }
+.guess-scale small { font-weight: 700; }

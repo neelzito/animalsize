@@ -173,7 +173,7 @@
       } else {
         r.distLabel = "100 body lengths";
         r.realSec = 100 / r.blps;
-        r.simSec = Math.min(r.realSec, 15);
+        r.simSec = r.realSec; // Apply one playback speed to the whole field below.
       }
     });
     return list;
@@ -181,6 +181,7 @@
 
   function drawLanes() {
     runners = buildLineup();
+    challenge.lineup(runners);
     resultEl.innerHTML = "";
     clockEl.textContent = "0.00 s";
     subEl.textContent = state.mode === "burst"
@@ -218,13 +219,17 @@
   function startRace() {
     stopRace();
     if (!runners.length) return;
+    challenge.start();
+    resultEl.textContent = "";
+    runners.forEach(function (r) { r.timeEl.textContent = ""; });
     var start = performance.now();
     var maxSim = Math.max.apply(null, runners.map(function (r) { return r.simSec; }));
     // Cap animation at 12 seconds so slow animals don't drag forever
     var timeScale = maxSim > 12 ? maxSim / 12 : 1;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function tick(now) {
-      var elapsedSim = ((now - start) / 1000) * timeScale;
+      var elapsedSim = reduced ? maxSim : Math.min(maxSim, ((now - start) / 1000) * timeScale);
       var displayClock = state.mode === "endurance" ? elapsedSim * 8 : elapsedSim;
       clockEl.textContent = displayClock.toFixed(2) + " s";
 
@@ -244,6 +249,9 @@
       if (!allDone) {
         raf = requestAnimationFrame(tick);
       } else {
+        challenge.finish(runners, "realSec", state.mode === "relative"
+          ? "Try the 100 m sprint. Explain why a body length is a different distance for each animal."
+          : "Try racing by body lengths. Will a smaller animal have a better chance? Explain your guess.");
         var ranked = runners.slice().sort(function (a, b) { return a.realSec - b.realSec; });
         resultEl.innerHTML = "<strong>Finish order (" + ranked[0].distLabel + "):</strong> "
           + ranked.map(function (r, idx) {

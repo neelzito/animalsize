@@ -2,6 +2,10 @@
 const world = "https://www.explainmyworld.com/en/";
 const dogs = "https://dogsizecomparison.com/";
 const cards = {
+  atlas: ["blue-whale", "Explain my World · Atlas", world + "apps/atlas/", "Follow a blue whale through the oceans in Atlas"],
+  worksheet: ["blue-whale", "Print and play", world + "parents-teachers/#sheet-whale", "Measure a whale with buses and cars"],
+  dinosaur: ["tyrannosaurus-rex", "Animal Size", "/?guess=1&a=tyrannosaurus-rex,african-bush-elephant", "Which weighed more, a T. rex or an elephant?"],
+  fossils: ["tyrannosaurus-rex", "Print and play", world + "parents-teachers/#sheet-giants", "Read a dinosaur’s weight range"],
   whale: ["blue-whale", "Animal Size", "/?a=blue-whale&ref=school-bus", "How many school buses long is a blue whale?"],
   wolf: ["northwestern-wolf", "Animal Size", "/?a=great-dane,northwestern-wolf", "Is a Great Dane taller than a wolf?"],
   race: ["cheetah", "Animal Speed Race", "/speed/?a=greyhound,cheetah", "Can a Greyhound outrun a cheetah?"],
@@ -11,15 +15,16 @@ const cards = {
   giants: ["giraffe", "Animal Size", "/?a=giraffe,african-bush-elephant", "Which stands taller, a giraffe or an elephant?"]
 };
 const journeys = {
-  "/": ["whale", "race", "breeds"],
+  "/": ["whale", "race", "breeds", "worksheet", "dinosaur", "atlas"],
   "/speed/": ["runners", "wolf"],
-  "blue-whale": ["whale"],
+  "blue-whale": ["whale", "worksheet", "atlas"],
+  "tyrannosaurus-rex": ["dinosaur", "fossils"],
   "northwestern-wolf": ["wolf", "story"],
   "great-dane": ["wolf", "breeds", "story"],
   greyhound: ["race", "runners"],
   cheetah: ["race"],
   giraffe: ["giants"],
-  "african-bush-elephant": ["giants"]
+  "african-bush-elephant": ["giants", "dinosaur"]
 };
 const atlas = {
   africa: ["Africa", "giraffe", "african-bush-elephant", "cheetah", "african-lion", "plains-zebra", "ostrich", "african-wild-dog"],

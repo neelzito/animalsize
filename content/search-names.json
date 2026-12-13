@@ -1,0 +1,359 @@
+{
+  "african-bush-elephant": {
+    "de": "Afrikanischer Elefant",
+    "zhHant": "非洲草原象"
+  },
+  "african-leopard": {
+    "de": "Afrikanischer Leopard"
+  },
+  "african-lion": {
+    "de": "Afrikanischer Löwe",
+    "zhHant": "非洲獅"
+  },
+  "african-wild-dog": {
+    "de": "Afrikanischer Wildhund"
+  },
+  "american-alligator": {
+    "de": "Mississippi-Alligator"
+  },
+  "american-bison": {
+    "de": "Amerikanischer Bison",
+    "zhHant": "美洲野牛"
+  },
+  "american-black-bear": {
+    "de": "Amerikanischer Schwarzbär"
+  },
+  "andean-condor": {
+    "de": "Andenkondor",
+    "zhHant": "安第斯神鷹"
+  },
+  "arabian-horse": {
+    "de": "Araber"
+  },
+  "argentinosaurus": {
+    "de": "Argentinosaurus"
+  },
+  "asian-elephant": {
+    "de": "Asiatischer Elefant",
+    "zhHant": "亞洲象"
+  },
+  "bald-eagle": {
+    "de": "Weißkopfseeadler",
+    "zhHant": "白頭海鵰"
+  },
+  "basking-shark": {
+    "de": "Riesenhai"
+  },
+  "bee-hummingbird": {
+    "de": "Bienenelfe"
+  },
+  "beluga-whale": {
+    "de": "Belugawal",
+    "zhHant": "白鯨"
+  },
+  "bengal-tiger": {
+    "de": "Bengalischer Tiger",
+    "zhHant": "孟加拉虎"
+  },
+  "black-mamba": {
+    "de": "Schwarze Mamba"
+  },
+  "black-rhinoceros": {
+    "de": "Spitzmaulnashorn"
+  },
+  "blue-whale": {
+    "de": "Blauwal",
+    "zhHant": "藍鯨"
+  },
+  "blue-wildebeest": {
+    "de": "Streifengnu"
+  },
+  "bluefin-tuna": {
+    "de": "Roter Thun"
+  },
+  "bornean-orangutan": {
+    "de": "Borneo-Orang-Utan",
+    "zhHant": "婆羅洲猩猩"
+  },
+  "bottlenose-dolphin": {
+    "de": "Großer Tümmler"
+  },
+  "bull-shark": {
+    "de": "Bullenhai"
+  },
+  "cape-buffalo": {
+    "de": "Kaffernbüffel"
+  },
+  "capybara": {
+    "de": "Wasserschwein (Capybara)",
+    "zhHant": "水豚"
+  },
+  "cheetah": {
+    "de": "Gepard",
+    "zhHant": "獵豹"
+  },
+  "chimpanzee": {
+    "de": "Schimpanse"
+  },
+  "cougar": {
+    "de": "Puma"
+  },
+  "coyote": {
+    "de": "Kojote"
+  },
+  "domestic-cat": {
+    "de": "Hauskatze"
+  },
+  "dromedary-camel": {
+    "de": "Dromedar"
+  },
+  "eastern-gorilla": {
+    "de": "Östlicher Gorilla"
+  },
+  "elk": {
+    "de": "Wapiti"
+  },
+  "emperor-penguin": {
+    "de": "Kaiserpinguin",
+    "zhHant": "皇帝企鵝"
+  },
+  "eurasian-lynx": {
+    "de": "Eurasischer Luchs"
+  },
+  "fin-whale": {
+    "de": "Finnwal"
+  },
+  "galapagos-tortoise": {
+    "de": "Galápagos-Riesenschildkröte",
+    "zhHant": "加拉帕戈斯象龜"
+  },
+  "gentoo-penguin": {
+    "de": "Eselspinguin",
+    "zhHant": "巴布亞企鵝"
+  },
+  "giant-manta-ray": {
+    "de": "Riesenmanta"
+  },
+  "giant-panda": {
+    "de": "Großer Panda",
+    "zhHant": "大熊貓"
+  },
+  "giant-squid": {
+    "de": "Riesenkalmar",
+    "zhHant": "大王烏賊"
+  },
+  "giraffe": {
+    "de": "Giraffe"
+  },
+  "golden-eagle": {
+    "de": "Steinadler"
+  },
+  "great-dane": {
+    "de": "Deutsche Dogge"
+  },
+  "great-hammerhead": {
+    "de": "Großer Hammerhai"
+  },
+  "great-horned-owl": {
+    "de": "Virginia-Uhu"
+  },
+  "great-white-shark": {
+    "de": "Weißer Hai"
+  },
+  "green-anaconda": {
+    "de": "Grüne Anakonda"
+  },
+  "greyhound": {
+    "de": "Greyhound"
+  },
+  "grizzly-bear": {
+    "de": "Grizzlybär",
+    "zhHant": "灰熊"
+  },
+  "harpy-eagle": {
+    "de": "Harpie"
+  },
+  "hippopotamus": {
+    "de": "Flusspferd"
+  },
+  "holstein-cow": {
+    "de": "Holstein-Rind"
+  },
+  "honey-badger": {
+    "de": "Honigdachs"
+  },
+  "humpback-whale": {
+    "de": "Buckelwal",
+    "zhHant": "座頭鯨"
+  },
+  "impala": {
+    "de": "Impala"
+  },
+  "jaguar": {
+    "de": "Jaguar",
+    "zhHant": "美洲豹"
+  },
+  "king-cobra": {
+    "de": "Königskobra"
+  },
+  "kodiak-bear": {
+    "de": "Kodiakbär"
+  },
+  "komodo-dragon": {
+    "de": "Komodowaran",
+    "zhHant": "科莫多龍"
+  },
+  "leatherback-sea-turtle": {
+    "de": "Lederschildkröte"
+  },
+  "mandrill": {
+    "de": "Mandrill"
+  },
+  "megalodon": {
+    "de": "Megalodon"
+  },
+  "moose": {
+    "de": "Elch",
+    "zhHant": "駝鹿"
+  },
+  "nile-crocodile": {
+    "de": "Nilkrokodil"
+  },
+  "northwestern-wolf": {
+    "de": "Mackenzie-Wolf"
+  },
+  "olive-baboon": {
+    "de": "Anubispavian"
+  },
+  "orca": {
+    "de": "Orca (Schwertwal)",
+    "zhHant": "殺人鯨 (Orca)"
+  },
+  "ostrich": {
+    "de": "Strauß"
+  },
+  "peregrine-falcon": {
+    "de": "Wanderfalke"
+  },
+  "plains-zebra": {
+    "de": "Steppenzebra"
+  },
+  "polar-bear": {
+    "de": "Eisbär",
+    "zhHant": "北極熊"
+  },
+  "pronghorn": {
+    "de": "Gabelbock"
+  },
+  "quetzalcoatlus": {
+    "de": "Quetzalcoatlus"
+  },
+  "red-fox": {
+    "de": "Rotfuchs"
+  },
+  "red-kangaroo": {
+    "de": "Rotes Riesenkänguru",
+    "zhHant": "紅袋鼠"
+  },
+  "reindeer": {
+    "de": "Rentier"
+  },
+  "reticulated-python": {
+    "de": "Netzpython"
+  },
+  "ring-tailed-lemur": {
+    "de": "Katta (Ringelschwanz-Lemur)",
+    "zhHant": "環尾狐猴"
+  },
+  "sailfish": {
+    "de": "Segelfisch"
+  },
+  "saltwater-crocodile": {
+    "de": "Leistenkrokodil",
+    "zhHant": "鹹水鱷（灣鱷）"
+  },
+  "sea-otter": {
+    "de": "Seeotter",
+    "zhHant": "海獺"
+  },
+  "shire-horse": {
+    "de": "Shire Horse"
+  },
+  "siberian-tiger": {
+    "de": "Sibirischer Tiger"
+  },
+  "sloth-bear": {
+    "de": "Lippenbär"
+  },
+  "smilodon": {
+    "de": "Smilodon"
+  },
+  "snow-leopard": {
+    "de": "Schneeleopard",
+    "zhHant": "雪豹"
+  },
+  "southern-cassowary": {
+    "de": "Helmkasuar"
+  },
+  "southern-elephant-seal": {
+    "de": "Südlicher See-Elefant"
+  },
+  "sperm-whale": {
+    "de": "Pottwal",
+    "zhHant": "抹香鯨"
+  },
+  "spinosaurus": {
+    "de": "Spinosaurus"
+  },
+  "spotted-hyena": {
+    "de": "Tüpfelhyäne"
+  },
+  "sun-bear": {
+    "de": "Malaienbär"
+  },
+  "three-toed-sloth": {
+    "de": "Dreifinger-Faultier",
+    "zhHant": "三趾樹懶"
+  },
+  "tiger-shark": {
+    "de": "Tigerhai"
+  },
+  "titanoboa": {
+    "de": "Titanoboa"
+  },
+  "triceratops": {
+    "de": "Triceratops"
+  },
+  "tyrannosaurus-rex": {
+    "de": "Tyrannosaurus rex"
+  },
+  "velociraptor": {
+    "de": "Velociraptor"
+  },
+  "walrus": {
+    "de": "Walross"
+  },
+  "wandering-albatross": {
+    "de": "Wanderalbatros",
+    "zhHant": "漂泊信天翁"
+  },
+  "whale-shark": {
+    "de": "Walhai",
+    "zhHant": "鯨鯊"
+  },
+  "white-rhinoceros": {
+    "de": "Breitmaulnashorn"
+  },
+  "white-tailed-deer": {
+    "de": "Weißwedelhirsch"
+  },
+  "wild-boar": {
+    "de": "Wildschwein"
+  },
+  "wolverine": {
+    "de": "Vielfraß"
+  },
+  "woolly-mammoth": {
+    "de": "Wollhaarmammut"
+  }
+}

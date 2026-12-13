@@ -264,3 +264,6 @@ table.specs td.num-col { font-variant-numeric: tabular-nums; white-space: nowrap
 .discover a:hover { border-color: var(--accent); text-decoration: underline; }
 .discover img { width: min(30%, 100px); object-fit: contain; }
 .discover small { display: block; color: var(--accent); font-size: 13px; margin-bottom: 5px; }
+
+/* Inline links must also be identifiable without colour. */
+main p a, main figcaption a, .site-header .muted a { text-decoration: underline; text-underline-offset: .15em; }

@@ -57,6 +57,7 @@
 
   function syncUrl() {
     var p = new URLSearchParams();
+    if (new URLSearchParams(location.search).get("guess") === "1") p.set("guess", "1");
     p.set("a", state.items.map(function (it) {
       return it.posture !== "default" ? it.id + ":" + it.posture : it.id;
     }).join(","));
@@ -505,13 +506,66 @@
     }).join("");
   }
 
+  function askSize() {
+    const animals = state.items.map(item => BY_ID[item.id]);
+    const ref = REF_BY_ID[state.refId];
+    const first = animals[0];
+    if (!first) return challenge.clear();
+    const metric = first.postures[state.items[0].posture].scaleMetric;
+    if (ref && ref.scaleMetric === "length" && metric === "length") {
+      const length = metricValCm(first, metric);
+      const ratio = length / ref.lengthCm;
+      if (ratio >= 1.5) {
+        const nearest = Math.round(ratio);
+        const choices = [...new Set([1, 2, nearest, nearest + 2])].sort((a, b) => a - b);
+        const unit = ref.id === "school-bus" ? "bus" : "car";
+        return challenge.compare(
+          "About how many " + unit + " lengths match the " + first.name + "?",
+          choices.map(String), choices.indexOf(nearest),
+          first.name + " · " + fmtLen(length) + ". " + ref.name + " · " + fmtLen(ref.lengthCm) +
+            ". That’s about " + ratio.toFixed(1) + " " + unit + " lengths.",
+          unit === "bus" ? "Switch to a car. Explain why you need more cars even though the animal stays the same size."
+            : "Switch to a school bus. Will you need more or fewer of them?",
+          {whole: first.name + " · " + fmtLen(length), unit: ref.name + " · " + fmtLen(ref.lengthCm), ratio});
+      }
+    }
+    const weighed = animals.filter(animal => weightValKg(animal) > 0);
+    if (weighed.length < 2) return challenge.clear();
+    const firstAnimal = weighed[0];
+    const second = weighed.find(animal => fmtWeight(weightValKg(animal)) !== fmtWeight(weightValKg(firstAnimal)));
+    if (!second) return challenge.clear();
+    const pair = [firstAnimal, second];
+    const weights = pair.map(weightValKg);
+    const winner = weights[0] > weights[1] ? 0 : 1;
+    const ratio = weights[winner] / weights[1 - winner];
+    const fact = pair.map((animal, i) => animal.name + " · " + fmtWeight(weights[i])).join(". ") + ".";
+    challenge.compare("Which animal weighs more in this comparison?", pair.map(animal => animal.name), winner,
+      fact + (ratio >= 1.1 ? " The " + pair[winner].name + " weighs about " + ratio.toFixed(1) + " times as much." : " Their weights are close."),
+      "Point to each animal. Does the one that weighs more also look taller? Show someone how you checked.",
+      {whole: pair[winner].name + " · " + fmtWeight(weights[winner]),
+        unit: pair[1 - winner].name + " · " + fmtWeight(weights[1 - winner]), ratio});
+  }
+
+  function updateRaceLink() {
+    const link = document.getElementById("race-selection");
+    const eligible = state.items.filter(item => BY_ID[item.id].speed?.topKmh);
+    const ids = [...new Set(eligible.map(item => item.id))].slice(0, 5);
+    const ready = ids.length >= 2;
+    link.href = ready ? "speed/?guess=1&a=" + ids.join(",") : "speed/";
+    link.textContent = !ready ? "Explore animal races →"
+      : ids.length === state.items.length ? "Race these animals →"
+      : "Race the first " + ids.length + " animals with speed data →";
+  }
+
   function render() {
     humanWrap.style.display = state.refId === "human" ? "inline-flex" : "none";
     humanOut.textContent = fmtLen(state.humanCm);
     renderChips();
     renderStage();
+    askSize();
     renderRatios();
     renderSpecs();
+    updateRaceLink();
     syncUrl();
   }
 
