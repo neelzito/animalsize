@@ -267,3 +267,12 @@ table.specs td.num-col { font-variant-numeric: tabular-nums; white-space: nowrap
 
 /* Inline links must also be identifiable without colour. */
 main p a, main figcaption a, .site-header .muted a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* App promo card (Explain my World: Space), campaign-tagged App Store link */
+.app-promo { display: flex; align-items: center; gap: 14px; max-width: 460px; margin-top: 16px; padding: 12px 14px; border: 1px solid #fff3; border-radius: 14px; background: #ffffff0d; }
+.app-promo img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+.app-promo div { min-width: 0; }
+.app-promo strong { display: block; color: var(--cream); font-size: 15px; margin: 0; }
+.app-promo p { margin: 2px 0 8px; font-size: 13px; color: #fff3dccc; }
+.app-promo a.store-btn { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--gold); color: var(--midnight); font-weight: 700; font-size: 13px; text-decoration: none; }
+.app-promo a.store-btn:hover { background: var(--cream); color: var(--midnight); }
