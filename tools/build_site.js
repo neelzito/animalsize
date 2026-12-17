@@ -774,7 +774,8 @@ writeOut("legal-notice/index.html", layout({
       </section>
       <section class="card">
         <h2 id="privacy">Privacy</h2>
-        <p>Animal Size runs without ads, visitor analytics or accounts. Your browser saves your theme on this device. Clear site data to reset it. A shared comparison link can include the animals and reference you selected.</p>
+        <p>Animal Size runs without ads or accounts. Your browser saves your theme on this device. Clear site data to reset it. A shared comparison link can include the animals and reference you selected.</p>
+        <p>We count visits with Cloudflare Web Analytics. It sets no cookies and stores nothing on your device. For each page view, Cloudflare receives technical data such as the page address, the referring page, your browser type and your IP address, and shows us only totals. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's privacy policy</a>.</p>
         <p>Our hosting provider receives ordinary web requests, including your IP address. Other sites have their own privacy policies.</p>
       </section>
       <section class="card">
