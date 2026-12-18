@@ -192,7 +192,7 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   const navigation = sections.map(([url, label]) => {
     const active = canonicalPath === url ? ' aria-current="page"'
       : url !== "/" && canonicalPath.startsWith(url) ? ' aria-current="location"' : "";
-    return `<a href="${root}${url.slice(1)}index.html"${active}>${label}</a>`;
+    return `<a href="${(root + url.slice(1)) || "./"}"${active}>${label}</a>`;
   }).join("\n        ");
   const family = `<a href="${world}">Explain my World</a>
         <a href="${world}explore/">Explore topics</a>
@@ -233,7 +233,7 @@ ${analyticsTag()}
   <header class="topbar">
     <div class="wrap topbar-in">
       <div class="identity">
-        <a class="brand" href="${root}index.html"><img src="${root}img/star.svg" width="32" height="32" alt="" />Animal Size</a>
+        <a class="brand" href="${root || "./"}"><img src="${root}img/star.svg" width="32" height="32" alt="" />Animal Size</a>
         <details class="family">
           <summary>An Explain my World project</summary>
           <nav aria-label="Explore our world">
@@ -280,7 +280,7 @@ ${analyticsTag()}
     </div>
     <div class="wrap credits">
       <span>© 2026 ${esc(site.publisher)} · animalsize.com</span>
-      <a href="${root}legal-notice/index.html">Legal Notice &amp; Privacy</a>
+      <a href="${root}legal-notice/">Legal Notice &amp; Privacy</a>
     </div>
   </footer>
   <script src="${root}js/animals-data.js"></script>
@@ -335,7 +335,7 @@ const animalsIndexBody = `
       ${animals.map((a) => `
         <div class="animal-card-wrap" data-group="${esc(a.groupLabel)}" data-id="${a.id}" data-name="${esc(a.name)}">
           <button type="button" class="pick-chk" aria-pressed="false" aria-label="Select ${esc(a.name)} to compare" title="Select to compare">✓</button>
-          <a class="animal-card" href="${a.id}/index.html">
+          <a class="animal-card" href="${a.id}/">
             <div class="thumb">${ANIMAL_IMAGES[a.id] ? `<img src="../img/animals/thumb/${a.id}.webp" alt="${esc(a.name)}" loading="lazy" style="max-height:66px;max-width:100%;object-fit:contain;"/>` : Renderer.renderSvg(a.shape, a.extinct ? "var(--extinct)" : "var(--accent)")}</div>
             <h3>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h3>
             <div class="meta">${esc(a.groupLabel)} · ${fmtLen(primaryCm(a))} · ${a.speed ? `${a.speed.topKmh} km/h` : ""}</div>
@@ -348,7 +348,7 @@ const animalsIndexBody = `
     <div class="tray-chips" id="tray-chips"></div>
     <div class="tray-actions">
       <button type="button" class="btn-ghost" id="tray-clear">Clear</button>
-      <a class="btn" id="tray-go" href="../index.html">Compare →</a>
+      <a class="btn" id="tray-go" href="../">Compare →</a>
     </div>
   </div>
   <script>
@@ -382,7 +382,7 @@ const animalsIndexBody = `
           return '<span class="tray-chip">' + p.name + '<button type="button" data-rm="' + p.id + '" aria-label="Remove ' + p.name + '">×</button></span>';
         }).join("");
         goLink.textContent = "Compare (" + picked.length + ") →";
-        goLink.href = "../index.html?a=" + picked.map(function(p){ return p.id; }).join(",");
+        goLink.href = "../?a=" + picked.map(function(p){ return p.id; }).join(",");
       }
 
       grid.addEventListener("click", function(e){
@@ -470,7 +470,7 @@ for (const a of animals) {
 
   const bodyHtml = `
     <header class="site-header"><div class="wrap">
-      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../index.html">Animals</a> · ${esc(a.groupLabel)} · <em>${esc(a.latin)}</em></div>
+      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../">Animals</a> · ${esc(a.groupLabel)} · <em>${esc(a.latin)}</em></div>
       <h1>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h1>
       <p class="lede">${esc(a.region)}${a.size.record && a.size.record.note ? " — " + esc(a.size.record.note) : ""}</p>
     </div></header>
@@ -478,7 +478,7 @@ for (const a of animals) {
       <section class="stage-card">
         <div class="stage-meta">
           <span><strong>${esc(a.name)}</strong> next to a 175 cm human (to scale)</span>
-          <a class="btn" href="../../index.html?a=${a.id}">Open in Size Tool →</a>
+          <a class="btn" href="../../?a=${a.id}">Open in Size Tool →</a>
         </div>
         ${svg}
       </section>
@@ -499,7 +499,7 @@ for (const a of animals) {
 
       ${aboutHtml ? `<section class="card"><h2>About the ${esc(a.name)}</h2>${aboutHtml}</section>` : ""}
 
-      ${a.speed && a.speed.note ? `<section class="card"><h2>Speed &amp; Movement</h2><p style="margin:0;color:var(--ink-2);">${esc(a.speed.note)} <a href="../../speed/index.html">Test in the Speed Race Simulator →</a></p></section>` : ""}
+      ${a.speed && a.speed.note ? `<section class="card"><h2>Speed &amp; Movement</h2><p style="margin:0;color:var(--ink-2);">${esc(a.speed.note)} <a href="../../speed/">Test in the Speed Race Simulator →</a></p></section>` : ""}
 
       <section class="card">
         <h2>Frequently Asked Questions</h2>
@@ -515,7 +515,7 @@ ${discover(a.id)}
               const other = BY_ID[m.a === a.id ? m.b : m.a];
               if (!other) return "";
               const slug = `${m.a}-vs-${m.b}`;
-              return `<a class="animal-card" href="../../compare/${slug}/index.html"><h3>${esc(a.name)} vs. ${esc(other.name)}</h3><div class="meta">Side-by-side scale &amp; stats →</div></a>`;
+              return `<a class="animal-card" href="../../compare/${slug}/"><h3>${esc(a.name)} vs. ${esc(other.name)}</h3><div class="meta">Side-by-side scale &amp; stats →</div></a>`;
             }).join("")}
           </div>
         </section>
@@ -551,7 +551,7 @@ writeOut("compare/index.html", layout({
         ${validComparisons.map((c) => {
           const A = BY_ID[c.a], B = BY_ID[c.b];
           const slug = `${c.a}-vs-${c.b}`;
-          return `<a class="animal-card" href="${slug}/index.html">
+          return `<a class="animal-card" href="${slug}/">
             <div class="meta">${esc(c.tag || "Comparison")}</div>
             <h3>${esc(A.name)} vs. ${esc(B.name)}</h3>
             <div class="meta">${fmtLen(primaryCm(A))} vs. ${fmtLen(primaryCm(B))}</div>
@@ -624,7 +624,7 @@ for (const c of [...validComparisons, ...legacyComparisons]) {
     ldJson: cmpLd,
     bodyHtml: `
       <header class="site-header"><div class="wrap">
-        <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../index.html">Matchups</a> · ${esc(c.tag || "Comparison")}</div>
+        <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../">Matchups</a> · ${esc(c.tag || "Comparison")}</div>
         <h1>${esc(A.name)} vs. ${esc(B.name)}</h1>
         <p class="lede">${weightRatio ? `By typical adult male mass, the ${esc(heavier.name)} is roughly ${weightRatio}× heavier than the ${esc(lighter.name)}.` : `Side-by-side scale comparison of ${esc(A.name)} and ${esc(B.name)}.`}</p>
       </div></header>
@@ -632,7 +632,7 @@ for (const c of [...validComparisons, ...legacyComparisons]) {
         <section class="stage-card">
           <div class="stage-meta">
             <span>Drawn to scale next to a 175 cm human</span>
-            <a class="btn" href="../../index.html?a=${A.id},${B.id}">Customize in Size Tool →</a>
+            <a class="btn" href="../../?a=${A.id},${B.id}">Customize in Size Tool →</a>
           </div>
           ${svg}
         </section>
@@ -640,7 +640,7 @@ for (const c of [...validComparisons, ...legacyComparisons]) {
           <h2>Key Numbers Side by Side</h2>
           <div class="table-wrap">
             <table class="specs">
-              <thead><tr><th>Metric</th><th><a href="../../animals/${A.id}/index.html">${esc(A.name)}</a></th><th><a href="../../animals/${B.id}/index.html">${esc(B.name)}</a></th></tr></thead>
+              <thead><tr><th>Metric</th><th><a href="../../animals/${A.id}/">${esc(A.name)}</a></th><th><a href="../../animals/${B.id}/">${esc(B.name)}</a></th></tr></thead>
               <tbody>
                 <tr><td>Primary size (♂)</td><td class="num-col">${fmtLen(primaryCm(A))}</td><td class="num-col">${fmtLen(primaryCm(B))}</td></tr>
                 <tr><td>Body length (♂)</td><td class="num-col">${fmtRangeLen(A.size.length && A.size.length.m)}</td><td class="num-col">${fmtRangeLen(B.size.length && B.size.length.m)}</td></tr>
@@ -671,7 +671,7 @@ const fastestByDomain = (dom) => animals
 const speedTableRows = (list) => list.map((a, i) => `
   <tr>
     <td class="num-col">${i + 1}</td>
-    <td><a href="../animals/${a.id}/index.html"><strong>${esc(a.name)}</strong></a></td>
+    <td><a href="../animals/${a.id}/"><strong>${esc(a.name)}</strong></a></td>
     <td class="num-col">${a.speed.topKmh} km/h (${Math.round(a.speed.topKmh / 1.609344)} mph)${a.speed.est ? " est." : ""}</td>
     <td class="num-col">${a.speed.sustainedKmh ? `${a.speed.sustainedKmh} km/h` : "—"}</td>
   </tr>

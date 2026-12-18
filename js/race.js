@@ -133,7 +133,7 @@
       list.push({
         id: a.id,
         name: a.name + (a.speed.est ? " (est.)" : ""),
-        url: "../animals/" + a.id + "/index.html",
+        url: "../animals/" + a.id + "/",
         shape: a.shape,
         kmh: kmh,
         blps: blps,
