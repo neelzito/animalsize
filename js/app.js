@@ -494,7 +494,7 @@
       var biteStr = a.extras && a.extras.bitePsi ? a.extras.bitePsi.toLocaleString() + " PSI" : "—";
       var lifeStr = a.extras && a.extras.lifespan ? a.extras.lifespan[0] + "–" + a.extras.lifespan[1] + " yr" : "—";
       return '<tr>'
-        + '<td><a href="animals/' + a.id + '/index.html"><strong>' + a.name + '</strong></a>'
+        + '<td><a href="animals/' + a.id + '/"><strong>' + a.name + '</strong></a>'
         + (a.extinct ? '<span class="badge-extinct">Extinct</span>' : '') + '</td>'
         + '<td class="num-col">' + fmtLen(valCm) + ' <span class="muted">(' + metricLabel(p.scaleMetric) + ')</span></td>'
         + '<td class="num-col">' + fmtLen(lenCm) + '</td>'

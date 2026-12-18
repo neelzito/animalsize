@@ -69,7 +69,7 @@
         var item = document.createElement("li");
         var link = document.createElement("a");
         var group = document.createElement("small");
-        link.href = rootPrefix + "animals/" + animal.id + "/index.html";
+        link.href = rootPrefix + "animals/" + animal.id + "/";
         link.textContent = animal.name;
         group.textContent = animal.groupLabel;
         link.appendChild(group);
