@@ -557,6 +557,10 @@
       : "Race the first " + ids.length + " animals with speed data →";
   }
 
+  // The first draw on page load leaves the address alone: rewriting it there
+  // (e.g. / to /?a=polar-bear,...) looks like a redirect to search engines.
+  // Every change after that keeps the address in step for sharing.
+  var firstRender = true;
   function render() {
     humanWrap.style.display = state.refId === "human" ? "inline-flex" : "none";
     humanOut.textContent = fmtLen(state.humanCm);
@@ -566,7 +570,8 @@
     renderRatios();
     renderSpecs();
     updateRaceLink();
-    syncUrl();
+    if (!firstRender) syncUrl();
+    firstRender = false;
   }
 
   render();
