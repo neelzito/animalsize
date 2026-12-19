@@ -216,11 +216,18 @@
     },
     "extras": {
       "lifespan": [
-        12,
-        15
+        11,
+        12
       ],
       "bitePsi": 1500
-    }
+    },
+    "sources": [
+      {
+        "title": "Animal Diversity Web: Panthera onca (jaguar), University of Michigan Museum of Zoology",
+        "url": "https://animaldiversity.org/accounts/Panthera_onca/",
+        "covers": "shoulder height, length, weight, lifespan"
+      }
+    ]
   },
   {
     "id": "african-leopard",
@@ -951,11 +958,18 @@
     },
     "extras": {
       "lifespan": [
-        20,
-        26
+        10,
+        15
       ],
       "bitePsi": null
-    }
+    },
+    "sources": [
+      {
+        "title": "Animal Diversity Web: Giraffa camelopardalis (giraffe), University of Michigan Museum of Zoology",
+        "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+        "covers": "shoulder height, weight, top speed, lifespan"
+      }
+    ]
   },
   {
     "id": "hippopotamus",
@@ -6400,11 +6414,18 @@
     },
     "extras": {
       "lifespan": [
-        20,
-        35
+        15,
+        30
       ],
       "bitePsi": null
-    }
+    },
+    "sources": [
+      {
+        "title": "Animal Diversity Web: Thunnus thynnus (Atlantic bluefin tuna), University of Michigan Museum of Zoology",
+        "url": "https://animaldiversity.org/accounts/Thunnus_thynnus/",
+        "covers": "length, weight, top speed, lifespan"
+      }
+    ]
   },
   {
     "id": "nile-crocodile",

@@ -21,6 +21,11 @@ const site = readJson("content/site.json");
 const animals = readJson("content/animals.json");
 const references = readJson("content/references.json");
 const comparisons = readJson("content/comparisons.json");
+// "a" or "an" before an animal name ("an African Lion", but "a Eurasian Lynx").
+const art = (name) => (/^[aeio]/i.test(name) && !/^eu/i.test(name) ? "an" : "a");
+const Art = (name) => (art(name) === "an" ? "An" : "A");
+// Plain-English wording for the scale metric shown in the FAQ answer.
+const METRIC_PHRASE = { shoulderHeight: "at the shoulder", totalHeight: "tall", length: "long", wingspan: "from wingtip to wingtip" };
 const photos = fs.existsSync(path.join(ROOT, "content/photos.json")) ? readJson("content/photos.json") : {};
 const ANIMAL_IMAGES = (() => {
   const fp = path.join(ROOT, "js/animal-images.js");
@@ -435,15 +440,15 @@ for (const a of animals) {
   const aboutHtml = readAnimalMd(a.id);
   const faqItems = [
     {
-      q: `How big is a ${a.name} compared to a human?`,
-      a: `An average adult male ${a.name} measures around ${fmtLen(valCm)} (${a.postures.default.scaleMetric}) and weighs ${fmtRangeKg(a.size.weight.m)}, compared to a 175 cm, 75 kg human.`
+      q: `How big is ${art(a.name)} ${a.name} compared to a human?`,
+      a: `An average adult male ${a.name} measures around ${fmtLen(valCm)} ${METRIC_PHRASE[a.postures.default.scaleMetric] || ""} and weighs ${fmtRangeKg(a.size.weight.m)}, compared to a 175 cm, 75 kg human.`
     },
     ...(a.speed ? [{
-      q: `How fast can a ${a.name} move?`,
-      a: `A ${a.name} reaches a top ${a.speed.domain} speed of about ${a.speed.topKmh} km/h (${Math.round(a.speed.topKmh / 1.609344)} mph)${a.speed.est ? " (estimated)" : ""}.`
+      q: `How fast can ${art(a.name)} ${a.name} move?`,
+      a: `${Art(a.name)} ${a.name} reaches a top ${a.speed.domain} speed of about ${a.speed.topKmh} km/h (${Math.round(a.speed.topKmh / 1.609344)} mph)${a.speed.est ? " (estimated)" : ""}.`
     }] : []),
     {
-      q: `How long does a ${a.name} live?`,
+      q: `How long does ${art(a.name)} ${a.name} live?`,
       a: a.extras && a.extras.lifespan ? `Typical lifespan is ${a.extras.lifespan[0]}–${a.extras.lifespan[1]} years.` : `Lifespan varies by habitat and population.`
     }
   ];
@@ -499,6 +504,7 @@ for (const a of animals) {
 
       ${aboutHtml ? `<section class="card"><h2>About the ${esc(a.name)}</h2>${aboutHtml}</section>` : ""}
 
+      ${Array.isArray(a.sources) && a.sources.length ? `<section class="card"><h2>Sources</h2><ul style="margin:0;padding-left:18px;color:var(--ink-2);">${a.sources.map((src) => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a>${src.covers ? ` <span class="muted">(${esc(src.covers)})</span>` : ""}</li>`).join("")}</ul></section>` : ""}
       ${a.speed && a.speed.note ? `<section class="card"><h2>Speed &amp; Movement</h2><p style="margin:0;color:var(--ink-2);">${esc(a.speed.note)} <a href="../../speed/">Test in the Speed Race Simulator →</a></p></section>` : ""}
 
       <section class="card">
@@ -523,7 +529,7 @@ ${discover(a.id)}
     </main>
   `;
   writeOut(`animals/${a.id}/index.html`, layout({
-    title: `How Big Is a ${a.name}? Size, Weight & Speed — Animal Size`,
+    title: `How Big Is ${Art(a.name)} ${a.name}? Size, Weight & Speed — Animal Size`,
     description: `${a.name} size compared to a human, plus typical male and female weight, length, and top speed.`,
     canonicalPath: `/animals/${a.id}/`,
     depth: 2,
@@ -587,11 +593,11 @@ for (const c of [...validComparisons, ...legacyComparisons]) {
   const faster = (A.speed && B.speed) ? (A.speed.topKmh >= B.speed.topKmh ? A : B) : null;
   const cmpFaq = [
     {
-      q: `Which is heavier, a ${A.name} or a ${B.name}?`,
+      q: `Which is heavier, ${art(A.name)} ${A.name} or ${art(B.name)} ${B.name}?`,
       a: weightRatio ? `The ${heavier.name} is heavier on average — roughly ${weightRatio}× the mass of the ${lighter.name} (${fmtRangeKg(heavier.size.weight.m)} vs. ${fmtRangeKg(lighter.size.weight.m)} for adult males).` : `See the weight table above for full male and female ranges.`
     },
     ...(faster ? [{
-      q: `Which is faster, a ${A.name} or a ${B.name}?`,
+      q: `Which is faster, ${art(A.name)} ${A.name} or ${art(B.name)} ${B.name}?`,
       a: `The ${faster.name} has the higher top speed at ${faster.speed.topKmh} km/h, compared to ${(faster === A ? B : A).speed.topKmh} km/h for the ${(faster === A ? B : A).name}.`
     }] : [])
   ];
