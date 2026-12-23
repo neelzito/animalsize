@@ -13,13 +13,25 @@
 
   var COLORS = ["#266b4e", "#2b6cb0", "#c05621", "#805ad5", "#b84276", "#0e7490", "#975a16", "#475569"];
   var PRESETS = [
-    { label: "Bears", ids: ["polar-bear", "grizzly-bear", "american-black-bear"], ref: "human" },
-    { label: "Big Cats", ids: ["siberian-tiger", "african-lion", "jaguar", "cheetah"], ref: "human" },
-    { label: "Ocean Giants", ids: ["blue-whale", "orca", "great-white-shark"], ref: "school-bus" },
-    { label: "Prehistoric", ids: ["tyrannosaurus-rex", "spinosaurus", "african-bush-elephant"], ref: "school-bus" },
-    { label: "Wingspans", ids: ["wandering-albatross", "bald-eagle", "peregrine-falcon"], ref: "human" },
-    { label: "Savanna", ids: ["giraffe", "african-bush-elephant", "hippopotamus", "white-rhinoceros"], ref: "human" }
+    { label: "Bears", items: [{ id: "polar-bear" }, { id: "grizzly-bear" }, { id: "american-black-bear" }], ref: "human" },
+    { label: "Big Cats", items: [{ id: "siberian-tiger" }, { id: "african-lion" }, { id: "jaguar" }, { id: "cheetah" }], ref: "human" },
+    { label: "Ocean Giants", items: [{ id: "blue-whale" }, { id: "orca" }, { id: "great-white-shark" }], ref: "school-bus" },
+    { label: "Prehistoric", items: [{ id: "tyrannosaurus-rex" }, { id: "spinosaurus" }, { id: "african-bush-elephant" }], ref: "school-bus" },
+    { label: "Wingspans", items: [{ id: "wandering-albatross" }, { id: "bald-eagle" }, { id: "peregrine-falcon" }], ref: "human" },
+    { label: "Savanna", items: [{ id: "giraffe" }, { id: "african-bush-elephant" }, { id: "hippopotamus" }, { id: "white-rhinoceros" }], ref: "human" }
   ];
+  (DATA.collections || []).forEach(function (c) {
+    if (!c.preset) return;
+    var list = c.layout === "vs-lineup"
+      ? (c.pairs || []).reduce(function (acc, pair) { acc.push(pair.left, pair.right); return acc; }, []).slice(0, 8)
+      : (c.items || []).slice(0, 8);
+    PRESETS.push({
+      label: c.shortLabel || c.title,
+      items: list,
+      ref: c.ref || "human",
+      humanCm: c.humanCm || null
+    });
+  });
 
   var state = {
     items: [
@@ -164,20 +176,41 @@
   // Populate presets
   presetsEl.innerHTML = PRESETS.map(function (p, i) {
     return '<button type="button" data-preset="' + i + '">' + p.label + '</button>';
-  }).join("");
+  }).join("") + '<a class="btn-ghost" href="posters/" style="text-decoration:none;display:inline-flex;align-items:center;">All Posters →</a>';
   presetsEl.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-preset]");
     if (!btn) return;
     var p = PRESETS[+btn.dataset.preset];
-    state.items = p.ids.filter(function (id) { return !!BY_ID[id]; }).map(function (id) {
-      return { id: id, posture: "default" };
+    state.items = (p.items || []).filter(function (it) { return !!BY_ID[it.id]; }).map(function (it) {
+      var a = BY_ID[it.id];
+      var posture = it.posture && a.postures[it.posture] ? it.posture : "default";
+      return { id: it.id, posture: posture };
     });
     if (p.ref) {
       state.refId = p.ref;
       refSelect.value = p.ref;
     }
+    if (p.humanCm) {
+      state.humanCm = p.humanCm;
+      humanRange.value = String(p.humanCm);
+    }
     render();
   });
+
+  var dlPosterBtn = document.getElementById("download-poster");
+  if (dlPosterBtn && window.PosterExport) {
+    dlPosterBtn.addEventListener("click", async function () {
+      var orig = dlPosterBtn.textContent;
+      dlPosterBtn.disabled = true;
+      dlPosterBtn.textContent = "Rendering PNG…";
+      try {
+        await window.PosterExport.downloadCustomStage(state);
+      } finally {
+        dlPosterBtn.disabled = false;
+        dlPosterBtn.textContent = orig;
+      }
+    });
+  }
 
   // Search box
   searchEl.addEventListener("input", function () {
