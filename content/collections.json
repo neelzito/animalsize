@@ -1,5 +1,49 @@
 [
   {
+    "slug": "largest-bears-ever",
+    "title": "The 6 Largest Bear Species to Ever Live",
+    "shortLabel": "Largest Bears Ever",
+    "kicker": "Taxonomy Showcase",
+    "tag": "Showcase",
+    "layout": "showcase-grid",
+    "theme": "dark",
+    "preset": true,
+    "ref": "human",
+    "showLatin": true,
+    "description": "From the Pleistocene Giant South American Short-Faced Bear to the modern Polar Bear and Kodiak Bear — the six largest ursids in natural history.",
+    "note": "Combines four extinct prehistoric giants with the two largest living bear species, ordered by estimated maximum body mass.",
+    "items": [
+      { "id": "giant-south-american-short-faced-bear" },
+      { "id": "giant-north-american-short-faced-bear" },
+      { "id": "agriotherium" },
+      { "id": "polar-bear" },
+      { "id": "kodiak-bear" },
+      { "id": "cave-bear" }
+    ]
+  },
+  {
+    "slug": "largest-bears-ever-next-to-human",
+    "title": "6 Largest Bears Ever Standing Next to a 6-ft Human",
+    "shortLabel": "Prehistoric Bears vs. Human",
+    "kicker": "To-Scale Poster",
+    "tag": "Scale Grid",
+    "layout": "human-grid",
+    "theme": "dark",
+    "preset": false,
+    "ref": "human",
+    "humanCm": 183,
+    "description": "The six largest bear species to ever live reared up on their hind legs, drawn strictly to scale next to a 6-ft (183 cm) human.",
+    "note": "Typical adult male standing height on hind legs; extinct species reflect fossil-based estimates.",
+    "items": [
+      { "id": "giant-south-american-short-faced-bear", "posture": "standing" },
+      { "id": "giant-north-american-short-faced-bear", "posture": "standing" },
+      { "id": "agriotherium", "posture": "standing" },
+      { "id": "polar-bear", "posture": "standing" },
+      { "id": "kodiak-bear", "posture": "standing" },
+      { "id": "cave-bear", "posture": "standing" }
+    ]
+  },
+  {
     "slug": "giant-birds-next-to-human",
     "title": "6 Giant Birds Next to a 6-ft Human",
     "shortLabel": "Giant Birds vs. Human",

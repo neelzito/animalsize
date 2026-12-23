@@ -7956,5 +7956,369 @@
       ],
       "bitePsi": null
     }
+  },
+  {
+    "id": "giant-south-american-short-faced-bear",
+    "name": "Giant South American Short-Faced Bear",
+    "latin": "Arctotherium angustidens",
+    "aliases": [
+      "Arctotherium",
+      "South American short-faced bear"
+    ],
+    "group": "bears",
+    "groupLabel": "Bears",
+    "habitat": [
+      "land"
+    ],
+    "region": "Early Pleistocene South America",
+    "extinct": true,
+    "shape": "bear",
+    "size": {
+      "primaryAxis": "height",
+      "shoulderHeight": {
+        "m": [
+          165,
+          195
+        ],
+        "f": [
+          135,
+          160
+        ]
+      },
+      "standingHeight": {
+        "m": [
+          320,
+          360
+        ],
+        "f": [
+          250,
+          290
+        ]
+      },
+      "length": {
+        "m": [
+          280,
+          330
+        ],
+        "f": [
+          230,
+          270
+        ]
+      },
+      "weight": {
+        "m": [
+          980,
+          1590
+        ],
+        "f": [
+          500,
+          750
+        ]
+      },
+      "record": {
+        "weight": 1750,
+        "height": 340,
+        "note": "Largest known bear species to ever live; La Plata humerus specimen estimated at ~1,588–1,749 kg (Soibelzon & Schubert, 2011)."
+      }
+    },
+    "postures": {
+      "default": {
+        "label": "On all fours",
+        "shape": "bear",
+        "scaleMetric": "shoulderHeight"
+      },
+      "standing": {
+        "label": "Standing upright",
+        "shape": "bear-standing",
+        "scaleMetric": "standingHeight"
+      }
+    },
+    "speed": {
+      "domain": "land",
+      "topKmh": 45,
+      "sustainedKmh": 18,
+      "measured": false,
+      "est": true
+    },
+    "extras": {
+      "lifespan": [
+        20,
+        25
+      ],
+      "bitePsi": null
+    }
+  },
+  {
+    "id": "giant-north-american-short-faced-bear",
+    "name": "Giant North American Short-Faced Bear",
+    "latin": "Arctodus simus",
+    "aliases": [
+      "Short-faced bear",
+      "Arctodus simus",
+      "Bulldog bear"
+    ],
+    "group": "bears",
+    "groupLabel": "Bears",
+    "habitat": [
+      "land"
+    ],
+    "region": "Pleistocene North America",
+    "extinct": true,
+    "shape": "bear",
+    "size": {
+      "primaryAxis": "height",
+      "shoulderHeight": {
+        "m": [
+          150,
+          180
+        ],
+        "f": [
+          125,
+          145
+        ]
+      },
+      "standingHeight": {
+        "m": [
+          300,
+          340
+        ],
+        "f": [
+          240,
+          275
+        ]
+      },
+      "length": {
+        "m": [
+          260,
+          310
+        ],
+        "f": [
+          220,
+          255
+        ]
+      },
+      "weight": {
+        "m": [
+          700,
+          1000
+        ],
+        "f": [
+          400,
+          550
+        ]
+      },
+      "record": {
+        "weight": 1136,
+        "height": 340,
+        "note": "Long-legged Ice Age giant across North America; largest males exceeded 1,000 kg (Figueirido et al., 2010)."
+      }
+    },
+    "postures": {
+      "default": {
+        "label": "On all fours",
+        "shape": "bear",
+        "scaleMetric": "shoulderHeight"
+      },
+      "standing": {
+        "label": "Standing upright",
+        "shape": "bear-standing",
+        "scaleMetric": "standingHeight"
+      }
+    },
+    "speed": {
+      "domain": "land",
+      "topKmh": 50,
+      "sustainedKmh": 22,
+      "measured": false,
+      "est": true,
+      "note": "Longer limbs than modern bears suited for efficient open-country pacing."
+    },
+    "extras": {
+      "lifespan": [
+        20,
+        25
+      ],
+      "bitePsi": null
+    }
+  },
+  {
+    "id": "agriotherium",
+    "name": "Agriotherium",
+    "latin": "Agriotherium africanum",
+    "aliases": [
+      "Agriotherium africanum",
+      "Giant Pliocene bear"
+    ],
+    "group": "bears",
+    "groupLabel": "Bears",
+    "habitat": [
+      "land"
+    ],
+    "region": "Miocene–Pliocene Africa, Eurasia & N. America",
+    "extinct": true,
+    "shape": "bear",
+    "size": {
+      "primaryAxis": "height",
+      "shoulderHeight": {
+        "m": [
+          140,
+          165
+        ],
+        "f": [
+          120,
+          140
+        ]
+      },
+      "standingHeight": {
+        "m": [
+          260,
+          295
+        ],
+        "f": [
+          220,
+          250
+        ]
+      },
+      "length": {
+        "m": [
+          245,
+          285
+        ],
+        "f": [
+          210,
+          240
+        ]
+      },
+      "weight": {
+        "m": [
+          550,
+          900
+        ],
+        "f": [
+          350,
+          520
+        ]
+      },
+      "record": {
+        "weight": 950,
+        "note": "Heavy-jawed Miocene–Pliocene bear with one of the strongest skulls of any terrestrial carnivoran."
+      }
+    },
+    "postures": {
+      "default": {
+        "label": "On all fours",
+        "shape": "bear",
+        "scaleMetric": "shoulderHeight"
+      },
+      "standing": {
+        "label": "Standing upright",
+        "shape": "bear-standing",
+        "scaleMetric": "standingHeight"
+      }
+    },
+    "speed": {
+      "domain": "land",
+      "topKmh": 45,
+      "sustainedKmh": 18,
+      "measured": false,
+      "est": true
+    },
+    "extras": {
+      "lifespan": [
+        20,
+        25
+      ],
+      "bitePsi": null
+    }
+  },
+  {
+    "id": "cave-bear",
+    "name": "Cave Bear",
+    "latin": "Ursus spelaeus",
+    "aliases": [
+      "European cave bear",
+      "Ursus spelaeus"
+    ],
+    "group": "bears",
+    "groupLabel": "Bears",
+    "habitat": [
+      "land"
+    ],
+    "region": "Pleistocene Europe & Western Asia",
+    "extinct": true,
+    "shape": "bear",
+    "size": {
+      "primaryAxis": "height",
+      "shoulderHeight": {
+        "m": [
+          130,
+          150
+        ],
+        "f": [
+          110,
+          125
+        ]
+      },
+      "standingHeight": {
+        "m": [
+          250,
+          290
+        ],
+        "f": [
+          200,
+          230
+        ]
+      },
+      "length": {
+        "m": [
+          240,
+          280
+        ],
+        "f": [
+          195,
+          225
+        ]
+      },
+      "weight": {
+        "m": [
+          400,
+          700
+        ],
+        "f": [
+          225,
+          350
+        ]
+      },
+      "record": {
+        "weight": 1000,
+        "note": "Domed-forehead Ice Age bear; isotopic studies show a largely herbivorous diet despite its massive build."
+      }
+    },
+    "postures": {
+      "default": {
+        "label": "On all fours",
+        "shape": "bear",
+        "scaleMetric": "shoulderHeight"
+      },
+      "standing": {
+        "label": "Standing upright",
+        "shape": "bear-standing",
+        "scaleMetric": "standingHeight"
+      }
+    },
+    "speed": {
+      "domain": "land",
+      "topKmh": 45,
+      "sustainedKmh": 18,
+      "measured": false,
+      "est": true
+    },
+    "extras": {
+      "lifespan": [
+        18,
+        22
+      ],
+      "bitePsi": null
+    }
   }
 ]

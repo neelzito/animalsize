@@ -1,5 +1,8 @@
 [
   { "a": "polar-bear", "b": "grizzly-bear", "tag": "Bears" },
+  { "a": "giant-south-american-short-faced-bear", "b": "polar-bear", "tag": "Bears" },
+  { "a": "giant-north-american-short-faced-bear", "b": "kodiak-bear", "tag": "Bears" },
+  { "a": "cave-bear", "b": "grizzly-bear", "tag": "Bears" },
   { "a": "grizzly-bear", "b": "kodiak-bear", "tag": "Bears" },
   { "a": "grizzly-bear", "b": "american-black-bear", "tag": "Bears" },
   { "a": "polar-bear", "b": "giant-panda", "tag": "Bears" },
