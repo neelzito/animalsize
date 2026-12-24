@@ -286,7 +286,7 @@ function renderPosterBody(col, BY_ID, ANIMAL_IMAGES, Renderer, rootPrefix) {
   return `<div class="poster-grid-4x3">${cells}</div>`;
 }
 
-function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, writeOut, site, sitemapUrls, discover }) {
+function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, writeOut, site, sitemapUrls, discover, asset }) {
   const tags = [...new Set(collections.map((c) => c.tag))];
 
   // 1. /posters/index.html
@@ -308,7 +308,7 @@ function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, wri
           <p class="muted">${esc(col.description)}</p>
           <div class="poster-index-actions">
             <a class="btn-ghost" href="${col.slug}/">View Poster →</a>
-            <a class="poster-index-tool" href="${sizeToolUrl(col, "../")}">Open in Size Tool</a>
+            <a class="poster-index-tool" rel="nofollow" href="${sizeToolUrl(col, "../")}">Open in Size Tool</a>
           </div>
         </div>
       </article>`;
@@ -402,7 +402,7 @@ function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, wri
             <div class="poster-toolbar-actions">
               <button type="button" class="btn" id="poster-download-btn" data-slug="${esc(col.slug)}">Download PNG Poster</button>
               <button type="button" class="btn-ghost" id="poster-print-btn">Print</button>
-              <a class="btn-ghost" href="${sizeToolUrl(col, "../../")}">Open in Size Tool →</a>
+              <a class="btn-ghost" rel="nofollow" href="${sizeToolUrl(col, "../../")}">Open in Size Tool →</a>
             </div>
           </div>
 
@@ -422,7 +422,7 @@ function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, wri
           <section class="card no-print" style="margin-top:20px;">
             <div class="card-head">
               <h2>Animals in This Poster</h2>
-              <a href="${sizeToolUrl(col, "../../")}" style="font-size:13.5px;font-weight:600;">Customize lineup in Size Tool →</a>
+              <a rel="nofollow" href="${sizeToolUrl(col, "../../")}" style="font-size:13.5px;font-weight:600;">Customize lineup in Size Tool →</a>
             </div>
             <div class="table-wrap">
               <table class="specs">
@@ -448,7 +448,7 @@ function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, wri
           </section>
         </main>
       `,
-      extraScripts: '<script src="../../js/poster-export.js"></script>'
+      extraScripts: `<script src="../../${asset ? asset("js/poster-export.js") : "js/poster-export.js"}"></script>`
     }));
   }
 

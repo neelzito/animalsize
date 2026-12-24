@@ -69,7 +69,7 @@ module.exports = function discover(key, pair = []) {
   }
   if (!links.length) return "";
   return `<section class="discover"><h2>Keep exploring</h2><div>
-    ${links.map(([image, site, url, title]) => `<a href="${url.replaceAll("&", "&amp;")}">
+    ${links.map(([image, site, url, title]) => `<a${url.startsWith("/") && url.includes("?") ? ' rel="nofollow"' : ""} href="${url.replaceAll("&", "&amp;")}">
       <img src="/img/animals/thumb/${image}.webp" width="90" height="72" loading="lazy" alt="">
       <span><small>${site}</small>${title} →</span></a>`).join("\n    ")}
   </div></section>`;

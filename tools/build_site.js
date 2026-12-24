@@ -11,12 +11,24 @@
  *   - sitemap.xml & robots.txt
  */
 const fs = require("fs");
+const crypto = require("crypto");
 const discover = require("./discover");
 const { buildPosters } = require("./posters");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+const assetHashes = {};
+function asset(rel) {
+  if (!assetHashes[rel]) {
+    const full = path.join(ROOT, rel);
+    const h = fs.existsSync(full)
+      ? crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex").slice(0, 8)
+      : "1";
+    assetHashes[rel] = `${rel}?v=${h}`;
+  }
+  return assetHashes[rel];
+}
 
 const site = readJson("content/site.json");
 const animals = readJson("content/animals.json");
@@ -231,8 +243,8 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   ${ldTag}
   <meta name="theme-color" content="#0b1c32" />
   <link rel="icon" href="${root}img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="${root}css/styles.css" />${["/", "/speed/"].includes(canonicalPath) ? `
-  <link rel="stylesheet" href="${root}css/challenge.css" />` : ""}
+  <link rel="stylesheet" href="${root}${asset("css/styles.css")}" />${["/", "/speed/"].includes(canonicalPath) ? `
+  <link rel="stylesheet" href="${root}${asset("css/challenge.css")}" />` : ""}
   <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 ${analyticsTag()}
 </head>
@@ -291,10 +303,10 @@ ${analyticsTag()}
       <a href="${root}legal-notice/">Legal Notice &amp; Privacy</a>
     </div>
   </footer>
-  <script src="${root}js/animals-data.js"></script>
-  <script src="${root}js/animal-images.js"></script>
-  <script src="${root}js/animal-renderer.js"></script>
-  <script src="${root}js/site.js"></script>
+  <script src="${root}${asset("js/animals-data.js")}"></script>
+  <script src="${root}${asset("js/animal-images.js")}"></script>
+  <script src="${root}${asset("js/animal-renderer.js")}"></script>
+  <script src="${root}${asset("js/site.js")}"></script>
   ${extraScripts}
 </body>
 </html>`;
@@ -324,7 +336,7 @@ writeOut("index.html", layout({
   bodyHtml: fs.readFileSync(path.join(__dirname, "home.html"), "utf8").trim()
     .replace("<!-- discover -->", discover("/")),
   ldJson: readJson("content/home-schema.json"),
-  extraScripts: '<script src="js/challenge.js"></script><script src="js/poster-export.js"></script><script src="js/app.js"></script>'
+  extraScripts: `<script src="${asset("js/challenge.js")}"></script><script src="${asset("js/poster-export.js")}"></script><script src="${asset("js/app.js")}"></script>`
 }));
 
 // 2. Build /animals/ index
@@ -486,7 +498,7 @@ for (const a of animals) {
       <section class="stage-card">
         <div class="stage-meta">
           <span><strong>${esc(a.name)}</strong> next to a 175 cm human (to scale)</span>
-          <a class="btn" href="../../?a=${a.id}">Open in Size Tool →</a>
+          <a class="btn" rel="nofollow" href="../../?a=${a.id}">Open in Size Tool →</a>
         </div>
         ${svg}
       </section>
@@ -641,7 +653,7 @@ for (const c of [...validComparisons, ...legacyComparisons]) {
         <section class="stage-card">
           <div class="stage-meta">
             <span>Drawn to scale next to a 175 cm human</span>
-            <a class="btn" href="../../?a=${A.id},${B.id}">Customize in Size Tool →</a>
+            <a class="btn" rel="nofollow" href="../../?a=${A.id},${B.id}">Customize in Size Tool →</a>
           </div>
           ${svg}
         </section>
@@ -753,7 +765,7 @@ writeOut("speed/index.html", layout({
       </div>
     </main>
   `,
-  extraScripts: `<script src="../js/challenge.js"></script><script src="../js/race.js"></script>`
+  extraScripts: `<script src="../${asset("js/challenge.js")}"></script><script src="../${asset("js/race.js")}"></script>`
 }));
 
 
@@ -805,7 +817,7 @@ writeOut("legal-notice/index.html", layout({
 }));
 
 // 5c. Build /posters/ index and poster pages
-const posterCount = buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, writeOut, site, sitemapUrls, discover });
+const posterCount = buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, writeOut, site, sitemapUrls, discover, asset });
 
 // 6. Sitemap & robots.txt
 writeOut(
