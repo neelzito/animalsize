@@ -9,5 +9,6 @@
   "analytics": {
     "provider": "cloudflare",
     "id": "2e89bffb6692479185a73411b20eda0d"
-  }
+  },
+  "indexNowKey": "433cc977b039a17c7b3f54749b7e5a24"
 }
