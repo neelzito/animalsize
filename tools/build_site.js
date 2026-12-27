@@ -67,7 +67,8 @@ function analyticsTag() {
   const a = site.analytics || {};
   if (!a.provider || !a.id) return "";
   if (a.provider === "cloudflare") {
-    return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(a.id)}"}'></script>`;
+    // spa: false counts real page loads only. The tools rewrite the address on every change, which would each count as a page view.
+    return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(a.id)}","spa":false}'></script>`;
   }
   if (a.provider === "plausible") {
     return `<script defer data-domain="${esc(a.id)}" src="https://plausible.io/js/script.js"></script>`;
