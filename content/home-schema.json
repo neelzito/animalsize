@@ -5,38 +5,56 @@
       "@type": "WebSite",
       "@id": "https://animalsize.com/#website",
       "name": "Animal Size",
-      "url": "https://animalsize.com/"
+      "url": "https://animalsize.com/",
+      "publisher": { "@id": "https://animalsize.com/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://animalsize.com/#org",
+      "name": "MILIVON",
+      "url": "https://animalsize.com/",
+      "logo": "https://animalsize.com/img/apple-touch-icon.png"
     },
     {
       "@type": "WebApplication",
       "name": "Animal Size Comparison",
       "url": "https://animalsize.com/",
+      "image": "https://animalsize.com/img/og/home.png",
       "applicationCategory": "ReferenceApplication",
       "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Compare wild and prehistoric animal sizes, weights, and speeds side by side, drawn to scale."
+      "description": "Compare 112 wild and prehistoric animal sizes, weights, bite forces, and speeds side by side, drawn strictly to scale next to a human, car, or school bus."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How are animal sizes scaled on Animal Size?",
+          "name": "How are different animals scaled accurately next to each other?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each animal is scaled by its primary anatomical axis: shoulder height for quadrupeds (bears, big cats, elephants), total height for upright species (giraffes, ostriches, humans), body length for marine and crawling species (whales, sharks, crocodiles, snakes), and wingspan for soaring birds."
+            "text": "Quadrupeds (bears, big cats, elephants) are scaled by shoulder height; tall upright species (giraffes, ostriches, humans) by total height; whales, sharks, crocodiles, and snakes by body length; and soaring raptors or seabirds by wingspan or perched height."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between Typical, Large adult, and Record sizes?",
+          "name": "What is the largest animal to ever live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Typical shows the midpoint of normal adult measurements, Large adult shows the upper end of the typical range, and Record shows verified scientific maximums where documented."
+            "text": "The Blue Whale is the largest animal ever known, typically measuring 24–28 m (79–92 ft) long and weighing 100–150 metric tonnes (220,000–330,000 lb), with verified records exceeding 30 m (98 ft) and 170+ tonnes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the largest and tallest living land animals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The African Bush Elephant is the heaviest living land animal at roughly 5.75 tonnes (12,700 lb) and 3.2 m (10.5 ft) at the shoulder, while the Giraffe is the tallest at 4.8–5.5 m (15.7–18.0 ft)—more than three times the height of an average human."
           }
         },
         {
@@ -44,7 +62,23 @@
           "name": "Which animal is the fastest on Earth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In the air, the Peregrine Falcon reaches over 320 km/h in a hunting dive. On land, the Cheetah holds the fastest measured sprint at 104 km/h, while the Pronghorn and Ostrich dominate sustained endurance speeds."
+            "text": "In the air, the Peregrine Falcon reaches 320 km/h (200 mph) in a hunting dive. On land, the Cheetah holds the fastest measured sprint at 104 km/h (65 mph), while in water the Atlantic Bluefin Tuna and Sailfish lead pelagic bursts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which living animal has the strongest bite force?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Among living animals, the Saltwater Crocodile holds the strongest directly measured bite at roughly 3,700 PSI, with large Great White Sharks estimated around 4,000 PSI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why separate Typical, Large adult, and Record sizes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typical shows the midpoint of normal wild adult measurements, Large adult shows the upper end of the typical range, and Record shows verified scientific maximums where documented."
           }
         }
       ]

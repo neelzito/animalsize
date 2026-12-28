@@ -63,10 +63,14 @@ def render_card(out_path, title, subtitle, animal_ids):
 def main():
     animals = json.load(open(os.path.join(ROOT, "content", "animals.json"), encoding="utf-8"))
     comparisons = json.load(open(os.path.join(ROOT, "content", "comparisons.json"), encoding="utf-8"))
+    collections_path = os.path.join(ROOT, "content", "collections.json")
+    collections = json.load(open(collections_path, encoding="utf-8")) if os.path.exists(collections_path) else []
     by_id = {a["id"]: a for a in animals}
     manifest = json.load(open(MANIFEST_PATH, encoding="utf-8")) if os.path.exists(MANIFEST_PATH) else {}
 
-    jobs = []
+    jobs = [
+        ("home", f"Animal Size Comparison ({len(animals)} Species)", "Compare wild & prehistoric animals side by side, drawn to scale", ["african-bush-elephant", "giraffe", "polar-bear", "tyrannosaurus-rex"])
+    ]
     for a in animals:
         key = f"animal-{a['id']}"
         jobs.append((key, a["name"], f"{a['groupLabel']} · {a['region']}", [a["id"]]))
@@ -75,6 +79,15 @@ def main():
             A, B = by_id[c["a"]], by_id[c["b"]]
             key = f"compare-{c['a']}-vs-{c['b']}"
             jobs.append((key, f"{A['name']} vs. {B['name']}", "Side-by-side size, weight & speed comparison", [c["a"], c["b"]]))
+    for col in collections:
+        entries = []
+        if col.get("layout") == "vs-lineup":
+            for p in col.get("pairs", []):
+                entries.extend([p["left"]["id"], p["right"]["id"]])
+        else:
+            entries = [it["id"] for it in col.get("items", [])]
+        ids = [eid for eid in entries if eid in by_id][:4]
+        jobs.append((f"poster-{col['slug']}", col["title"], f"{col.get('tag', 'Poster')} · animalsize.com", ids))
 
     rendered = 0
     for key, title, sub, ids in jobs:

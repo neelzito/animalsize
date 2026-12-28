@@ -319,6 +319,7 @@ function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, wri
     description: "Downloadable to-scale animal posters, continent vs. continent wildlife lineups, bite force rankings, and printable field charts.",
     canonicalPath: "/posters/",
     depth: 1,
+    ogImage: "img/og/home.png",
     bodyHtml: `
       <header class="site-header"><div class="wrap">
         <h1>Posters &amp; Comparison Groupings</h1>
@@ -386,6 +387,7 @@ function buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, wri
       description: col.description,
       canonicalPath: `/posters/${col.slug}/`,
       depth: 2,
+      ogImage: `img/og/poster-${col.slug}.png`,
       ldJson,
       bodyHtml: `
         <header class="site-header poster-page-head"><div class="wrap">
