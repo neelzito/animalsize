@@ -17,6 +17,7 @@ const { buildPosters } = require("./posters");
 const { buildHubsAndGuides } = require("./hubs");
 const { buildDe } = require("./build_de");
 const interactive = require("./interactive-pages");
+const lineup = require("./lineup");
 const seo = require("./seo-sections");
 const path = require("path");
 
@@ -209,6 +210,7 @@ const world = "https://www.explainmyworld.com/en/";
 const sections = [
   ["/", "Size Tool"],
   ["/animals/", "Animals"],
+  ["/lineup/", "Lineup"],
   ["/compare/", "Matchups"],
   ["/guides/", "Guides"],
   ["/posters/", "Posters"],
@@ -232,6 +234,7 @@ function deTwinPath(p) {
   if (p.startsWith("/posters/")) return `/de/poster/${p.slice("/posters/".length)}`;
   if (p === "/speed/") return "/de/geschwindigkeit/";
   if (p === "/quiz/") return "/de/quiz/";
+  if (p === "/lineup/") return "/de/groessenreihe/";
   if (p === "/calculators/human-scale/") return "/de/rechner/";
   if (p === "/about/") return "/de/ueber-die-daten/";
   return null;
@@ -870,6 +873,22 @@ writeOut("calculators/human-scale/index.html", layout({
   extraScripts: `<script src="../../${asset("js/calculator.js")}"></script>`
 }));
 
+// 5e-2. Build /lineup/: all animals on one ground line
+const lineupList = lineup.lineupData({
+  animals, ANIMAL_IMAGES, lang: "en", nameOf: (a) => a.name, groupOf: (a) => a.groupLabel, urlOf: (a) => `animals/${a.id}/`
+});
+sitemapUrls.push(`${site.domain}/lineup/`);
+writeOut("lineup/index.html", layout({
+  title: `Animal Size Chart: ${animals.length} Animals from Smallest to Largest — Animal Size`,
+  description: `See ${animals.length} animals in one line, drawn to the same scale: from the ${lineupList[0].name} past lions, elephants and whales to ${lineupList[lineupList.length - 1].name}.`,
+  canonicalPath: "/lineup/",
+  depth: 1,
+  ogImage: "img/og/lineup.png",
+  ldJson: lineup.lineupSchema({ list: lineupList, name: "Animals from smallest to largest", base: `${site.domain}/` }),
+  bodyHtml: lineup.renderLineupBody({ list: lineupList, lang: "en", rootPrefix: "../", imgPrefix: "../" }) + `<div class="wrap">${discover("/lineup/")}</div>`,
+  extraScripts: `<script src="../${asset("js/lineup.js")}"></script>`
+}));
+
 // 5f. Build German /de/ mirror with bidirectional hreflang
 const deCount = buildDe({
   animals, validComparisons, collections, BY_ID, ANIMAL_IMAGES, searchNames, scaleCompareSvg, writeOut, site, sitemapUrls, asset, analyticsTag
@@ -880,7 +899,7 @@ const lastmod = new Date().toISOString().slice(0, 10);
 function sitemapPriority(url) {
   const p = url.replace(site.domain, "");
   if (p === "/" || p === "/de/") return "1.0";
-  if (["/animals/", "/compare/", "/groups/", "/guides/", "/posters/", "/speed/", "/quiz/", "/calculators/human-scale/", "/de/tiere/", "/de/vergleich/", "/de/gruppen/", "/de/poster/", "/de/quiz/", "/de/rechner/", "/de/geschwindigkeit/"].includes(p)) return "0.85";
+  if (["/animals/", "/compare/", "/groups/", "/guides/", "/posters/", "/speed/", "/quiz/", "/lineup/", "/de/groessenreihe/", "/calculators/human-scale/", "/de/tiere/", "/de/vergleich/", "/de/gruppen/", "/de/poster/", "/de/quiz/", "/de/rechner/", "/de/geschwindigkeit/"].includes(p)) return "0.85";
   if (p.startsWith("/guides/")) return "0.85";
   if (p.startsWith("/groups/") || p.startsWith("/posters/") || p.startsWith("/de/gruppen/") || p.startsWith("/de/poster/")) return "0.8";
   if (p.startsWith("/animals/") || p.startsWith("/compare/") || p.startsWith("/de/tiere/") || p.startsWith("/de/vergleich/")) return "0.75";

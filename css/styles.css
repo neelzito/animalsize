@@ -466,3 +466,48 @@ main p a, main figcaption a, .site-header .muted a { text-decoration: underline;
 .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 18px; }
 .calc-grid input[type=range] { width: 100%; accent-color: var(--accent); }
 @media (max-width: 600px) { .quiz-pair { grid-template-columns: 1fr; } }
+
+/* Lineup: every animal on one ground line */
+.lineup-head { padding: 22px 0 16px; }
+.lineup { overflow: hidden; }
+/* The illustrations are cut out for a light ground, so the stage stays light in both themes */
+.lineup-stage { --surface: #ffffff; --surface-2: #f6f2e8; --ink: #10293e; --ink-3: #536876; --line: #e4dbc9; --accent: #146c53; position: relative; background: var(--surface-2); border-radius: 10px; overflow: hidden; }
+#lineup-canvas { display: block; width: 100%; height: clamp(300px, 50vh, 600px); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+#lineup-canvas:active { cursor: grabbing; }
+.lineup-step { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -46px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; }
+.lineup-step svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lineup-step:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.lineup-step:disabled { opacity: .35; cursor: default; }
+#lineup-prev { left: 84px; }
+#lineup-next { right: 20px; }
+.lineup-bar { display: flex; align-items: center; gap: 14px; padding: 14px 4px 12px; }
+.lineup-bar .btn { min-width: 104px; }
+.lineup-bar input { flex: 1; min-width: 0; height: 28px; accent-color: var(--accent); }
+.lineup-count { min-width: 82px; text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lineup-info { display: grid; grid-template-columns: minmax(210px, 1.1fr) 1.9fr auto; gap: 12px 26px; align-items: center; padding: 14px 4px; border-top: 1px solid var(--line); }
+.lineup-title h2 { font: 660 25px/1.15 var(--font-display); letter-spacing: -.03em; margin: 0 0 2px; }
+.lineup-title p { margin: 0; }
+.lineup-info dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 0; }
+.lineup-info dt { color: var(--ink-3); font-size: 13px; }
+.lineup-info dd { margin: 0; font-weight: 700; }
+.lineup-options { display: flex; flex-wrap: wrap; gap: 12px 26px; padding: 14px 4px 4px; border-top: 1px solid var(--line); }
+.lineup-options select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+.lineup-note { margin: 0 0 14px; max-width: 75ch; }
+.lineup-list { list-style: none; counter-reset: place; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 2px 18px; }
+.lineup-list a { counter-increment: place; display: grid; grid-template-columns: 28px 72px 1fr; gap: 12px; align-items: center; padding: 9px 4px; color: var(--ink); border-radius: 8px; }
+.lineup-list a:hover { background: var(--surface-2); text-decoration: none; }
+.lineup-list a::before { content: counter(place); color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+.lineup-list img { width: 72px; height: 48px; object-fit: contain; }
+.lineup-list small { display: block; color: var(--ink-3); font-size: 13px; line-height: 1.4; }
+@media (max-width: 900px) {
+  .lineup-info { grid-template-columns: 1fr; }
+  .lineup-info .btn-ghost { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .lineup-step { top: auto; bottom: 8px; margin: 0; width: 44px; height: 44px; }
+  #lineup-canvas { height: clamp(300px, 46vh, 420px); }
+  .lineup-stage { padding-bottom: 56px; }
+  #lineup-prev { left: 10px; }
+  #lineup-next { right: 10px; }
+}
+@media (min-width: 981px) and (max-width: 1140px) { .topnav { gap: 2px; } .topnav a { font-size: 15px; padding-inline: 6px; } .topbar-in { gap: 12px; } .nav-search { width: 130px; } }

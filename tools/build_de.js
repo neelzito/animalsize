@@ -12,6 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const seo = require("./seo-sections");
 const interactive = require("./interactive-pages");
+const lineup = require("./lineup");
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -105,6 +106,7 @@ function buildDe({ animals, validComparisons, collections, BY_ID, ANIMAL_IMAGES,
   const deSections = [
     ["/de/", "Größentool"],
     ["/de/tiere/", "Tiere"],
+    ["/de/groessenreihe/", "Größenreihe"],
     ["/de/vergleich/", "Vergleiche"],
     ["/de/gruppen/", "Gruppen"],
     ["/de/poster/", "Poster"],
@@ -261,6 +263,7 @@ ${analyticsTag()}
             <span>Maßstabsgetreuer Vergleich neben einem 175 cm großen Menschen</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <a class="btn" href="../">Interaktives Vergleichstool öffnen →</a>
+              <a class="btn-ghost" href="groessenreihe/">Alle Tiere in einer Reihe</a>
               <a class="btn-ghost" href="quiz/">Tiergrößen-Quiz spielen</a>
               <a class="btn-ghost" href="rechner/">Mensch-Tier-Rechner</a>
             </div>
@@ -760,6 +763,22 @@ ${analyticsTag()}
     depth: 2,
     bodyHtml: interactive.renderQuizBody("de", "../"),
     extraScripts: `<script src="../../${asset("js/quiz.js")}"></script>`
+  }));
+
+  const lineupList = lineup.lineupData({
+    animals, ANIMAL_IMAGES, lang: "de", nameOf: deName, groupOf: deGroup, urlOf: (a) => `tiere/${a.id}/`
+  });
+  addUrl("/de/groessenreihe/");
+  writeOut("de/groessenreihe/index.html", layoutDe({
+    title: `Tiergrößen im Vergleich: ${animals.length} Tiere vom kleinsten zum größten — Animal Size`,
+    description: `${animals.length} Tiere in einer Reihe, alle im gleichen Maßstab: von ${lineupList[0].name} über Löwe, Elefant und Wal bis ${lineupList[lineupList.length - 1].name}.`,
+    canonicalPath: "/de/groessenreihe/",
+    enPath: "/lineup/",
+    depth: 2,
+    ogImage: "img/og/lineup.png",
+    ldJson: lineup.lineupSchema({ list: lineupList, name: "Tiere vom kleinsten zum größten", base: `${site.domain}/de/` }),
+    bodyHtml: lineup.renderLineupBody({ list: lineupList, lang: "de", rootPrefix: "../", imgPrefix: "../../" }),
+    extraScripts: `<script src="../../${asset("js/lineup.js")}"></script>`
   }));
 
   addUrl("/de/rechner/");

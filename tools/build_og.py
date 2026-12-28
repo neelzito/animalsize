@@ -73,6 +73,7 @@ def main():
     jobs = [
         ("home", f"Animal Size Comparison ({len(animals)} Species)", "Compare wild & prehistoric animals side by side, drawn to scale", ["african-bush-elephant", "giraffe", "polar-bear", "tyrannosaurus-rex"])
     ]
+    jobs.append(("lineup", f"{len(animals)} Animals in One Line", "From smallest to largest, all drawn to the same scale", ["bee-hummingbird", "african-lion", "giraffe", "blue-whale"]))
     for a in animals:
         key = f"animal-{a['id']}"
         jobs.append((key, a["name"], f"{a['groupLabel']} · {a['region']}", [a["id"]]))

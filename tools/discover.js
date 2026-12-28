@@ -15,10 +15,12 @@ const cards = {
   giants: ["giraffe", "Animal Size", "/?a=giraffe,african-bush-elephant", "Which stands taller, a giraffe or an elephant?"],
   posters: ["ostrich", "Animal Size · Posters", "/posters/", "Download to-scale animal posters & wildlife lineups"],
   quiz: ["polar-bear", "Animal Size · Quiz", "/quiz/", "Play the Daily Animal Size & Scale Challenge"],
+  lineup: ["african-bush-elephant", "Animal Size · Lineup", "/lineup/", "Walk past every animal, from smallest to largest"],
   calc: ["blue-whale", "Animal Size · Calculator", "/calculators/human-scale/", "How many of you equal a Blue Whale?"]
 };
 const journeys = {
-  "/": ["quiz", "calc", "posters", "whale", "race", "breeds", "worksheet", "dinosaur", "atlas"],
+  "/lineup/": ["quiz", "calc", "posters", "whale"],
+  "/": ["lineup", "quiz", "calc", "posters", "whale", "race", "breeds", "worksheet", "dinosaur", "atlas"],
   "/speed/": ["runners", "wolf"],
   "blue-whale": ["whale", "worksheet", "atlas"],
   "tyrannosaurus-rex": ["dinosaur", "fossils"],

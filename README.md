@@ -6,6 +6,7 @@ Interactive, to-scale animal size & 3-domain speed comparison web app (sister pr
 
 - `tools/home.html` (generates `index.html`) + `js/app.js` — Main interactive **Animal Size Comparison** tool (multi-axis scaling, posture toggles, reference objects, verified records, weight-ratio visualizer).
 - `speed/index.html` + `js/race.js` — **3-Domain Speed Race Simulator** (Land / Air / Water / All-Terrain; 100 m Burst, 1 km Endurance, and Body-Lengths/sec modes).
+- `lineup/index.html` + `js/lineup.js` — **Lineup**: every animal on one ground line, smallest to largest, with a view that zooms out (built by `tools/lineup.js`, German at `/de/groessenreihe/`).
 - `content/animals.json` — Master dataset of animals (dimensions, postures, records, speeds, bite force, lifespan).
 - `content/references.json` — Real-world scale anchors (Human, Car, School Bus, Doorway, Basketball, Human Hand).
 - `content/comparisons.json` — Curated head-to-head `/compare/<a-vs-b>/` matchup pages.
