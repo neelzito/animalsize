@@ -14,6 +14,7 @@ const fs = require("fs");
 const crypto = require("crypto");
 const discover = require("./discover");
 const { buildPosters } = require("./posters");
+const { buildHubsAndGuides } = require("./hubs");
 const seo = require("./seo-sections");
 const path = require("path");
 
@@ -36,6 +37,7 @@ const animals = readJson("content/animals.json");
 const references = readJson("content/references.json");
 const comparisons = readJson("content/comparisons.json");
 const collections = fs.existsSync(path.join(ROOT, "content/collections.json")) ? readJson("content/collections.json") : [];
+const guides = fs.existsSync(path.join(ROOT, "content/guides.json")) ? readJson("content/guides.json") : [];
 // "a" or "an" before an animal name ("an African Lion", but "a Eurasian Lynx").
 const art = (name) => (/^[aeio]/i.test(name) && !/^eu/i.test(name) ? "an" : "a");
 const Art = (name) => (art(name) === "an" ? "An" : "A");
@@ -206,6 +208,7 @@ const sections = [
   ["/", "Size Tool"],
   ["/animals/", "Animals"],
   ["/compare/", "Matchups"],
+  ["/guides/", "Guides"],
   ["/posters/", "Posters"],
   ["/speed/", "Speed Race"]
 ];
@@ -341,7 +344,7 @@ writeOut("index.html", layout({
   depth: 0,
   ogImage: "img/og/home.png",
   bodyHtml: fs.readFileSync(path.join(__dirname, "home.html"), "utf8").trim()
-    .replace("<!-- home-sections -->", seo.renderHomeSections({ animals, comparisons, collections, BY_ID, ANIMAL_IMAGES }))
+    .replace("<!-- home-sections -->", seo.renderHomeSections({ animals, comparisons, collections, guides, BY_ID, ANIMAL_IMAGES }))
     .replace("<!-- discover -->", discover("/")),
   ldJson: readJson("content/home-schema.json"),
   extraScripts: `<script src="${asset("js/challenge.js")}"></script><script src="${asset("js/poster-export.js")}"></script><script src="${asset("js/app.js")}"></script>`
@@ -491,7 +494,7 @@ for (const a of animals) {
 
   const bodyHtml = `
     <header class="site-header"><div class="wrap">
-      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../">Animals</a> · <a href="../#${encodeURIComponent(a.groupLabel)}">${esc(a.groupLabel)}</a> · <em>${esc(a.latin)}</em></div>
+      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../">Animals</a> · <a href="../../groups/${a.group}/">${esc(a.groupLabel)}</a> · <em>${esc(a.latin)}</em></div>
       <h1>${esc(a.name)}${a.extinct ? '<span class="badge-extinct">Extinct</span>' : ""}</h1>
       <p class="lede">${esc(a.region)} · Typical male: ${esc(seo.fmtDualLen(valCm))} ${esc(METRIC_PHRASE[p.scaleMetric] || "")}, ${esc(seo.fmtDualRangeKg(a.size.weight.m))}${a.size.record && a.size.record.note ? " — " + esc(a.size.record.note) : ""}</p>
     </div></header>
@@ -540,10 +543,11 @@ ${discover(a.id)}
 
 // 4. Build /compare/ index and individual matchup pages
 const validComparisons = comparisons.filter((c) => BY_ID[c.a] && BY_ID[c.b]);
+const compareTags = [...new Set(validComparisons.map((c) => c.tag || "Comparison"))];
 
 writeOut("compare/index.html", layout({
   title: `Animal Size Matchups (${validComparisons.length}) — Side-by-Side Comparisons`,
-  description: "Explore popular animal size comparisons drawn to scale: Polar Bear vs Grizzly, Orca vs Great White Shark, T. rex vs Elephant, and more.",
+  description: `Explore ${validComparisons.length} curated animal size comparisons drawn to scale: Polar Bear vs Grizzly, Orca vs Great White Shark, T. rex vs Elephant, and more.`,
   canonicalPath: "/compare/",
   depth: 1,
   ogImage: "img/og/home.png",
@@ -553,18 +557,36 @@ writeOut("compare/index.html", layout({
       <p class="lede">Head-to-head size, weight, bite force, and speed comparisons drawn strictly to scale next to a human.</p>
     </div></header>
     <main id="main" class="wrap">
-      <div class="grid-cards">
+      <div class="filter-pills" id="compare-filters">
+        <button type="button" data-t="all" aria-pressed="true">All (${validComparisons.length})</button>
+        ${compareTags.map((t) => `<button type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}
+      </div>
+      <div class="grid-cards" id="compare-grid">
         ${validComparisons.map((c) => {
           const A = BY_ID[c.a], B = BY_ID[c.b];
           const slug = `${c.a}-vs-${c.b}`;
-          return `<a class="animal-card" href="${slug}/">
-            <div class="meta">${esc(c.tag || "Comparison")}</div>
+          const tag = c.tag || "Comparison";
+          return `<a class="animal-card" data-tag="${esc(tag)}" href="${slug}/">
+            <div class="meta">${esc(tag)}</div>
             <h3>${esc(A.name)} vs. ${esc(B.name)}</h3>
             <div class="meta">${esc(seo.fmtDualLen(primaryCm(A)))} vs. ${esc(seo.fmtDualLen(primaryCm(B)))}</div>
           </a>`;
         }).join("")}
       </div>
     </main>
+    <script>
+      (function(){
+        var btns = document.querySelectorAll("#compare-filters button");
+        var cards = document.querySelectorAll("#compare-grid .animal-card");
+        btns.forEach(function(b){
+          b.addEventListener("click", function(){
+            var t = b.dataset.t;
+            btns.forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+            cards.forEach(function(c){ c.style.display = (t === "all" || c.dataset.tag === t) ? "" : "none"; });
+          });
+        });
+      })();
+    </script>
   `
 }));
 
@@ -789,13 +811,19 @@ writeOut("about/index.html", layout({
 // 5c. Build /posters/ index and poster pages
 const posterCount = buildPosters({ collections, BY_ID, ANIMAL_IMAGES, Renderer, layout, writeOut, site, sitemapUrls, discover, asset });
 
+// 5d. Build /groups/ hubs and /guides/ editorial pages
+const { groupCount, guideCount } = buildHubsAndGuides({
+  animals, validComparisons, collections, guides, BY_ID, ANIMAL_IMAGES, scaleCompareSvg, layout, writeOut, site, sitemapUrls, discover
+});
+
 // 6. Sitemap & robots.txt
 const lastmod = new Date().toISOString().slice(0, 10);
 function sitemapPriority(url) {
   const p = url.replace(site.domain, "");
   if (p === "/") return "1.0";
-  if (["/animals/", "/compare/", "/posters/", "/speed/"].includes(p)) return "0.85";
-  if (p.startsWith("/posters/")) return "0.8";
+  if (["/animals/", "/compare/", "/groups/", "/guides/", "/posters/", "/speed/"].includes(p)) return "0.85";
+  if (p.startsWith("/guides/")) return "0.85";
+  if (p.startsWith("/groups/") || p.startsWith("/posters/")) return "0.8";
   if (p.startsWith("/animals/") || p.startsWith("/compare/")) return "0.75";
   return "0.5";
 }
@@ -805,4 +833,4 @@ writeOut(
 );
 writeOut("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 
-console.log(`Built animalsize.com: ${animals.length} animal pages, ${validComparisons.length} comparison pages, ${posterCount} posters, speed race, about, sitemap (${sitemapUrls.length} URLs).`);
+console.log(`Built animalsize.com: ${animals.length} animal pages, ${validComparisons.length} comparison pages, ${groupCount} groups, ${guideCount} guides, ${posterCount} posters, speed race, about, sitemap (${sitemapUrls.length} URLs).`);

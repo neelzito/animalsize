@@ -144,7 +144,7 @@ function collectionContains(col, animalId) {
 // ---------------------------------------------------------------------------
 // 1. Homepage SSR sections
 // ---------------------------------------------------------------------------
-function renderHomeSections({ animals, comparisons, collections, BY_ID, ANIMAL_IMAGES }) {
+function renderHomeSections({ animals, comparisons, collections, guides = [], BY_ID, ANIMAL_IMAGES }) {
   const scenes = [
     { href: "posters/largest-bears-ever/", badge: "Poster", title: "6 Largest Bear Species to Ever Live", sub: "Arctotherium, Arctodus, Polar & Kodiak Bears", imgs: ["giant-south-american-short-faced-bear", "polar-bear"] },
     { href: "compare/polar-bear-vs-grizzly-bear/", badge: "Matchup", title: "Polar Bear vs. Grizzly Bear", sub: "525 kg vs. 270 kg · 1.9× weight gap", imgs: ["polar-bear", "grizzly-bear"] },
@@ -192,7 +192,7 @@ function renderHomeSections({ animals, comparisons, collections, BY_ID, ANIMAL_I
     return `
       <div class="scene-card">
         <div class="scene-art">${previews}</div>
-        <strong><a href="animals/#${encodeURIComponent(label)}">${esc(label)}</a> (${list.length})</strong>
+        <strong><a href="groups/${sorted[0].group}/">${esc(label)}</a> (${list.length})</strong>
         <small>From <a href="animals/${heaviest.id}/">${esc(heaviest.name)}</a> (${esc(fmtMetricKg(weightMidKg(heaviest)))}) to <a href="animals/${lightest.id}/">${esc(lightest.name)}</a> (${esc(fmtMetricKg(weightMidKg(lightest)))})</small>
       </div>`;
   }).join("");
@@ -201,10 +201,29 @@ function renderHomeSections({ animals, comparisons, collections, BY_ID, ANIMAL_I
     <section class="card" aria-label="Browse animals by group">
       <div class="card-head">
         <h2>Explore ${animals.length} Animals by Group</h2>
-        <a href="animals/" style="font-size:13.5px;font-weight:600;">Browse full catalog →</a>
+        <div style="display:flex;gap:14px;font-size:13.5px;font-weight:600;">
+          <a href="groups/">All ${byGroup.size} group hubs →</a>
+          <a href="animals/">Full catalog →</a>
+        </div>
       </div>
       <div class="scene-grid">${groupCards}</div>
     </section>`;
+
+  const guidesHtml = guides.length ? `
+    <section class="card" aria-label="In-depth animal size guides">
+      <div class="card-head">
+        <h2>In-Depth Animal Size Guides</h2>
+        <a href="guides/" style="font-size:13.5px;font-weight:600;">All ${guides.length} size guides →</a>
+      </div>
+      <div class="grid-cards">
+        ${guides.slice(0, 6).map((gd) => `
+          <a class="animal-card" href="guides/${gd.slug}/">
+            <div class="meta" style="color:var(--accent);font-weight:700;">${esc(gd.tag)}</div>
+            <h3>${esc(gd.h1)}</h3>
+            <div class="meta">To-scale charts &amp; data →</div>
+          </a>`).join("")}
+      </div>
+    </section>` : "";
 
   const scaleGuideHtml = `
     <section class="card" aria-label="Animal sizes compared to a human">
@@ -280,7 +299,7 @@ function renderHomeSections({ animals, comparisons, collections, BY_ID, ANIMAL_I
       </div>
     </section>`;
 
-  return `${scenesHtml}\n${groupsHtml}\n${scaleGuideHtml}\n${libraryHtml}`;
+  return `${scenesHtml}\n${groupsHtml}\n${guidesHtml}\n${scaleGuideHtml}\n${libraryHtml}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -474,7 +493,7 @@ function renderAnimalEnrichments({ a, animals, comparisons, collections, BY_ID, 
         <section class="card">
           <div class="card-head">
             <h2>More ${esc(a.groupLabel)} to Compare</h2>
-            <a href="../../animals/" style="font-size:13.5px;font-weight:600;">All ${animals.length} animals →</a>
+            <a href="../../groups/${a.group}/" style="font-size:13.5px;font-weight:600;">All ${groupSorted.length} ${esc(a.groupLabel)} →</a>
           </div>
           <div class="grid-cards">
             ${similarAnimals.map((other) => `

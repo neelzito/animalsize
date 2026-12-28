@@ -1,0 +1,737 @@
+[
+  {
+    "slug": "bear-size-comparison",
+    "title": "Bear Size Comparison: All 11 Living & Extinct Bears Ranked to Scale",
+    "h1": "Bear Size Comparison: Living & Extinct Bears to Scale",
+    "kicker": "Size Guide · Bears",
+    "tag": "Bears",
+    "group": "bears",
+    "poster": "largest-bears-ever",
+    "ref": "human",
+    "description": "Compare all 11 living and prehistoric bear species side by side to scale—from the 1,600 kg Giant South American Short-Faced Bear and Polar Bear down to the Sun Bear.",
+    "lede": "From the Pleistocene Giant South American Short-Faced Bear to the modern Polar Bear, Kodiak Bear, and tropical Sun Bear—see how all 11 bears stack up on all fours and standing upright next to a human.",
+    "heroAnimals": [
+      { "id": "giant-south-american-short-faced-bear" },
+      { "id": "giant-north-american-short-faced-bear" },
+      { "id": "polar-bear" },
+      { "id": "grizzly-bear" },
+      { "id": "american-black-bear" },
+      { "id": "sun-bear" }
+    ],
+    "secondarySvg": {
+      "heading": "Standing Upright Next to a 175 cm (5 ft 9 in) Human",
+      "caption": "When bears rear up on their hind legs, the tallest extinct short-faced bears towered to 3.4 m (11.2 ft)—nearly twice human height.",
+      "items": [
+        { "id": "giant-south-american-short-faced-bear", "posture": "standing" },
+        { "id": "giant-north-american-short-faced-bear", "posture": "standing" },
+        { "id": "polar-bear", "posture": "standing" },
+        { "id": "kodiak-bear", "posture": "standing" },
+        { "id": "cave-bear", "posture": "standing" }
+      ]
+    },
+    "tableAnimals": [
+      "giant-south-american-short-faced-bear",
+      "giant-north-american-short-faced-bear",
+      "agriotherium",
+      "cave-bear",
+      "polar-bear",
+      "kodiak-bear",
+      "grizzly-bear",
+      "american-black-bear",
+      "giant-panda",
+      "sloth-bear",
+      "sun-bear"
+    ],
+    "sections": [
+      {
+        "h2": "Why Bear Sizes Are Easy to Misread",
+        "paragraphs": [
+          "Bear heights are routinely exaggerated online because two completely different measurements get mixed together: shoulder height on all fours versus upright standing height on the hind legs. On all fours, even an adult male Polar Bear or Kodiak Bear stands 1.3–1.6 m (4.3–5.2 ft) at the shoulder—shorter than an average adult human's head. When that same bear rears upright, it stretches to 2.5–3.0 m (8.2–9.8 ft), taller than a standard ceiling.",
+          "Seasonal body mass adds another huge swing. Brown bears and black bears enter autumn hyperphagia before hibernation, adding 30–50% body weight in fat reserves. Comparing a spring grizzly to an autumn Kodiak exaggerates the gap between them, which is why our charts default to typical wild adult male midpoints."
+        ]
+      },
+      {
+        "h2": "Prehistoric Giant Bears vs. Modern Living Bears",
+        "paragraphs": [
+          "Among living species, the Polar Bear (Ursus maritimus) and Kodiak Bear (Ursus arctos middendorffi) share the top spot, with typical adult males weighing 400–650 kg (880–1,430 lb) and verified records exceeding 750–1,000 kg. Yet both would have looked noticeably smaller beside Pleistocene tremarctine bears.",
+          "The Giant South American Short-Faced Bear (Arctotherium angustidens) is the largest bear known to science: a famous Early Pleistocene humerus from La Plata indicates an adult male weighing roughly 1,588–1,749 kg (3,500–3,850 lb)—nearly triple a typical Polar Bear. Its North American cousin, Arctodus simus, carried long cursorial limbs that lifted its shoulders to 1.65 m (5.4 ft), while Europe's domed-skulled Cave Bear (Ursus spelaeus) matched Kodiak bulk on a largely herbivorous diet."
+        ]
+      },
+      {
+        "h2": "Smallest Bear to Largest Bear: A 25× Weight Span",
+        "paragraphs": [
+          "At the opposite end of the bear family sits Southeast Asia's Sun Bear (Helarctos malayanus). Measuring roughly 65–75 cm (2.1–2.5 ft) at the shoulder and weighing 35–65 kg (77–143 lb), a Sun Bear weighs less than an average adult human and roughly one-tenth as much as a male Polar Bear—or one-twenty-fifth the mass of Arctotherium angustidens."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the largest bear species to ever live?",
+        "a": "The Giant South American Short-Faced Bear (Arctotherium angustidens) is the largest bear known from the fossil record, with large males estimated at 1,000–1,600+ kg (2,200–3,500+ lb) and up to 3.4 m (11.2 ft) standing upright."
+      },
+      {
+        "q": "Which living bear is bigger: Polar Bear or Kodiak Bear?",
+        "a": "They are nearly tied at the top. Adult male Polar Bears average slightly heavier overall (400–650 kg / 880–1,430 lb, record 1,002 kg), while autumn Kodiak Bears reach 360–600 kg (790–1,320 lb, record 751 kg)."
+      },
+      {
+        "q": "How big is a Grizzly Bear compared to a Polar Bear?",
+        "a": "An inland adult male Grizzly Bear averages around 270 kg (595 lb) and 113 cm (3.7 ft) at the shoulder, making a Polar Bear roughly 1.9× heavier on average."
+      },
+      {
+        "q": "Is a Cave Bear bigger than a Grizzly Bear?",
+        "a": "Yes. Adult male Cave Bears (Ursus spelaeus) averaged 400–700 kg (880–1,540 lb)—roughly double an inland Grizzly Bear and closer to a modern Kodiak or Polar Bear."
+      }
+    ]
+  },
+  {
+    "slug": "largest-animals-on-earth",
+    "title": "The 15 Largest Animals on Earth (Living & Extinct, Ranked to Scale)",
+    "h1": "The 15 Largest Animals on Earth, Ranked to Scale",
+    "kicker": "Size Guide · Giants",
+    "tag": "Giants",
+    "group": "ocean",
+    "poster": "heaviest-land-animals",
+    "ref": "school-bus",
+    "description": "From the 125-tonne Blue Whale and Argentinosaurus to the African Bush Elephant and Megalodon—compare the 15 heaviest animals in Earth's history to scale.",
+    "lede": "Water buoyancy unlocks body sizes impossible on land. Compare the 15 heaviest living and extinct animals in our catalog side by side against a school bus and a human.",
+    "heroAnimals": [
+      { "id": "blue-whale" },
+      { "id": "argentinosaurus" },
+      { "id": "fin-whale" },
+      { "id": "sperm-whale" },
+      { "id": "megalodon" }
+    ],
+    "secondarySvg": {
+      "heading": "Heaviest Living Land Animals Next to a 175 cm (5 ft 9 in) Human",
+      "caption": "On land, gravity caps body mass dramatically—the African Bush Elephant leads all living terrestrial animals at ~5.75 tonnes.",
+      "ref": "human",
+      "items": [
+        { "id": "african-bush-elephant" },
+        { "id": "asian-elephant" },
+        { "id": "white-rhinoceros" },
+        { "id": "hippopotamus" },
+        { "id": "giraffe" }
+      ]
+    },
+    "tableAnimals": [
+      "blue-whale",
+      "argentinosaurus",
+      "fin-whale",
+      "megalodon",
+      "sperm-whale",
+      "humpback-whale",
+      "whale-shark",
+      "tyrannosaurus-rex",
+      "triceratops",
+      "spinosaurus",
+      "woolly-mammoth",
+      "african-bush-elephant",
+      "orca",
+      "basking-shark",
+      "asian-elephant"
+    ],
+    "sections": [
+      {
+        "h2": "Why the Blue Whale Beats Every Dinosaur",
+        "paragraphs": [
+          "The Blue Whale (Balaenoptera musculus) is not merely the largest animal alive today—it is the heaviest animal known to have existed in Earth's 4.5-billion-year history. Typical adults stretch 24–28 m (79–92 ft) and weigh 100–150 metric tonnes (220,000–330,000 lb), with verified Antarctic records exceeding 30 m (98 ft) and 170+ tonnes.",
+          "Even the largest titanosaur sauropod, Argentinosaurus, stretched longer from nose to whip-tail (~33–37 m / 108–121 ft) but carried a far lighter skeleton filled with avian-style air sacs, placing its weight around 65–80 tonnes—roughly half to two-thirds a large Blue Whale."
+        ]
+      },
+      {
+        "h2": "Why Gravity Limits Land Giants",
+        "paragraphs": [
+          "As an animal doubles in length, its volume and mass increase roughly eightfold (the square-cube law), while the cross-sectional strength of its leg bones only increases fourfold. On land, an animal heavier than an elephant needs columnar pillar-like legs, massive muscle leverage, and huge daily food intake just to stand and cool itself.",
+          "In the ocean, buoyancy supports almost 100% of body mass, allowing filter-feeding whales (Blue, Fin, Humpback) and filter-feeding sharks (Whale Shark, Basking Shark) to cruise efficiently while harvesting dense swarms of krill and plankton."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the largest animal to ever live?",
+        "a": "The Blue Whale is the heaviest animal to ever live, averaging 100–150 tonnes (220,000–330,000 lb) and reaching lengths over 30 m (98 ft)."
+      },
+      {
+        "q": "Was Argentinosaurus bigger than a Blue Whale?",
+        "a": "Argentinosaurus was longer from nose to tail tip (~35 m / 115 ft vs. ~26 m / 85 ft for a typical Blue Whale), but the Blue Whale is significantly heavier (100–150 t vs. ~70–80 t)."
+      },
+      {
+        "q": "What is the largest living land animal?",
+        "a": "The African Bush Elephant is the largest living land animal, with adult bulls averaging 5.75 tonnes (12,700 lb) and standing 3.0–3.5 m (9.8–11.5 ft) at the shoulder."
+      },
+      {
+        "q": "How big was Megalodon compared to a Blue Whale?",
+        "a": "Megalodon is estimated at 14–16 m (46–52 ft) and 40–60 tonnes—roughly three times heavier than a Whale Shark, yet still less than half the mass of an adult Blue Whale."
+      }
+    ]
+  },
+  {
+    "slug": "tallest-animals-compared-to-human",
+    "title": "The 12 Tallest Animals Compared to a Human (To-Scale Chart)",
+    "h1": "The 12 Tallest Animals Compared to a Human",
+    "kicker": "Size Guide · Height",
+    "tag": "Height",
+    "group": "land-giants",
+    "poster": "giant-birds-next-to-human",
+    "ref": "human",
+    "description": "See how the tallest living and prehistoric animals—from the 18-ft Giraffe and Quetzalcoatlus to the Elephant, Ostrich, and standing Polar Bear—tower over a 6-ft human.",
+    "lede": "Standing height changes everything when you put a human next to wildlife. Compare the 12 tallest animals on land—living and extinct—against a 175 cm (5 ft 9 in) person.",
+    "heroAnimals": [
+      { "id": "giraffe" },
+      { "id": "quetzalcoatlus", "posture": "standing" },
+      { "id": "african-bush-elephant" },
+      { "id": "ostrich" },
+      { "id": "moose" }
+    ],
+    "secondarySvg": {
+      "heading": "Tallest Upright Birds & Standing Bears vs. a Human",
+      "caption": "An Ostrich towers over a 6-ft person, while a standing Short-Faced Bear rises higher than a basketball hoop.",
+      "items": [
+        { "id": "giant-south-american-short-faced-bear", "posture": "standing" },
+        { "id": "polar-bear", "posture": "standing" },
+        { "id": "ostrich" },
+        { "id": "southern-cassowary" },
+        { "id": "red-kangaroo" }
+      ]
+    },
+    "tableAnimals": [
+      "giraffe",
+      "quetzalcoatlus",
+      "african-bush-elephant",
+      "woolly-mammoth",
+      "giant-south-american-short-faced-bear",
+      "giant-north-american-short-faced-bear",
+      "asian-elephant",
+      "ostrich",
+      "polar-bear",
+      "moose",
+      "dromedary-camel",
+      "shire-horse"
+    ],
+    "sections": [
+      {
+        "h2": "Why the Giraffe Is in a League of Its Own",
+        "paragraphs": [
+          "Adult male Giraffes stand 4.8–5.5 m (15.7–18.0 ft) tall, making them more than three times the height of an average human. Remarkably, a giraffe's legs alone measure around 1.8 m (6 ft)—meaning an adult person can stand completely underneath a giraffe's belly without touching its chest.",
+          "The only prehistoric flyer to rival a giraffe's ground height was the Cretaceous pterosaur Quetzalcoatlus northropi: when folded on all fours on the ground, its long neck and skull rose to roughly 4.5–5.0 m (15–16 ft)."
+        ]
+      },
+      {
+        "h2": "Shoulder Height vs. Head Height",
+        "paragraphs": [
+          "For quadrupeds like the African Bush Elephant (3.2 m / 10.5 ft at the shoulder), Moose (1.9 m / 6.2 ft at the shoulder), and Shire Horse (1.8 m / 5.9 ft at the withers), standard zoological measurements stop at the top of the shoulder. With antlers or head raised, a bull moose easily reaches 2.4–2.6 m (8 ft), and a large bull elephant's crown approaches 4 m (13 ft)."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the tallest animal alive today?",
+        "a": "The Giraffe is the tallest living animal, with adult males reaching 4.8–5.5 m (15.7–18.0 ft)—over three times an average human's height."
+      },
+      {
+        "q": "How tall is an Ostrich compared to a human?",
+        "a": "An adult male Common Ostrich stands 2.1–2.75 m (6.9–9.0 ft) tall, towering well above a 6-ft human."
+      },
+      {
+        "q": "Is a Moose taller than a human?",
+        "a": "Yes. A bull Moose stands 1.7–2.1 m (5.6–6.9 ft) at the shoulder alone—roughly eye-level or above an adult human's head even before counting its head and antlers."
+      },
+      {
+        "q": "How tall was Quetzalcoatlus on the ground?",
+        "a": "When standing on the ground, Quetzalcoatlus reached an estimated 4.5–5.0 m (15–16.5 ft) tall—almost as tall as an adult Giraffe."
+      }
+    ]
+  },
+  {
+    "slug": "dinosaur-and-prehistoric-size-comparison",
+    "title": "Dinosaur & Prehistoric Animal Size Comparison (To Scale vs. Human & Elephant)",
+    "h1": "Dinosaur & Prehistoric Giants Compared to Modern Animals",
+    "kicker": "Size Guide · Prehistoric",
+    "tag": "Prehistoric",
+    "group": "prehistoric",
+    "poster": "prehistoric-vs-modern",
+    "ref": "school-bus",
+    "description": "Compare T. rex, Spinosaurus, Argentinosaurus, Triceratops, Megalodon, Quetzalcoatlus, Titanoboa, and Woolly Mammoth to scale against a human, elephant, and school bus.",
+    "lede": "Movies constantly shrink or supersize prehistoric creatures. See how 10 iconic dinosaurs and extinct giants really measure up next to a school bus, an African Elephant, and a human.",
+    "heroAnimals": [
+      { "id": "argentinosaurus" },
+      { "id": "spinosaurus" },
+      { "id": "tyrannosaurus-rex" },
+      { "id": "triceratops" },
+      { "id": "african-bush-elephant" }
+    ],
+    "secondarySvg": {
+      "heading": "Ice Age & Cenozoic Giants vs. a 175 cm Human",
+      "caption": "After the non-avian dinosaurs vanished, mammals, sharks, and snakes still reached astonishing proportions.",
+      "ref": "human",
+      "items": [
+        { "id": "woolly-mammoth" },
+        { "id": "giant-south-american-short-faced-bear" },
+        { "id": "smilodon" },
+        { "id": "velociraptor" }
+      ]
+    },
+    "tableAnimals": [
+      "argentinosaurus",
+      "megalodon",
+      "spinosaurus",
+      "tyrannosaurus-rex",
+      "triceratops",
+      "woolly-mammoth",
+      "titanoboa",
+      "quetzalcoatlus",
+      "giant-south-american-short-faced-bear",
+      "smilodon",
+      "velociraptor"
+    ],
+    "sections": [
+      {
+        "h2": "T. rex vs. Spinosaurus vs. African Elephant",
+        "paragraphs": [
+          "Tyrannosaurus rex was shorter in total length than Spinosaurus (roughly 12.3 m / 40 ft vs. 14–15 m / 46–49 ft), yet T. rex was noticeably stockier and heavier—typically 7–9 metric tonnes (15,400–19,800 lb), giving it the heaviest build and strongest bite (~8,000 PSI) of any terrestrial carnivore.",
+          "Next to a living African Bush Elephant (5.75 tonnes), an adult T. rex outweighed the elephant by roughly 35–50% while stretching nearly twice as long from snout to tail tip."
+        ]
+      },
+      {
+        "h2": "The Velociraptor Size Myth",
+        "paragraphs": [
+          "Thanks to Jurassic Park (which scaled up the larger Deinonychus), many people picture Velociraptor as human-sized. Real Velociraptor mongoliensis stood roughly 50 cm (20 in) at the hip, measured about 1.8–2.1 m (6–7 ft) including its long stiff tail, and weighed only 15–20 kg (33–44 lb)—closer to a large turkey or coyote than a wolf."
+        ]
+      },
+      {
+        "h2": "Ocean, Sky & Rainforest Prehistoric Extremes",
+        "paragraphs": [
+          "Beyond dinosaurs, the fossil record holds extreme giants in every habitat: Megalodon (~15 m / 49 ft, 50 tonnes) dwarfed today's Great White Shark; Titanoboa (~13 m / 43 ft, 1.1 tonnes) outweighed Green Anacondas fivefold; and Quetzalcoatlus boasted a 10–11 m (33–36 ft) wingspan—wider than a small airplane."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which was bigger: T. rex or Spinosaurus?",
+        "a": "Spinosaurus was longer (14–15 m / 46–49 ft vs. ~12.3 m / 40 ft), while Tyrannosaurus rex was heavier and more muscular (7–9 tonnes vs. ~6.5–7.5 tonnes)."
+      },
+      {
+        "q": "How big was a real Velociraptor compared to a human?",
+        "a": "A real Velociraptor was only about 50 cm (1.6 ft) tall at the hip and 15–20 kg (33–44 lb)—roughly knee-high to an adult human."
+      },
+      {
+        "q": "Was a Woolly Mammoth bigger than an African Elephant?",
+        "a": "No—despite its name, the Woolly Mammoth was roughly the same size as a modern African Bush Elephant (2.8–3.4 m / 9.2–11.2 ft at the shoulder and ~6 tonnes)."
+      },
+      {
+        "q": "Was Argentinosaurus bigger than a Blue Whale?",
+        "a": "Argentinosaurus was longer (~35 m vs. ~26 m average), but the Blue Whale is far heavier (100–150 tonnes vs. ~70–80 tonnes)."
+      }
+    ]
+  },
+  {
+    "slug": "can-you-outrun-a-wild-animal",
+    "title": "Can You Outrun a Bear, Lion, Hippo, or Moose? (Wildlife Speed Chart)",
+    "h1": "Can You Outrun a Wild Animal? Human vs. Wildlife Speeds",
+    "kicker": "Speed Guide · Survival",
+    "tag": "Speed",
+    "group": "predators",
+    "poster": "fastest-animals",
+    "ref": "human",
+    "description": "Compare average human running speed (15 mph) and Usain Bolt (27.8 mph) against Grizzly Bears, Hippos, Moose, Lions, Cheetahs, Crocodiles, and Kangaroos.",
+    "lede": "Most people wildly overestimate how fast they can run—and underestimate how fast heavy wildlife accelerates. See which animals an average human (24 km/h / 15 mph) or Usain Bolt (44.7 km/h / 27.8 mph) could actually outrun.",
+    "heroAnimals": [
+      { "id": "cheetah" },
+      { "id": "african-lion" },
+      { "id": "grizzly-bear" },
+      { "id": "hippopotamus" },
+      { "id": "saltwater-crocodile" }
+    ],
+    "tableAnimals": [
+      "cheetah",
+      "pronghorn",
+      "blue-wildebeest",
+      "african-lion",
+      "ostrich",
+      "red-kangaroo",
+      "northwestern-wolf",
+      "siberian-tiger",
+      "grizzly-bear",
+      "moose",
+      "american-bison",
+      "polar-bear",
+      "african-bush-elephant",
+      "hippopotamus",
+      "saltwater-crocodile",
+      "komodo-dragon"
+    ],
+    "sections": [
+      {
+        "h2": "The Human Benchmarks: 24 km/h vs. 44.7 km/h",
+        "paragraphs": [
+          "A healthy adult human sprints at roughly 20–24 km/h (12–15 mph) on flat ground, and slows markedly on forest trails or soft sand. Usain Bolt's world-record peak reached 44.7 km/h (27.8 mph) for just a few seconds on a rubberized track.",
+          "Against wild mammals, those numbers are humbling: a 300 kg Grizzly Bear hits 56 km/h (35 mph), a bull Moose hits 56 km/h (35 mph), and even a 1,700 kg Hippopotamus can charge at 30 km/h (19 mph)—faster than nearly every recreational runner."
+        ]
+      },
+      {
+        "h2": "Burst Speed vs. Endurance: Where Humans Actually Win",
+        "paragraphs": [
+          "Over 100 meters, humans lose to almost every large mammal—from Cheetahs (104 km/h / 65 mph) to Wild Boars and Polar Bears (40 km/h / 25 mph). Our evolutionary superpower is thermoregulation: sweat glands and bipedal efficiency allow trained humans to maintain 14–18 km/h for hours in midday heat.",
+          "Ambush predators like Cheetahs, Lions, and Saltwater Crocodiles overheat or exhaust anaerobic reserves within seconds. Only specialized endurance runners like Pronghorn, Ostriches, and Northwestern Wolves can comfortably outlast a fit human over multi-kilometer distances."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a human outrun a Grizzly Bear?",
+        "a": "No. A Grizzly Bear can sprint up to 56 km/h (35 mph)—more than twice as fast as an average person and ~11 km/h faster than Usain Bolt."
+      },
+      {
+        "q": "Can you outrun a Hippo on land?",
+        "a": "Most people cannot. Despite weighing ~1,700 kg (3,750 lb), a charging Hippopotamus reaches ~30 km/h (19 mph) in short bursts, faster than an average human sprint of 24 km/h (15 mph)."
+      },
+      {
+        "q": "Can you outrun a Crocodile or Komodo Dragon?",
+        "a": "Over anything beyond a few meters, yes—Saltwater Crocodiles (up to ~24–29 km/h in brief belly-runs) and Komodo Dragons (~20 km/h) fatigue very quickly on land, though their explosive ambush lunge near water is far faster than human reaction time."
+      },
+      {
+        "q": "Which land animal is fastest over 100 m?",
+        "a": "The Cheetah leads all land animals at 104 km/h (65 mph), covering 100 m in roughly 5.95 seconds—almost 4 seconds faster than Usain Bolt."
+      }
+    ]
+  },
+  {
+    "slug": "strongest-animal-bites",
+    "title": "Strongest Animal Bite Forces Ranked (PSI Compared to a Human)",
+    "h1": "Strongest Animal Bite Forces on Earth, Ranked by PSI",
+    "kicker": "Size Guide · Bite Force",
+    "tag": "Bite Force",
+    "group": "reptiles",
+    "poster": "strongest-bites",
+    "ref": "human",
+    "description": "From Megalodon (24,000 PSI) and T. rex (8,000 PSI) to the Saltwater Crocodile (3,700 PSI), Hippo (1,820 PSI), and Jaguar (1,500 PSI)—compare the strongest bites in nature.",
+    "lede": "An adult human bites down with roughly 162 PSI. Compare the hardest-biting living and prehistoric animals side by side—and see why crocodilians, sharks, and jaguars top the chart.",
+    "heroAnimals": [
+      { "id": "saltwater-crocodile" },
+      { "id": "great-white-shark" },
+      { "id": "hippopotamus" },
+      { "id": "jaguar" },
+      { "id": "polar-bear" }
+    ],
+    "tableAnimals": [
+      "megalodon",
+      "tyrannosaurus-rex",
+      "spinosaurus",
+      "great-white-shark",
+      "saltwater-crocodile",
+      "nile-crocodile",
+      "american-alligator",
+      "hippopotamus",
+      "jaguar",
+      "bull-shark",
+      "eastern-gorilla",
+      "polar-bear",
+      "spotted-hyena",
+      "siberian-tiger",
+      "grizzly-bear",
+      "african-lion"
+    ],
+    "sections": [
+      {
+        "h2": "Measured vs. Modeled Bite Force",
+        "paragraphs": [
+          "Not all bite-force numbers come from the same method. Crocodilians are the gold standard of direct measurement: Gregory Erickson and colleagues placed hydraulic force transducers directly between the jaws of all 23 living crocodilian species, recording 3,700 PSI in a 5.2 m Saltwater Crocodile and up to 3,500 PSI in Nile Crocodiles.",
+          "For Great White Sharks (~4,000 PSI for a 6 m adult) and extinct giants like Tyrannosaurus rex (~8,000 PSI) or Megalodon (~24,000 PSI), scientists use 3D CT-based finite-element skull modeling calibrated against living relatives."
+        ]
+      },
+      {
+        "h2": "Pound-for-Pound Champion: The Jaguar",
+        "paragraphs": [
+          "Among big cats, the Jaguar (Panthera onca) is smaller than both the Siberian Tiger and African Lion, yet packs an estimated 1,500 PSI—more than double a lion's ~650 PSI. Its short, broad skull is engineered to pierce turtle shells and crack directly through the skull of caimans and capybaras rather than suffocating prey by the throat."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which living animal has the strongest directly measured bite?",
+        "a": "The Saltwater Crocodile holds the strongest directly measured bite force at ~3,700 PSI—more than 22× stronger than a human bite (~162 PSI)."
+      },
+      {
+        "q": "Which big cat has the strongest bite?",
+        "a": "The Jaguar has the strongest bite of any big cat at ~1,500 PSI, ahead of the Siberian Tiger (~1,050 PSI) and African Lion (~650 PSI)."
+      },
+      {
+        "q": "How strong was a T. rex bite?",
+        "a": "Biomechanical models estimate an adult Tyrannosaurus rex bit with ~8,000 PSI (35,000–57,000 newtons)—strong enough to splinter solid bone."
+      },
+      {
+        "q": "How strong is a Hippo's bite compared to a Grizzly Bear?",
+        "a": "A Hippopotamus delivers roughly 1,820 PSI (measured in adult females, likely higher in bulls), nearly double a Grizzly Bear's ~975 PSI."
+      }
+    ]
+  },
+  {
+    "slug": "shark-size-comparison",
+    "title": "Shark Size Comparison: Megalodon, Whale Shark & Great White to Scale",
+    "h1": "Shark Size Comparison: Biggest Sharks Alive & Extinct",
+    "kicker": "Size Guide · Sharks",
+    "tag": "Sharks",
+    "group": "sharks",
+    "poster": "ocean-giants-and-predators",
+    "ref": "school-bus",
+    "description": "Compare Megalodon, Whale Shark, Basking Shark, Great White Shark, Tiger Shark, Great Hammerhead, and Bull Shark drawn strictly to scale next to a human and school bus.",
+    "lede": "Sharks span from compact reef hunters to bus-length filter feeders and the 15-meter extinct Megalodon. Compare all major shark species side by side to scale.",
+    "heroAnimals": [
+      { "id": "megalodon" },
+      { "id": "whale-shark" },
+      { "id": "basking-shark" },
+      { "id": "great-white-shark" },
+      { "id": "great-hammerhead" }
+    ],
+    "tableAnimals": [
+      "megalodon",
+      "whale-shark",
+      "basking-shark",
+      "great-white-shark",
+      "great-hammerhead",
+      "tiger-shark",
+      "bull-shark"
+    ],
+    "sections": [
+      {
+        "h2": "Filter Feeders vs. Apex Predators",
+        "paragraphs": [
+          "Just like in whales, the two biggest living sharks are gentle plankton filter-feeders: the Whale Shark (Rhincodon typus, typically 9–12 m / 30–39 ft, records up to 18.8 m) and the Basking Shark (Cetorhinus maximus, 7–9 m / 23–30 ft). By mass, a typical Whale Shark (~15 tonnes) outweighs a typical Great White Shark (~1.1 tonnes) more than thirteen-fold.",
+          "Among predatory sharks alive today, the Great White Shark leads at 4.0–5.2 m (13–17 ft), followed closely by the Tiger Shark and Great Hammerhead."
+        ]
+      },
+      {
+        "h2": "How Big Was Megalodon Really?",
+        "paragraphs": [
+          "Otodus megalodon is known mostly from massive serrated teeth up to 18 cm (7 in) long and rare vertebral columns. Modern paleontological consensus places typical large adults around 14–16 m (46–52 ft) and 40–60 tonnes—roughly three times the length and 40× the body mass of a typical Great White Shark."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the largest shark alive today?",
+        "a": "The Whale Shark is both the largest living shark and the largest living fish, typically 9–12 m (30–39 ft) long and 12–18 tonnes."
+      },
+      {
+        "q": "How big was Megalodon compared to a Great White Shark?",
+        "a": "Megalodon (~15 m / 49 ft, ~50 tonnes) was roughly 3× longer and 35–45× heavier than a typical adult Great White Shark (~4.6 m / 15 ft, ~1.1 tonnes)."
+      },
+      {
+        "q": "Is a Great White Shark bigger than an Orca?",
+        "a": "No. Adult male Orcas average 7–8 m (23–26 ft) and 4–5.5 tonnes—roughly 4× heavier than a typical adult Great White Shark."
+      },
+      {
+        "q": "Which is larger: Tiger Shark or Great Hammerhead?",
+        "a": "They are very close in length (~3.5–4.2 m / 11.5–13.8 ft), though heavy adult Tiger Sharks often average heavier (400–650 kg vs. 230–450 kg)."
+      }
+    ]
+  },
+  {
+    "slug": "big-cat-size-comparison",
+    "title": "Big Cat Size Comparison: Tiger, Lion, Jaguar, Cougar & Leopard to Scale",
+    "h1": "Big Cat Size Comparison: All 10 Wild & Domestic Cats to Scale",
+    "kicker": "Size Guide · Big Cats",
+    "tag": "Big Cats",
+    "group": "big-cats",
+    "poster": "big-cats-next-to-human",
+    "ref": "human",
+    "description": "Compare Siberian Tiger, Bengal Tiger, African Lion, Jaguar, Cougar, African Leopard, Snow Leopard, Cheetah, Lynx, and Smilodon side by side next to a human.",
+    "lede": "Tigers and lions sit atop the living cat family, while jaguars pack shocking muscle into a compact frame. Compare all 10 cats plus the saber-toothed Smilodon strictly to scale.",
+    "heroAnimals": [
+      { "id": "siberian-tiger" },
+      { "id": "african-lion" },
+      { "id": "smilodon" },
+      { "id": "jaguar" },
+      { "id": "cheetah" },
+      { "id": "domestic-cat" }
+    ],
+    "tableAnimals": [
+      "smilodon",
+      "siberian-tiger",
+      "bengal-tiger",
+      "african-lion",
+      "jaguar",
+      "cougar",
+      "african-leopard",
+      "cheetah",
+      "snow-leopard",
+      "eurasian-lynx",
+      "domestic-cat"
+    ],
+    "sections": [
+      {
+        "h2": "Siberian Tiger vs. Bengal Tiger vs. African Lion",
+        "paragraphs": [
+          "Lions stand slightly taller at the shoulder (110–123 cm / 3.6–4.0 ft) than tigers (105–115 cm / 3.4–3.8 ft), giving lions a towering silhouette on the open savanna. However, tigers are noticeably longer, deeper-chested, and heavier: adult male Siberian and northern Bengal Tigers routinely reach 200–260 kg (440–575 lb), edging out adult male African Lions (170–225 kg / 375–496 lb).",
+          "In the Pleistocene, the South American saber-toothed cat Smilodon populator was even heavier—stocky as a bear at 220–360 kg (485–795 lb) despite standing slightly shorter than a lion."
+        ]
+      },
+      {
+        "h2": "Jaguar vs. Leopard vs. Cheetah: Three Very Different Builds",
+        "paragraphs": [
+          "Although spotted cats are frequently confused, their body plans diverge sharply. The Jaguar (90–120 kg / 200–265 lb) is built like a powerlifter for grappling caimans; the African Leopard (55–75 kg / 121–165 lb) is an agile tree-climber able to hoist prey heavier than itself; and the Cheetah (40–60 kg / 88–132 lb) trades muscle mass for flexible spine mechanics and a 104 km/h (65 mph) sprint."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which is bigger: a Tiger or a Lion?",
+        "a": "Adult male Tigers (especially Siberian and northern Bengal Tigers) are longer and heavier on average (200–260 kg vs. 170–225 kg for African Lions), though Lions stand slightly taller at the shoulder."
+      },
+      {
+        "q": "How big is a Jaguar compared to a Leopard?",
+        "a": "Jaguars are noticeably heavier and stockier—adult males average 90–120 kg (200–265 lb), roughly 50–60% heavier than an African Leopard (55–75 kg / 121–165 lb)."
+      },
+      {
+        "q": "How big is a Cougar compared to a Jaguar?",
+        "a": "Cougars (Mountain Lions) stand about the same height as Jaguars (~70 cm at the shoulder) and have longer tails, but adult male Jaguars average heavier (90–120 kg vs. 60–85 kg)."
+      },
+      {
+        "q": "Was Smilodon bigger than a Siberian Tiger?",
+        "a": "The largest species, Smilodon populator, was shorter-tailed and slightly shorter at the shoulder, yet heavier and more muscular—estimated at 220–360 kg (485–795 lb)."
+      }
+    ]
+  },
+  {
+    "slug": "biggest-snakes-and-crocodiles",
+    "title": "Biggest Snakes & Crocodiles on Earth: Titanoboa, Anaconda & Saltwater Croc",
+    "h1": "Biggest Snakes & Crocodiles: Living & Extinct Reptiles to Scale",
+    "kicker": "Size Guide · Reptiles",
+    "tag": "Reptiles",
+    "group": "reptiles",
+    "poster": "prehistoric-vs-modern",
+    "ref": "school-bus",
+    "description": "Compare Titanoboa, Reticulated Python, Green Anaconda, King Cobra, Saltwater Crocodile, Nile Crocodile, American Alligator, and Komodo Dragon to scale.",
+    "lede": "Reptiles stretch to startling lengths—from the 13-meter Paleocene Titanoboa to today's 6-meter Saltwater Crocodiles and 7-meter Reticulated Pythons. See them all side by side to scale.",
+    "heroAnimals": [
+      { "id": "titanoboa" },
+      { "id": "reticulated-python" },
+      { "id": "saltwater-crocodile" },
+      { "id": "green-anaconda" },
+      { "id": "komodo-dragon" }
+    ],
+    "tableAnimals": [
+      "titanoboa",
+      "saltwater-crocodile",
+      "nile-crocodile",
+      "leatherback-sea-turtle",
+      "american-alligator",
+      "galapagos-tortoise",
+      "green-anaconda",
+      "reticulated-python",
+      "komodo-dragon",
+      "king-cobra",
+      "black-mamba"
+    ],
+    "sections": [
+      {
+        "h2": "Longest Snake vs. Heaviest Snake",
+        "paragraphs": [
+          "The Reticulated Python (Malayopython reticulatus) is the longest living snake, routinely reaching 4.5–6.5 m (15–21 ft) with verified records above 7.5 m. However, South America's Green Anaconda (Eunectes murinus) is vastly thicker and heavier—large females weigh 100–150+ kg (220–330+ lb), roughly twice the girth of a python of equal length.",
+          "Both are eclipsed by the extinct Paleocene boa Titanoboa cerrejonensis (~12–14 m / 40–46 ft and ~1,100 kg), which thrived in a warmer tropical Colombia 58–60 million years ago."
+        ]
+      },
+      {
+        "h2": "Saltwater Crocodile vs. Nile Crocodile vs. American Alligator",
+        "paragraphs": [
+          "The Saltwater Crocodile (Crocodylus porosus) is the largest living reptile by mass: large adult males reach 4.5–5.5 m (15–18 ft) and 450–900 kg (990–1,980 lb), with verified giants exceeding 6 m and 1,000 kg. The Nile Crocodile is a close runner-up, while the American Alligator is noticeably shorter and lighter on average."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which snake is bigger: Green Anaconda or Reticulated Python?",
+        "a": "The Reticulated Python is longer on average, while the Green Anaconda is significantly heavier and thicker-bodied."
+      },
+      {
+        "q": "What is the largest living reptile?",
+        "a": "The Saltwater Crocodile is the largest living reptile by weight, with big adult males weighing 450–900 kg (990–1,980 lb) and record individuals surpassing 1,000 kg (2,200 lb)."
+      },
+      {
+        "q": "How big was Titanoboa compared to a Green Anaconda?",
+        "a": "Titanoboa (~13 m / 43 ft, ~1,100 kg) was more than twice as long and roughly 7–10× heavier than a typical adult Green Anaconda."
+      },
+      {
+        "q": "What is the largest venomous snake?",
+        "a": "The King Cobra is the longest venomous snake on Earth, typically 3.0–4.0 m (10–13 ft) with records above 5.5 m (18 ft)."
+      }
+    ]
+  },
+  {
+    "slug": "biggest-birds-and-wingspans",
+    "title": "Biggest Birds Alive Today: Height & Wingspan Compared to a Human",
+    "h1": "Biggest Birds on Earth: Tallest & Widest Wingspans to Scale",
+    "kicker": "Size Guide · Birds",
+    "tag": "Birds",
+    "group": "birds",
+    "poster": "giant-birds-next-to-human",
+    "ref": "human",
+    "description": "Compare the Ostrich, Southern Cassowary, Emperor Penguin, Wandering Albatross (3.1 m wingspan), Andean Condor, Harpy Eagle, and tiny Bee Hummingbird to scale next to a human.",
+    "lede": "Birds range from the 9-foot Ostrich and 10-foot Wandering Albatross wingspan down to the 2-gram Bee Hummingbird. Compare height and wingspan side by side against a human.",
+    "heroAnimals": [
+      { "id": "ostrich" },
+      { "id": "southern-cassowary" },
+      { "id": "emperor-penguin" },
+      { "id": "wandering-albatross", "posture": "perched" },
+      { "id": "harpy-eagle" },
+      { "id": "bee-hummingbird" }
+    ],
+    "secondarySvg": {
+      "heading": "Largest Living Wingspans Next to a 175 cm Human",
+      "caption": "In flight, a Wandering Albatross spans 3.1 m (10.2 ft)—nearly twice an adult human's height from wingtip to wingtip.",
+      "items": [
+        { "id": "wandering-albatross" },
+        { "id": "andean-condor" },
+        { "id": "golden-eagle" },
+        { "id": "bald-eagle" },
+        { "id": "peregrine-falcon" }
+      ]
+    },
+    "tableAnimals": [
+      "ostrich",
+      "southern-cassowary",
+      "emperor-penguin",
+      "andean-condor",
+      "wandering-albatross",
+      "harpy-eagle",
+      "gentoo-penguin",
+      "bald-eagle",
+      "golden-eagle",
+      "great-horned-owl",
+      "peregrine-falcon",
+      "bee-hummingbird"
+    ],
+    "sections": [
+      {
+        "h2": "Tallest & Heaviest: Flightless Giants",
+        "paragraphs": [
+          "Giving up flight removes the strict weight limit of wings. The Common Ostrich (Struthio camelus) towers to 2.1–2.75 m (6.9–9.0 ft) and weighs 100–130 kg (220–287 lb)—heavier than most adult humans—while sprinting at 70 km/h (43 mph). Behind it, New Guinea's Southern Cassowary stands up to 1.7 m (5.6 ft) with a 12 cm dagger-like inner claw, and Antarctica's Emperor Penguin reaches 1.15–1.25 m (4 ft)."
+        ]
+      },
+      {
+        "h2": "Widest Wingspans vs. Most Powerful Raptors",
+        "paragraphs": [
+          "Among flying birds, the Wandering Albatross holds the widest wingspan at 2.8–3.3 m (9.2–10.8 ft, record 3.7 m), engineered for effortless dynamic soaring over Southern Ocean waves. The Andean Condor nearly matches that span (~3.0 m) while weighing up to 15 kg. For pure predatory power, South America's Harpy Eagle carries shorter rainforest wings (~2.0 m) paired with grizzly-bear-sized talons capable of snatching sloths and monkeys from the canopy."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the largest living bird?",
+        "a": "The Common Ostrich is both the tallest and heaviest living bird, reaching 2.1–2.75 m (6.9–9.0 ft) tall and 100–130 kg (220–287 lb)."
+      },
+      {
+        "q": "Which living bird has the widest wingspan?",
+        "a": "The Wandering Albatross has the widest wingspan of any living bird, averaging 2.8–3.3 m (9.2–10.8 ft) with verified records up to 3.7 m (12.1 ft)."
+      },
+      {
+        "q": "How big is a Harpy Eagle compared to a Bald Eagle?",
+        "a": "Both have ~2 m (6.5 ft) wingspans, but adult female Harpy Eagles are much heavier (6–9 kg vs. 4–6 kg) with significantly larger legs and talons."
+      },
+      {
+        "q": "What is the smallest bird in the world?",
+        "a": "Cuba's Bee Hummingbird measures just 5–6 cm (2.0–2.4 in) long and weighs under 2 grams—roughly 60,000 times lighter than an Ostrich."
+      }
+    ]
+  }
+]

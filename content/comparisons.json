@@ -1,59 +1,867 @@
 [
-  { "a": "polar-bear", "b": "grizzly-bear", "tag": "Bears" },
-  { "a": "giant-south-american-short-faced-bear", "b": "polar-bear", "tag": "Bears" },
-  { "a": "giant-north-american-short-faced-bear", "b": "kodiak-bear", "tag": "Bears" },
-  { "a": "cave-bear", "b": "grizzly-bear", "tag": "Bears" },
-  { "a": "grizzly-bear", "b": "kodiak-bear", "tag": "Bears" },
-  { "a": "grizzly-bear", "b": "american-black-bear", "tag": "Bears" },
-  { "a": "polar-bear", "b": "giant-panda", "tag": "Bears" },
-  { "a": "african-lion", "b": "siberian-tiger", "tag": "Big Cats" },
-  { "a": "african-lion", "b": "bengal-tiger", "tag": "Big Cats" },
-  { "a": "jaguar", "b": "african-leopard", "tag": "Big Cats" },
-  { "a": "cheetah", "b": "african-leopard", "tag": "Big Cats" },
-  { "a": "cougar", "b": "jaguar", "tag": "Big Cats" },
-  { "a": "snow-leopard", "b": "cougar", "tag": "Big Cats" },
-  { "a": "siberian-tiger", "b": "grizzly-bear", "tag": "Predators" },
-  { "a": "eastern-gorilla", "b": "grizzly-bear", "tag": "Predators & Primates" },
-  { "a": "eastern-gorilla", "b": "chimpanzee", "tag": "Primates" },
-  { "a": "eastern-gorilla", "b": "bornean-orangutan", "tag": "Primates" },
-  { "a": "eastern-gorilla", "b": "african-lion", "tag": "Predators & Primates" },
-  { "a": "northwestern-wolf", "b": "african-lion", "tag": "Predators" },
-  { "a": "spotted-hyena", "b": "african-lion", "tag": "Predators" },
-  { "a": "northwestern-wolf", "b": "coyote", "tag": "Canids" },
-  { "a": "wolverine", "b": "honey-badger", "tag": "Predators" },
-  { "a": "orca", "b": "great-white-shark", "tag": "Ocean" },
-  { "a": "blue-whale", "b": "orca", "tag": "Ocean" },
-  { "a": "blue-whale", "b": "sperm-whale", "tag": "Ocean" },
-  { "a": "blue-whale", "b": "humpback-whale", "tag": "Ocean" },
-  { "a": "whale-shark", "b": "great-white-shark", "tag": "Sharks" },
-  { "a": "whale-shark", "b": "blue-whale", "tag": "Ocean" },
-  { "a": "great-white-shark", "b": "tiger-shark", "tag": "Sharks" },
-  { "a": "great-white-shark", "b": "great-hammerhead", "tag": "Sharks" },
-  { "a": "orca", "b": "bottlenose-dolphin", "tag": "Ocean" },
-  { "a": "sperm-whale", "b": "giant-squid", "tag": "Ocean" },
-  { "a": "southern-elephant-seal", "b": "walrus", "tag": "Ocean" },
-  { "a": "african-bush-elephant", "b": "asian-elephant", "tag": "Land Giants" },
-  { "a": "african-bush-elephant", "b": "giraffe", "tag": "Land Giants" },
-  { "a": "hippopotamus", "b": "white-rhinoceros", "tag": "Land Giants" },
-  { "a": "white-rhinoceros", "b": "black-rhinoceros", "tag": "Land Giants" },
-  { "a": "hippopotamus", "b": "african-bush-elephant", "tag": "Land Giants" },
-  { "a": "moose", "b": "shire-horse", "tag": "Land Giants" },
-  { "a": "moose", "b": "american-bison", "tag": "Land Giants" },
-  { "a": "american-bison", "b": "cape-buffalo", "tag": "Land Giants" },
-  { "a": "saltwater-crocodile", "b": "nile-crocodile", "tag": "Reptiles" },
-  { "a": "saltwater-crocodile", "b": "american-alligator", "tag": "Reptiles" },
-  { "a": "green-anaconda", "b": "reticulated-python", "tag": "Reptiles" },
-  { "a": "komodo-dragon", "b": "saltwater-crocodile", "tag": "Reptiles" },
-  { "a": "leatherback-sea-turtle", "b": "galapagos-tortoise", "tag": "Reptiles" },
-  { "a": "bald-eagle", "b": "harpy-eagle", "tag": "Birds" },
-  { "a": "wandering-albatross", "b": "andean-condor", "tag": "Birds" },
-  { "a": "ostrich", "b": "southern-cassowary", "tag": "Birds" },
-  { "a": "megalodon", "b": "great-white-shark", "tag": "Prehistoric" },
-  { "a": "megalodon", "b": "blue-whale", "tag": "Prehistoric" },
-  { "a": "tyrannosaurus-rex", "b": "african-bush-elephant", "tag": "Prehistoric" },
-  { "a": "tyrannosaurus-rex", "b": "spinosaurus", "tag": "Prehistoric" },
-  { "a": "argentinosaurus", "b": "blue-whale", "tag": "Prehistoric" },
-  { "a": "woolly-mammoth", "b": "african-bush-elephant", "tag": "Prehistoric" },
-  { "a": "titanoboa", "b": "green-anaconda", "tag": "Prehistoric" },
-  { "a": "quetzalcoatlus", "b": "giraffe", "tag": "Prehistoric" }
+  {
+    "a": "polar-bear",
+    "b": "grizzly-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "giant-south-american-short-faced-bear",
+    "b": "polar-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "giant-north-american-short-faced-bear",
+    "b": "kodiak-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "cave-bear",
+    "b": "grizzly-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "grizzly-bear",
+    "b": "kodiak-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "grizzly-bear",
+    "b": "american-black-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "polar-bear",
+    "b": "giant-panda",
+    "tag": "Bears"
+  },
+  {
+    "a": "african-lion",
+    "b": "siberian-tiger",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "african-lion",
+    "b": "bengal-tiger",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "jaguar",
+    "b": "african-leopard",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "cheetah",
+    "b": "african-leopard",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "cougar",
+    "b": "jaguar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "snow-leopard",
+    "b": "cougar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "siberian-tiger",
+    "b": "grizzly-bear",
+    "tag": "Predators"
+  },
+  {
+    "a": "eastern-gorilla",
+    "b": "grizzly-bear",
+    "tag": "Predators & Primates"
+  },
+  {
+    "a": "eastern-gorilla",
+    "b": "chimpanzee",
+    "tag": "Primates"
+  },
+  {
+    "a": "eastern-gorilla",
+    "b": "bornean-orangutan",
+    "tag": "Primates"
+  },
+  {
+    "a": "eastern-gorilla",
+    "b": "african-lion",
+    "tag": "Predators & Primates"
+  },
+  {
+    "a": "northwestern-wolf",
+    "b": "african-lion",
+    "tag": "Predators"
+  },
+  {
+    "a": "spotted-hyena",
+    "b": "african-lion",
+    "tag": "Predators"
+  },
+  {
+    "a": "northwestern-wolf",
+    "b": "coyote",
+    "tag": "Canids"
+  },
+  {
+    "a": "wolverine",
+    "b": "honey-badger",
+    "tag": "Predators"
+  },
+  {
+    "a": "orca",
+    "b": "great-white-shark",
+    "tag": "Ocean"
+  },
+  {
+    "a": "blue-whale",
+    "b": "orca",
+    "tag": "Ocean"
+  },
+  {
+    "a": "blue-whale",
+    "b": "sperm-whale",
+    "tag": "Ocean"
+  },
+  {
+    "a": "blue-whale",
+    "b": "humpback-whale",
+    "tag": "Ocean"
+  },
+  {
+    "a": "whale-shark",
+    "b": "great-white-shark",
+    "tag": "Sharks"
+  },
+  {
+    "a": "whale-shark",
+    "b": "blue-whale",
+    "tag": "Ocean"
+  },
+  {
+    "a": "great-white-shark",
+    "b": "tiger-shark",
+    "tag": "Sharks"
+  },
+  {
+    "a": "great-white-shark",
+    "b": "great-hammerhead",
+    "tag": "Sharks"
+  },
+  {
+    "a": "orca",
+    "b": "bottlenose-dolphin",
+    "tag": "Ocean"
+  },
+  {
+    "a": "sperm-whale",
+    "b": "giant-squid",
+    "tag": "Ocean"
+  },
+  {
+    "a": "southern-elephant-seal",
+    "b": "walrus",
+    "tag": "Ocean"
+  },
+  {
+    "a": "african-bush-elephant",
+    "b": "asian-elephant",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "african-bush-elephant",
+    "b": "giraffe",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "hippopotamus",
+    "b": "white-rhinoceros",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "white-rhinoceros",
+    "b": "black-rhinoceros",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "hippopotamus",
+    "b": "african-bush-elephant",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "moose",
+    "b": "shire-horse",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "moose",
+    "b": "american-bison",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "american-bison",
+    "b": "cape-buffalo",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "saltwater-crocodile",
+    "b": "nile-crocodile",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "saltwater-crocodile",
+    "b": "american-alligator",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "green-anaconda",
+    "b": "reticulated-python",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "komodo-dragon",
+    "b": "saltwater-crocodile",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "leatherback-sea-turtle",
+    "b": "galapagos-tortoise",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "bald-eagle",
+    "b": "harpy-eagle",
+    "tag": "Birds"
+  },
+  {
+    "a": "wandering-albatross",
+    "b": "andean-condor",
+    "tag": "Birds"
+  },
+  {
+    "a": "ostrich",
+    "b": "southern-cassowary",
+    "tag": "Birds"
+  },
+  {
+    "a": "megalodon",
+    "b": "great-white-shark",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "megalodon",
+    "b": "blue-whale",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "tyrannosaurus-rex",
+    "b": "african-bush-elephant",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "tyrannosaurus-rex",
+    "b": "spinosaurus",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "argentinosaurus",
+    "b": "blue-whale",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "woolly-mammoth",
+    "b": "african-bush-elephant",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "titanoboa",
+    "b": "green-anaconda",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "quetzalcoatlus",
+    "b": "giraffe",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "giant-south-american-short-faced-bear",
+    "b": "giant-north-american-short-faced-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "giant-south-american-short-faced-bear",
+    "b": "kodiak-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "giant-north-american-short-faced-bear",
+    "b": "polar-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "agriotherium",
+    "b": "polar-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "cave-bear",
+    "b": "polar-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "polar-bear",
+    "b": "kodiak-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "grizzly-bear",
+    "b": "sloth-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "american-black-bear",
+    "b": "sun-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "giant-panda",
+    "b": "american-black-bear",
+    "tag": "Bears"
+  },
+  {
+    "a": "kodiak-bear",
+    "b": "siberian-tiger",
+    "tag": "Predators"
+  },
+  {
+    "a": "siberian-tiger",
+    "b": "bengal-tiger",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "african-lion",
+    "b": "jaguar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "siberian-tiger",
+    "b": "jaguar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "african-lion",
+    "b": "cougar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "african-lion",
+    "b": "cheetah",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "bengal-tiger",
+    "b": "jaguar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "snow-leopard",
+    "b": "african-leopard",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "eurasian-lynx",
+    "b": "cougar",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "domestic-cat",
+    "b": "eurasian-lynx",
+    "tag": "Big Cats"
+  },
+  {
+    "a": "smilodon",
+    "b": "siberian-tiger",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "smilodon",
+    "b": "african-lion",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "smilodon",
+    "b": "grizzly-bear",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "megalodon",
+    "b": "whale-shark",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "megalodon",
+    "b": "orca",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "megalodon",
+    "b": "sperm-whale",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "blue-whale",
+    "b": "fin-whale",
+    "tag": "Ocean"
+  },
+  {
+    "a": "humpback-whale",
+    "b": "sperm-whale",
+    "tag": "Ocean"
+  },
+  {
+    "a": "humpback-whale",
+    "b": "orca",
+    "tag": "Ocean"
+  },
+  {
+    "a": "orca",
+    "b": "sperm-whale",
+    "tag": "Ocean"
+  },
+  {
+    "a": "whale-shark",
+    "b": "basking-shark",
+    "tag": "Sharks"
+  },
+  {
+    "a": "great-white-shark",
+    "b": "bull-shark",
+    "tag": "Sharks"
+  },
+  {
+    "a": "tiger-shark",
+    "b": "bull-shark",
+    "tag": "Sharks"
+  },
+  {
+    "a": "great-hammerhead",
+    "b": "tiger-shark",
+    "tag": "Sharks"
+  },
+  {
+    "a": "giant-manta-ray",
+    "b": "great-white-shark",
+    "tag": "Ocean"
+  },
+  {
+    "a": "orca",
+    "b": "giant-squid",
+    "tag": "Ocean"
+  },
+  {
+    "a": "beluga-whale",
+    "b": "bottlenose-dolphin",
+    "tag": "Ocean"
+  },
+  {
+    "a": "beluga-whale",
+    "b": "orca",
+    "tag": "Ocean"
+  },
+  {
+    "a": "walrus",
+    "b": "polar-bear",
+    "tag": "Ocean"
+  },
+  {
+    "a": "southern-elephant-seal",
+    "b": "polar-bear",
+    "tag": "Ocean"
+  },
+  {
+    "a": "southern-elephant-seal",
+    "b": "great-white-shark",
+    "tag": "Ocean"
+  },
+  {
+    "a": "sailfish",
+    "b": "bluefin-tuna",
+    "tag": "Ocean"
+  },
+  {
+    "a": "sea-otter",
+    "b": "honey-badger",
+    "tag": "Predators"
+  },
+  {
+    "a": "hippopotamus",
+    "b": "grizzly-bear",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "hippopotamus",
+    "b": "saltwater-crocodile",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "white-rhinoceros",
+    "b": "african-bush-elephant",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "black-rhinoceros",
+    "b": "hippopotamus",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "giraffe",
+    "b": "moose",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "giraffe",
+    "b": "dromedary-camel",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "moose",
+    "b": "grizzly-bear",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "moose",
+    "b": "elk",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "elk",
+    "b": "reindeer",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "elk",
+    "b": "white-tailed-deer",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "american-bison",
+    "b": "grizzly-bear",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "cape-buffalo",
+    "b": "african-lion",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "cape-buffalo",
+    "b": "hippopotamus",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "dromedary-camel",
+    "b": "shire-horse",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "shire-horse",
+    "b": "arabian-horse",
+    "tag": "Everyday & Farm"
+  },
+  {
+    "a": "holstein-cow",
+    "b": "american-bison",
+    "tag": "Everyday & Farm"
+  },
+  {
+    "a": "plains-zebra",
+    "b": "arabian-horse",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "plains-zebra",
+    "b": "blue-wildebeest",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "pronghorn",
+    "b": "cheetah",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "impala",
+    "b": "cheetah",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "red-kangaroo",
+    "b": "eastern-gorilla",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "red-kangaroo",
+    "b": "ostrich",
+    "tag": "Land Giants"
+  },
+  {
+    "a": "wild-boar",
+    "b": "northwestern-wolf",
+    "tag": "Predators"
+  },
+  {
+    "a": "capybara",
+    "b": "honey-badger",
+    "tag": "Everyday & Farm"
+  },
+  {
+    "a": "eastern-gorilla",
+    "b": "siberian-tiger",
+    "tag": "Predators & Primates"
+  },
+  {
+    "a": "eastern-gorilla",
+    "b": "polar-bear",
+    "tag": "Predators & Primates"
+  },
+  {
+    "a": "chimpanzee",
+    "b": "olive-baboon",
+    "tag": "Primates"
+  },
+  {
+    "a": "bornean-orangutan",
+    "b": "chimpanzee",
+    "tag": "Primates"
+  },
+  {
+    "a": "mandrill",
+    "b": "olive-baboon",
+    "tag": "Primates"
+  },
+  {
+    "a": "ring-tailed-lemur",
+    "b": "domestic-cat",
+    "tag": "Primates"
+  },
+  {
+    "a": "northwestern-wolf",
+    "b": "grizzly-bear",
+    "tag": "Predators"
+  },
+  {
+    "a": "northwestern-wolf",
+    "b": "cougar",
+    "tag": "Predators"
+  },
+  {
+    "a": "northwestern-wolf",
+    "b": "spotted-hyena",
+    "tag": "Predators"
+  },
+  {
+    "a": "northwestern-wolf",
+    "b": "great-dane",
+    "tag": "Canids"
+  },
+  {
+    "a": "african-wild-dog",
+    "b": "spotted-hyena",
+    "tag": "Predators"
+  },
+  {
+    "a": "african-wild-dog",
+    "b": "northwestern-wolf",
+    "tag": "Canids"
+  },
+  {
+    "a": "coyote",
+    "b": "red-fox",
+    "tag": "Canids"
+  },
+  {
+    "a": "wolverine",
+    "b": "northwestern-wolf",
+    "tag": "Predators"
+  },
+  {
+    "a": "honey-badger",
+    "b": "african-leopard",
+    "tag": "Predators"
+  },
+  {
+    "a": "greyhound",
+    "b": "cheetah",
+    "tag": "Canids"
+  },
+  {
+    "a": "great-dane",
+    "b": "african-lion",
+    "tag": "Canids"
+  },
+  {
+    "a": "greyhound",
+    "b": "great-dane",
+    "tag": "Canids"
+  },
+  {
+    "a": "nile-crocodile",
+    "b": "hippopotamus",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "american-alligator",
+    "b": "green-anaconda",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "komodo-dragon",
+    "b": "american-alligator",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "komodo-dragon",
+    "b": "jaguar",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "reticulated-python",
+    "b": "king-cobra",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "black-mamba",
+    "b": "king-cobra",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "galapagos-tortoise",
+    "b": "capybara",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "leatherback-sea-turtle",
+    "b": "great-white-shark",
+    "tag": "Reptiles"
+  },
+  {
+    "a": "ostrich",
+    "b": "giraffe",
+    "tag": "Birds"
+  },
+  {
+    "a": "southern-cassowary",
+    "b": "harpy-eagle",
+    "tag": "Birds"
+  },
+  {
+    "a": "golden-eagle",
+    "b": "bald-eagle",
+    "tag": "Birds"
+  },
+  {
+    "a": "golden-eagle",
+    "b": "harpy-eagle",
+    "tag": "Birds"
+  },
+  {
+    "a": "harpy-eagle",
+    "b": "andean-condor",
+    "tag": "Birds"
+  },
+  {
+    "a": "peregrine-falcon",
+    "b": "golden-eagle",
+    "tag": "Birds"
+  },
+  {
+    "a": "great-horned-owl",
+    "b": "bald-eagle",
+    "tag": "Birds"
+  },
+  {
+    "a": "emperor-penguin",
+    "b": "gentoo-penguin",
+    "tag": "Birds"
+  },
+  {
+    "a": "bee-hummingbird",
+    "b": "ostrich",
+    "tag": "Birds"
+  },
+  {
+    "a": "wandering-albatross",
+    "b": "quetzalcoatlus",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "tyrannosaurus-rex",
+    "b": "triceratops",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "tyrannosaurus-rex",
+    "b": "argentinosaurus",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "tyrannosaurus-rex",
+    "b": "blue-whale",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "spinosaurus",
+    "b": "saltwater-crocodile",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "triceratops",
+    "b": "african-bush-elephant",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "triceratops",
+    "b": "white-rhinoceros",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "velociraptor",
+    "b": "northwestern-wolf",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "velociraptor",
+    "b": "ostrich",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "woolly-mammoth",
+    "b": "asian-elephant",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "woolly-mammoth",
+    "b": "tyrannosaurus-rex",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "titanoboa",
+    "b": "reticulated-python",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "titanoboa",
+    "b": "saltwater-crocodile",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "argentinosaurus",
+    "b": "spinosaurus",
+    "tag": "Prehistoric"
+  },
+  {
+    "a": "three-toed-sloth",
+    "b": "capybara",
+    "tag": "Everyday & Farm"
+  }
 ]

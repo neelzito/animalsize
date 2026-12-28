@@ -65,6 +65,8 @@ def main():
     comparisons = json.load(open(os.path.join(ROOT, "content", "comparisons.json"), encoding="utf-8"))
     collections_path = os.path.join(ROOT, "content", "collections.json")
     collections = json.load(open(collections_path, encoding="utf-8")) if os.path.exists(collections_path) else []
+    guides_path = os.path.join(ROOT, "content", "guides.json")
+    guides = json.load(open(guides_path, encoding="utf-8")) if os.path.exists(guides_path) else []
     by_id = {a["id"]: a for a in animals}
     manifest = json.load(open(MANIFEST_PATH, encoding="utf-8")) if os.path.exists(MANIFEST_PATH) else {}
 
@@ -88,6 +90,15 @@ def main():
             entries = [it["id"] for it in col.get("items", [])]
         ids = [eid for eid in entries if eid in by_id][:4]
         jobs.append((f"poster-{col['slug']}", col["title"], f"{col.get('tag', 'Poster')} · animalsize.com", ids))
+    by_group = {}
+    for a in animals:
+        by_group.setdefault(a["group"], {"label": a["groupLabel"], "ids": []})["ids"].append(a["id"])
+    for gslug, ginfo in by_group.items():
+        jobs.append((f"group-{gslug}", f"{ginfo['label']} Size Comparison", f"All {len(ginfo['ids'])} {ginfo['label']} drawn to scale", ginfo["ids"][:4]))
+    for gd in guides:
+        h_ids = [it["id"] if isinstance(it, dict) else it for it in gd.get("heroAnimals", [])]
+        ids = [eid for eid in h_ids if eid in by_id][:4]
+        jobs.append((f"guide-{gd['slug']}", gd["h1"], f"{gd.get('tag', 'Size Guide')} · animalsize.com", ids))
 
     rendered = 0
     for key, title, sub, ids in jobs:
