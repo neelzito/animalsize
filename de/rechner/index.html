@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mensch-Tier-Rechner: Wie viele von dir sind 1 Blauwal? — Animal Size</title>
+  <meta name="description" content="Vergleiche deine eigene Größe, dein Gewicht und dein Sprinttempo mit 112 Wildtieren und prüfe, welchen Tieren du davonlaufen könntest." />
+  <link rel="canonical" href="https://animalsize.com/de/rechner/" />
+  <link rel="alternate" hreflang="en" href="https://animalsize.com/calculators/human-scale/" />
+  <link rel="alternate" hreflang="de" href="https://animalsize.com/de/rechner/" />
+  <link rel="alternate" hreflang="x-default" href="https://animalsize.com/calculators/human-scale/" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Animal Size" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:url" content="https://animalsize.com/de/rechner/" />
+  <meta property="og:title" content="Mensch-Tier-Rechner: Wie viele von dir sind 1 Blauwal? — Animal Size" />
+  <meta property="og:description" content="Vergleiche deine eigene Größe, dein Gewicht und dein Sprinttempo mit 112 Wildtieren und prüfe, welchen Tieren du davonlaufen könntest." />
+  <meta property="og:image" content="https://animalsize.com/img/og/home.png" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  
+  <meta name="theme-color" content="#0b1c32" />
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/styles.css?v=d7a59163" />
+  <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"2e89bffb6692479185a73411b20eda0d","spa":false}'></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="identity">
+        <a class="brand" href="../../de/"><img src="../../img/star.svg" width="32" height="32" alt="" />Animal Size</a>
+        <details class="family">
+          <summary>Ein Explain my World Projekt</summary>
+          <nav aria-label="Unsere Welt entdecken">
+            <strong>Unsere Welt entdecken</strong>
+            <a href="https://www.explainmyworld.com/de/">Explain my World (DE)</a>
+            <a href="https://dogsizecomparison.com/de/">Hundegrößen-Vergleich</a>
+          </nav>
+        </details>
+      </div>
+      <button type="button" class="menu-btn" aria-controls="sections" aria-expanded="false">Menü</button>
+      <nav class="topnav" id="sections" aria-label="Hauptnavigation">
+        <a href="../../de/">Größentool</a>
+        <a href="../../de/tiere/">Tiere</a>
+        <a href="../../de/vergleich/">Vergleiche</a>
+        <a href="../../de/gruppen/">Gruppen</a>
+        <a href="../../de/poster/">Poster</a>
+        <a href="../../de/quiz/">Quiz</a>
+        <a href="../../de/rechner/" aria-current="page">Rechner</a>
+        <a class="lang-switch" href="../../calculators/human-scale/" hreflang="en" title="Switch to English">EN</a>
+      </nav>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Design wechseln" title="Design wechseln"></button>
+    </div>
+  </header>
+  
+    <header class="site-header"><div class="wrap">
+      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../">Tiergrößenvergleich</a> · Rechner</div>
+      <h1>Wie viele von dir sind 1 Blauwal? (Mensch-Tier-Rechner)</h1>
+      <p class="lede">Gib deine Größe, dein Gewicht und dein Sprinttempo ein – sieh dich maßstabsgetreu neben 112 Tieren, berechne Gewichts-Äquivalente und prüfe, welchen Wildtieren du davonlaufen könntest.</p>
+    </div></header>
+    <main id="main" class="wrap">
+      <section class="panel">
+        <div class="calc-grid">
+          <div class="control">
+            <label class="control-label" for="calc-h">Deine Größe</label>
+            <input type="range" id="calc-h" min="100" max="215" value="175" step="1" />
+            <output id="calc-h-out" style="font-weight:700;font-size:14px;">175 cm (5 ft 9 in)</output>
+          </div>
+          <div class="control">
+            <label class="control-label" for="calc-w">Dein Gewicht</label>
+            <input type="range" id="calc-w" min="20" max="160" value="75" step="1" />
+            <output id="calc-w-out" style="font-weight:700;font-size:14px;">75 kg (165 lb)</output>
+          </div>
+          <div class="control">
+            <label class="control-label" for="calc-s">Dein Sprinttempo</label>
+            <input type="range" id="calc-s" min="8" max="45" value="22" step="1" />
+            <output id="calc-s-out" style="font-weight:700;font-size:14px;">22 km/h (14 mph)</output>
+          </div>
+          <div class="control">
+            <label class="control-label" for="calc-animal">Vergleichstier</label>
+            <select id="calc-animal" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);"></select>
+          </div>
+        </div>
+        <div class="presets" style="margin-top:12px;">
+          <button type="button" data-calc-preset="blue-whale">Blauwal</button><button type="button" data-calc-preset="tyrannosaurus-rex">T. rex</button><button type="button" data-calc-preset="african-bush-elephant">Elefant</button><button type="button" data-calc-preset="giraffe">Giraffe</button><button type="button" data-calc-preset="polar-bear">Eisbär</button><button type="button" data-calc-preset="ostrich">Strauß</button><button type="button" data-calc-preset="bee-hummingbird">Bienenelfe</button>
+        </div>
+      </section>
+
+      <section class="stage-card">
+        <div class="stage-meta">
+          <span>Du maßstabsgetreu neben deinem gewählten Tier</span>
+          <a class="btn-ghost" href="../">Im Größenvergleich öffnen →</a>
+        </div>
+        <svg id="calc-stage" viewBox="0 0 760 290" style="width:100%;height:auto;display:block;"></svg>
+      </section>
+
+      <section class="card">
+        <h2>Gewichts-Äquivalente: Wie viele von dir?</h2>
+        <div class="ratio-grid" id="calc-equiv-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Könntest du diesem Tier davonlaufen? (100-m-Sprint)</h2>
+        <p class="muted" style="margin:0 0 10px;font-size:13.5px;">Ein durchschnittlicher Mensch sprintet etwa 22–24 km/h (14–15 mph), Usain Bolt erreichte 44,7 km/h (27,8 mph).</p>
+        <div class="table-wrap">
+          <table class="specs">
+            <thead><tr><th>Tier</th><th>Höchsttempo</th><th>Ergebnis</th><th>Abstand auf 100 m</th></tr></thead>
+            <tbody id="calc-outrun-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card prose">
+        <h2>Wie wir Mensch und Tier vergleichen</h2>
+        <p>Alle Berechnungen nutzen typische erwachsene Männchen-Mittelwerte aus unserem 112-Arten-Datensatz. Vierbeiner werden über die Schulterhöhe skaliert, aufrechte Tiere wie Giraffe oder Strauß über die Gesamthöhe und Wale, Haie sowie Reptilien über die Körperlänge.</p>
+      </section>
+    </main>
+  
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div>
+        <a class="brand" href="https://www.explainmyworld.com/de/"><img src="../../img/star.svg" width="28" height="28" alt="" />Explain my World</a>
+        <p>Komplexe Dinge einfach gezeigt.</p>
+      </div>
+      <nav aria-label="Animal Size">
+        <strong>Animal Size (DE)</strong>
+        <a href="../../de/">Größentool</a>
+        <a href="../../de/tiere/">Tiere</a>
+        <a href="../../de/vergleich/">Vergleiche</a>
+        <a href="../../de/gruppen/">Gruppen</a>
+        <a href="../../de/poster/">Poster</a>
+        <a href="../../de/quiz/">Quiz</a>
+        <a href="../../de/rechner/" aria-current="page">Rechner</a>
+      </nav>
+      <nav aria-label="Weitere Projekte">
+        <strong>Weitere Projekte</strong>
+        <a href="../../calculators/human-scale/" hreflang="en">English version</a>
+        <a href="https://dogsizecomparison.com/de/">Hundegrößen-Vergleich</a>
+        <a href="https://www.explainmyworld.com/de/">Explain my World</a>
+      </nav>
+    </div>
+    <div class="wrap credits">
+      <span>© 2026 MILIVON · animalsize.com</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../../de/ueber-die-daten/">Über die Daten</a>
+        <a href="../../legal-notice/">Impressum &amp; Datenschutz</a>
+      </span>
+    </div>
+  </footer>
+  <script>window.ANIMAL_NAMES_DE={"african-lion":"Afrikanischer Löwe","siberian-tiger":"Sibirischer Tiger","jaguar":"Jaguar","african-leopard":"Afrikanischer Leopard","cheetah":"Gepard","domestic-cat":"Hauskatze","polar-bear":"Eisbär","kodiak-bear":"Kodiakbär","grizzly-bear":"Grizzlybär","american-black-bear":"Amerikanischer Schwarzbär","african-bush-elephant":"Afrikanischer Elefant","giraffe":"Giraffe","hippopotamus":"Flusspferd","white-rhinoceros":"Breitmaulnashorn","moose":"Elch","american-bison":"Amerikanischer Bison","pronghorn":"Gabelbock","red-kangaroo":"Rotes Riesenkänguru","eastern-gorilla":"Östlicher Gorilla","chimpanzee":"Schimpanse","northwestern-wolf":"Mackenzie-Wolf","blue-whale":"Blauwal","sperm-whale":"Pottwal","orca":"Orca (Schwertwal)","whale-shark":"Walhai","great-white-shark":"Weißer Hai","sailfish":"Segelfisch","saltwater-crocodile":"Leistenkrokodil","american-alligator":"Mississippi-Alligator","komodo-dragon":"Komodowaran","green-anaconda":"Grüne Anakonda","king-cobra":"Königskobra","ostrich":"Strauß","emperor-penguin":"Kaiserpinguin","wandering-albatross":"Wanderalbatros","bald-eagle":"Weißkopfseeadler","harpy-eagle":"Harpie","peregrine-falcon":"Wanderfalke","bee-hummingbird":"Bienenelfe","shire-horse":"Shire Horse","tyrannosaurus-rex":"Tyrannosaurus rex","spinosaurus":"Spinosaurus","megalodon":"Megalodon","woolly-mammoth":"Wollhaarmammut","titanoboa":"Titanoboa","bengal-tiger":"Bengalischer Tiger","cougar":"Puma","snow-leopard":"Schneeleopard","eurasian-lynx":"Eurasischer Luchs","giant-panda":"Großer Panda","sloth-bear":"Lippenbär","sun-bear":"Malaienbär","asian-elephant":"Asiatischer Elefant","black-rhinoceros":"Spitzmaulnashorn","cape-buffalo":"Kaffernbüffel","dromedary-camel":"Dromedar","plains-zebra":"Steppenzebra","blue-wildebeest":"Streifengnu","elk":"Wapiti","reindeer":"Rentier","impala":"Impala","bornean-orangutan":"Borneo-Orang-Utan","olive-baboon":"Anubispavian","mandrill":"Mandrill","ring-tailed-lemur":"Katta (Ringelschwanz-Lemur)","coyote":"Kojote","red-fox":"Rotfuchs","spotted-hyena":"Tüpfelhyäne","wolverine":"Vielfraß","honey-badger":"Honigdachs","african-wild-dog":"Afrikanischer Wildhund","great-dane":"Deutsche Dogge","greyhound":"Greyhound","fin-whale":"Finnwal","humpback-whale":"Buckelwal","beluga-whale":"Belugawal","bottlenose-dolphin":"Großer Tümmler","walrus":"Walross","southern-elephant-seal":"Südlicher See-Elefant","sea-otter":"Seeotter","basking-shark":"Riesenhai","tiger-shark":"Tigerhai","great-hammerhead":"Großer Hammerhai","bull-shark":"Bullenhai","giant-manta-ray":"Riesenmanta","giant-squid":"Riesenkalmar","bluefin-tuna":"Roter Thun","nile-crocodile":"Nilkrokodil","reticulated-python":"Netzpython","black-mamba":"Schwarze Mamba","leatherback-sea-turtle":"Lederschildkröte","galapagos-tortoise":"Galápagos-Riesenschildkröte","southern-cassowary":"Helmkasuar","andean-condor":"Andenkondor","golden-eagle":"Steinadler","great-horned-owl":"Virginia-Uhu","gentoo-penguin":"Eselspinguin","arabian-horse":"Araber","holstein-cow":"Holstein-Rind","wild-boar":"Wildschwein","white-tailed-deer":"Weißwedelhirsch","capybara":"Wasserschwein (Capybara)","three-toed-sloth":"Dreifinger-Faultier","argentinosaurus":"Argentinosaurus","triceratops":"Triceratops","velociraptor":"Velociraptor","quetzalcoatlus":"Quetzalcoatlus","smilodon":"Smilodon","giant-south-american-short-faced-bear":"Südamerikanischer Riesenkurzschnauzenbär","giant-north-american-short-faced-bear":"Nordamerikanischer Kurzschnauzenbär","agriotherium":"Agriotherium","cave-bear":"Höhlenbär"};</script>
+  <script src="../../js/animals-data.js?v=c3195f3c"></script>
+  <script src="../../js/animal-images.js?v=03a60cb3"></script>
+  <script src="../../js/animal-renderer.js?v=7e95efc7"></script>
+  <script src="../../js/site.js?v=56c6e639"></script>
+  <script src="../../js/calculator.js?v=d67f060a"></script>
+</body>
+</html>

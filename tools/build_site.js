@@ -15,6 +15,8 @@ const crypto = require("crypto");
 const discover = require("./discover");
 const { buildPosters } = require("./posters");
 const { buildHubsAndGuides } = require("./hubs");
+const { buildDe } = require("./build_de");
+const interactive = require("./interactive-pages");
 const seo = require("./seo-sections");
 const path = require("path");
 
@@ -210,11 +212,34 @@ const sections = [
   ["/compare/", "Matchups"],
   ["/guides/", "Guides"],
   ["/posters/", "Posters"],
+  ["/quiz/", "Quiz"],
   ["/speed/", "Speed Race"]
 ];
 
+const validCompareSlugs = new Set(comparisons.filter((c) => BY_ID[c.a] && BY_ID[c.b]).map((c) => `${c.a}-vs-${c.b}`));
+function deTwinPath(p) {
+  if (p === "/") return "/de/";
+  if (p === "/animals/") return "/de/tiere/";
+  if (p.startsWith("/animals/")) return `/de/tiere/${p.slice("/animals/".length)}`;
+  if (p === "/compare/") return "/de/vergleich/";
+  if (p.startsWith("/compare/")) {
+    const slug = p.slice("/compare/".length).replace(/\/$/, "");
+    return validCompareSlugs.has(slug) ? `/de/vergleich/${slug}/` : null;
+  }
+  if (p === "/groups/") return "/de/gruppen/";
+  if (p.startsWith("/groups/")) return `/de/gruppen/${p.slice("/groups/".length)}`;
+  if (p === "/posters/") return "/de/poster/";
+  if (p.startsWith("/posters/")) return `/de/poster/${p.slice("/posters/".length)}`;
+  if (p === "/speed/") return "/de/geschwindigkeit/";
+  if (p === "/quiz/") return "/de/quiz/";
+  if (p === "/calculators/human-scale/") return "/de/rechner/";
+  if (p === "/about/") return "/de/ueber-die-daten/";
+  return null;
+}
+
 function layout({ title, description, canonicalPath, depth, bodyHtml, extraScripts = "", ogImage = "", ldJson = null }) {
   const root = "../".repeat(depth);
+  const dePath = deTwinPath(canonicalPath);
   const navigation = sections.map(([url, label]) => {
     const active = canonicalPath === url ? ' aria-current="page"'
       : url !== "/" && canonicalPath.startsWith(url) ? ' aria-current="location"' : "";
@@ -223,8 +248,12 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   const family = `<a href="${world}">Explain my World</a>
         <a href="${world}explore/">Explore topics</a>
         <a href="${world}tools/">Interactive tools</a>
-        <a href="${esc(site.sisterSite.url)}">${esc(site.sisterSite.name)}</a>`;
+        <a href="${esc(site.sisterSite.url)}">${esc(site.sisterSite.name)}</a>
+        <a href="${root}calculators/human-scale/">Human-to-Animal Calculator</a>`;
   const canonical = `${site.domain}${canonicalPath}`;
+  const hreflangTags = dePath
+    ? `\n  <link rel="alternate" hreflang="en" href="${esc(canonical)}" />\n  <link rel="alternate" hreflang="de" href="${esc(`${site.domain}${dePath}`)}" />\n  <link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />`
+    : "";
   const ogImgTag = ogImage
     ? `<meta property="og:image" content="${esc(`${site.domain}/${ogImage}`)}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`
     : "";
@@ -236,7 +265,7 @@ function layout({ title, description, canonicalPath, depth, bodyHtml, extraScrip
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-  <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="canonical" href="${esc(canonical)}" />${hreflangTags}
   <link rel="icon" href="${root}favicon.ico" sizes="any" />
   <link rel="icon" href="${root}img/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="${root}img/apple-touch-icon.png" />
@@ -270,7 +299,7 @@ ${analyticsTag()}
       </div>
       <button type="button" class="menu-btn" aria-controls="sections" aria-expanded="false">Menu</button>
       <nav class="topnav" id="sections" aria-label="Main">
-        ${navigation}
+        ${navigation}${dePath ? `\n        <a class="lang-switch" href="${root + dePath.slice(1)}" hreflang="de" title="Auf Deutsch ansehen">DE</a>` : ""}
       </nav>
       <div class="nav-search">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
@@ -307,6 +336,8 @@ ${analyticsTag()}
     <div class="wrap credits">
       <span>© 2026 ${esc(site.publisher)} · animalsize.com</span>
       <span style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="${root}calculators/human-scale/">Human-Scale Calculator</a>
+        <a href="${root}de/" hreflang="de">Deutsch</a>
         <a href="${root}about/">About &amp; Data</a>
         <a href="${root}legal-notice/">Legal Notice &amp; Privacy</a>
       </span>
@@ -816,15 +847,43 @@ const { groupCount, guideCount } = buildHubsAndGuides({
   animals, validComparisons, collections, guides, BY_ID, ANIMAL_IMAGES, scaleCompareSvg, layout, writeOut, site, sitemapUrls, discover
 });
 
+// 5e. Build /quiz/ and /calculators/human-scale/
+sitemapUrls.push(`${site.domain}/quiz/`);
+writeOut("quiz/index.html", layout({
+  title: "Animal Size Quiz: Which Is Heavier? & Daily Scale Challenge — Animal Size",
+  description: "Play the Animal Size Quiz: pick the heavier animal in a fast visual showdown, or play the Daily 5 Scale It! drag-to-scale challenge next to a human.",
+  canonicalPath: "/quiz/",
+  depth: 1,
+  ogImage: "img/og/home.png",
+  bodyHtml: interactive.renderQuizBody("en", "../"),
+  extraScripts: `<script src="../${asset("js/quiz.js")}"></script>`
+}));
+
+sitemapUrls.push(`${site.domain}/calculators/human-scale/`);
+writeOut("calculators/human-scale/index.html", layout({
+  title: "How Many of You Equal a Blue Whale? Human-to-Animal Scale Calculator — Animal Size",
+  description: "Enter your height, weight, and running speed to see yourself to scale next to 112 animals, calculate weight equivalents, and check which wildlife you could outrun.",
+  canonicalPath: "/calculators/human-scale/",
+  depth: 2,
+  ogImage: "img/og/home.png",
+  bodyHtml: interactive.renderCalculatorBody("en", "../../"),
+  extraScripts: `<script src="../../${asset("js/calculator.js")}"></script>`
+}));
+
+// 5f. Build German /de/ mirror with bidirectional hreflang
+const deCount = buildDe({
+  animals, validComparisons, collections, BY_ID, ANIMAL_IMAGES, searchNames, scaleCompareSvg, writeOut, site, sitemapUrls, asset, analyticsTag
+});
+
 // 6. Sitemap & robots.txt
 const lastmod = new Date().toISOString().slice(0, 10);
 function sitemapPriority(url) {
   const p = url.replace(site.domain, "");
-  if (p === "/") return "1.0";
-  if (["/animals/", "/compare/", "/groups/", "/guides/", "/posters/", "/speed/"].includes(p)) return "0.85";
+  if (p === "/" || p === "/de/") return "1.0";
+  if (["/animals/", "/compare/", "/groups/", "/guides/", "/posters/", "/speed/", "/quiz/", "/calculators/human-scale/", "/de/tiere/", "/de/vergleich/", "/de/gruppen/", "/de/poster/", "/de/quiz/", "/de/rechner/", "/de/geschwindigkeit/"].includes(p)) return "0.85";
   if (p.startsWith("/guides/")) return "0.85";
-  if (p.startsWith("/groups/") || p.startsWith("/posters/")) return "0.8";
-  if (p.startsWith("/animals/") || p.startsWith("/compare/")) return "0.75";
+  if (p.startsWith("/groups/") || p.startsWith("/posters/") || p.startsWith("/de/gruppen/") || p.startsWith("/de/poster/")) return "0.8";
+  if (p.startsWith("/animals/") || p.startsWith("/compare/") || p.startsWith("/de/tiere/") || p.startsWith("/de/vergleich/")) return "0.75";
   return "0.5";
 }
 writeOut(
@@ -833,4 +892,4 @@ writeOut(
 );
 writeOut("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 
-console.log(`Built animalsize.com: ${animals.length} animal pages, ${validComparisons.length} comparison pages, ${groupCount} groups, ${guideCount} guides, ${posterCount} posters, speed race, about, sitemap (${sitemapUrls.length} URLs).`);
+console.log(`Built animalsize.com: ${animals.length} animals, ${validComparisons.length} matchups, ${groupCount} groups, ${guideCount} guides, ${posterCount} posters, quiz, calculator, ${deCount} /de/ pages, sitemap (${sitemapUrls.length} URLs).`);

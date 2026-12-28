@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Many of You Equal a Blue Whale? Human-to-Animal Scale Calculator — Animal Size</title>
+  <meta name="description" content="Enter your height, weight, and running speed to see yourself to scale next to 112 animals, calculate weight equivalents, and check which wildlife you could outrun." />
+  <link rel="canonical" href="https://animalsize.com/calculators/human-scale/" />
+  <link rel="alternate" hreflang="en" href="https://animalsize.com/calculators/human-scale/" />
+  <link rel="alternate" hreflang="de" href="https://animalsize.com/de/rechner/" />
+  <link rel="alternate" hreflang="x-default" href="https://animalsize.com/calculators/human-scale/" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Animal Size" />
+  <meta property="og:url" content="https://animalsize.com/calculators/human-scale/" />
+  <meta property="og:title" content="How Many of You Equal a Blue Whale? Human-to-Animal Scale Calculator — Animal Size" />
+  <meta property="og:description" content="Enter your height, weight, and running speed to see yourself to scale next to 112 animals, calculate weight equivalents, and check which wildlife you could outrun." />
+  <meta property="og:image" content="https://animalsize.com/img/og/home.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  
+  <meta name="theme-color" content="#0b1c32" />
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/styles.css?v=d7a59163" />
+  <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"2e89bffb6692479185a73411b20eda0d","spa":false}'></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="identity">
+        <a class="brand" href="../../"><img src="../../img/star.svg" width="32" height="32" alt="" />Animal Size</a>
+        <details class="family">
+          <summary>An Explain my World project</summary>
+          <nav aria-label="Explore our world">
+            <strong>Explore our world</strong>
+            <a href="https://www.explainmyworld.com/en/">Explain my World</a>
+        <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
+        <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
+        <a href="https://dogsizecomparison.com">Dog Size Comparison</a>
+        <a href="../../calculators/human-scale/">Human-to-Animal Calculator</a>
+          </nav>
+        </details>
+      </div>
+      <button type="button" class="menu-btn" aria-controls="sections" aria-expanded="false">Menu</button>
+      <nav class="topnav" id="sections" aria-label="Main">
+        <a href="../../">Size Tool</a>
+        <a href="../../animals/">Animals</a>
+        <a href="../../compare/">Matchups</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../posters/">Posters</a>
+        <a href="../../quiz/">Quiz</a>
+        <a href="../../speed/">Speed Race</a>
+        <a class="lang-switch" href="../../de/rechner/" hreflang="de" title="Auf Deutsch ansehen">DE</a>
+      </nav>
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="nav-search" aria-label="Jump to animal" type="search" placeholder="Jump to animal…" autocomplete="off" />
+        <ul id="nav-results" class="quick-results" aria-label="Animal search results" hidden></ul>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+    </div>
+  </header>
+  
+    <header class="site-header"><div class="wrap">
+      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../../">Animal Size</a> · Calculator</div>
+      <h1>How Many of You Equal a Blue Whale? (Human-to-Animal Calculator)</h1>
+      <p class="lede">Enter your height, weight, and running speed to stand to scale next to all 112 animals, see how many of you equal an Elephant or Blue Whale, and test which animals you could actually outrun.</p>
+    </div></header>
+    <main id="main" class="wrap">
+      <section class="panel">
+        <div class="calc-grid">
+          <div class="control">
+            <label class="control-label" for="calc-h">Your Height</label>
+            <input type="range" id="calc-h" min="100" max="215" value="175" step="1" />
+            <output id="calc-h-out" style="font-weight:700;font-size:14px;">175 cm (5 ft 9 in)</output>
+          </div>
+          <div class="control">
+            <label class="control-label" for="calc-w">Your Weight</label>
+            <input type="range" id="calc-w" min="20" max="160" value="75" step="1" />
+            <output id="calc-w-out" style="font-weight:700;font-size:14px;">75 kg (165 lb)</output>
+          </div>
+          <div class="control">
+            <label class="control-label" for="calc-s">Your Sprint Speed</label>
+            <input type="range" id="calc-s" min="8" max="45" value="22" step="1" />
+            <output id="calc-s-out" style="font-weight:700;font-size:14px;">22 km/h (14 mph)</output>
+          </div>
+          <div class="control">
+            <label class="control-label" for="calc-animal">Compare With Animal</label>
+            <select id="calc-animal" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);"></select>
+          </div>
+        </div>
+        <div class="presets" style="margin-top:12px;">
+          <button type="button" data-calc-preset="blue-whale">Blue Whale</button><button type="button" data-calc-preset="tyrannosaurus-rex">T. rex</button><button type="button" data-calc-preset="african-bush-elephant">Elephant</button><button type="button" data-calc-preset="giraffe">Giraffe</button><button type="button" data-calc-preset="polar-bear">Polar Bear</button><button type="button" data-calc-preset="ostrich">Ostrich</button><button type="button" data-calc-preset="bee-hummingbird">Bee Hummingbird</button>
+        </div>
+      </section>
+
+      <section class="stage-card">
+        <div class="stage-meta">
+          <span>You drawn strictly to scale next to your chosen animal</span>
+          <a class="btn-ghost" href="../../">Open full Size Tool →</a>
+        </div>
+        <svg id="calc-stage" viewBox="0 0 760 290" style="width:100%;height:auto;display:block;"></svg>
+      </section>
+
+      <section class="card">
+        <h2>Weight Equivalents: How Many of You?</h2>
+        <div class="ratio-grid" id="calc-equiv-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Could You Outrun It? (100 m Sprint Check)</h2>
+        <p class="muted" style="margin:0 0 10px;font-size:13.5px;">An average adult sprints ~22–24 km/h (14–15 mph), while Usain Bolt peaked at 44.7 km/h (27.8 mph).</p>
+        <div class="table-wrap">
+          <table class="specs">
+            <thead><tr><th>Animal</th><th>Top Speed</th><th>Verdict</th><th>100 m Margin</th></tr></thead>
+            <tbody id="calc-outrun-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card prose">
+        <h2>How the Human-to-Animal Scale Works</h2>
+        <p>Every calculation uses typical wild adult male midpoints from our 112-species catalog. Quadrupeds scale by shoulder height, upright animals like giraffes and ostriches by total height, and marine or crawling giants by body length.</p>
+      </section>
+    </main>
+  
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div>
+        <a class="brand" href="https://www.explainmyworld.com/en/"><img src="../../img/star.svg" width="28" height="28" alt="" />Explain my World</a>
+        <p>Complex things, simply shown.</p>
+        <div class="app-promo">
+          <img src="../../img/app-space-160.webp" width="56" height="56" alt="" loading="lazy" />
+          <div>
+            <strong>Explain my World: Space</strong>
+            <p>Fly through the solar system and peek inside a planet. For ages 5–10, offline, no ads. For iPad, iPhone and Mac.</p>
+            <a class="store-btn" href="https://apps.apple.com/app/apple-store/id6845380141?pt=127791179&amp;ct=animalsize-web&amp;mt=8">View on the App Store <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Animal Size">
+        <strong>Animal Size</strong>
+        <a href="../../">Size Tool</a>
+        <a href="../../animals/">Animals</a>
+        <a href="../../compare/">Matchups</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../posters/">Posters</a>
+        <a href="../../quiz/">Quiz</a>
+        <a href="../../speed/">Speed Race</a>
+      </nav>
+      <nav aria-label="Explore our world">
+        <strong>Explore our world</strong>
+        <a href="https://www.explainmyworld.com/en/">Explain my World</a>
+        <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
+        <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
+        <a href="https://dogsizecomparison.com">Dog Size Comparison</a>
+        <a href="../../calculators/human-scale/">Human-to-Animal Calculator</a>
+      </nav>
+    </div>
+    <div class="wrap credits">
+      <span>© 2026 MILIVON · animalsize.com</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../../calculators/human-scale/">Human-Scale Calculator</a>
+        <a href="../../de/" hreflang="de">Deutsch</a>
+        <a href="../../about/">About &amp; Data</a>
+        <a href="../../legal-notice/">Legal Notice &amp; Privacy</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../../js/animals-data.js?v=c3195f3c"></script>
+  <script src="../../js/animal-images.js?v=03a60cb3"></script>
+  <script src="../../js/animal-renderer.js?v=7e95efc7"></script>
+  <script src="../../js/site.js?v=56c6e639"></script>
+  <script src="../../js/calculator.js?v=d67f060a"></script>
+</body>
+</html>

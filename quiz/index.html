@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animal Size Quiz: Which Is Heavier? &amp; Daily Scale Challenge — Animal Size</title>
+  <meta name="description" content="Play the Animal Size Quiz: pick the heavier animal in a fast visual showdown, or play the Daily 5 Scale It! drag-to-scale challenge next to a human." />
+  <link rel="canonical" href="https://animalsize.com/quiz/" />
+  <link rel="alternate" hreflang="en" href="https://animalsize.com/quiz/" />
+  <link rel="alternate" hreflang="de" href="https://animalsize.com/de/quiz/" />
+  <link rel="alternate" hreflang="x-default" href="https://animalsize.com/quiz/" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Animal Size" />
+  <meta property="og:url" content="https://animalsize.com/quiz/" />
+  <meta property="og:title" content="Animal Size Quiz: Which Is Heavier? &amp; Daily Scale Challenge — Animal Size" />
+  <meta property="og:description" content="Play the Animal Size Quiz: pick the heavier animal in a fast visual showdown, or play the Daily 5 Scale It! drag-to-scale challenge next to a human." />
+  <meta property="og:image" content="https://animalsize.com/img/og/home.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  
+  <meta name="theme-color" content="#0b1c32" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css?v=d7a59163" />
+  <script>try{var t=localStorage.getItem("as_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"2e89bffb6692479185a73411b20eda0d","spa":false}'></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="identity">
+        <a class="brand" href="../"><img src="../img/star.svg" width="32" height="32" alt="" />Animal Size</a>
+        <details class="family">
+          <summary>An Explain my World project</summary>
+          <nav aria-label="Explore our world">
+            <strong>Explore our world</strong>
+            <a href="https://www.explainmyworld.com/en/">Explain my World</a>
+        <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
+        <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
+        <a href="https://dogsizecomparison.com">Dog Size Comparison</a>
+        <a href="../calculators/human-scale/">Human-to-Animal Calculator</a>
+          </nav>
+        </details>
+      </div>
+      <button type="button" class="menu-btn" aria-controls="sections" aria-expanded="false">Menu</button>
+      <nav class="topnav" id="sections" aria-label="Main">
+        <a href="../">Size Tool</a>
+        <a href="../animals/">Animals</a>
+        <a href="../compare/">Matchups</a>
+        <a href="../guides/">Guides</a>
+        <a href="../posters/">Posters</a>
+        <a href="../quiz/" aria-current="page">Quiz</a>
+        <a href="../speed/">Speed Race</a>
+        <a class="lang-switch" href="../de/quiz/" hreflang="de" title="Auf Deutsch ansehen">DE</a>
+      </nav>
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.13l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="nav-search" aria-label="Jump to animal" type="search" placeholder="Jump to animal…" autocomplete="off" />
+        <ul id="nav-results" class="quick-results" aria-label="Animal search results" hidden></ul>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+    </div>
+  </header>
+  
+    <header class="site-header"><div class="wrap">
+      <div class="muted" style="font-size:13px;margin-bottom:6px;"><a href="../">Animal Size</a> · Interactive Game</div>
+      <h1>Animal Size Quiz: Which Is Bigger?</h1>
+      <p class="lede">Test your sense of real animal scale in two modes: pick the heavier animal in a fast showdown, or drag to scale wildlife accurately next to a 175 cm human in the Daily Challenge.</p>
+    </div></header>
+    <main id="main" class="wrap">
+      <section class="panel">
+        <div class="quiz-top">
+          <div class="seg" id="quiz-mode-seg" role="group" aria-label="Game mode">
+            <button type="button" data-mode="which" aria-pressed="true">1. Which Is Heavier?</button>
+            <button type="button" data-mode="scale" aria-pressed="false">2. Scale It! (Daily Challenge)</button>
+          </div>
+          <div class="quiz-scorebar">
+            <span>Streak: <strong id="q-streak">0</strong></span>
+            <span>Best: <strong id="q-best">0</strong></span>
+          </div>
+        </div>
+
+        <div id="quiz-which">
+          <p style="font-weight:700;font-size:17px;margin:14px 0 12px;">Which animal is heavier on average (typical adult male)?</p>
+          <div class="quiz-pair" id="q-pair"></div>
+          <div id="q-feedback" class="quiz-feedback" hidden></div>
+          <svg id="q-reveal-svg" style="width:100%;height:auto;display:block;margin-top:12px;" hidden></svg>
+          <div style="margin-top:12px;text-align:center;">
+            <button type="button" class="btn" id="q-next" hidden>Next matchup →</button>
+          </div>
+        </div>
+
+        <div id="quiz-scale" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 10px;">
+            <div class="seg" id="scale-var-seg" role="group">
+              <button type="button" data-var="daily" aria-pressed="true">Daily 5</button>
+              <button type="button" data-var="endless" aria-pressed="false">Random 5</button>
+            </div>
+            <strong id="s-meta" class="muted" style="font-size:14px;"></strong>
+          </div>
+          <p id="s-prompt" style="font-weight:700;font-size:16px;margin:0 0 10px;"></p>
+          <svg id="s-svg" style="width:100%;height:auto;display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;"></svg>
+          <div class="scale-controls">
+            <label for="s-slider" style="font-weight:700;font-size:13.5px;">Resize animal</label>
+            <input type="range" id="s-slider" min="30" max="500" value="150" step="1" />
+            <output id="s-slider-out" style="min-width:110px;text-align:right;font-weight:700;">?</output>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn" id="s-lock">Lock In Guess</button>
+            <button type="button" class="btn" id="s-next" hidden>Next Animal →</button>
+          </div>
+          <div id="s-feedback" class="quiz-feedback" hidden></div>
+          <div id="s-summary" class="card" style="margin-top:14px;text-align:center;" hidden></div>
+        </div>
+      </section>
+
+      <section class="card prose">
+        <h2>How the Animal Size Quiz Works</h2>
+        <p>Humans are surprisingly bad at judging wildlife scale: a bull Moose outweighs a Grizzly Bear, a Jaguar outweighs a Cheetah, and a Polar Bear is nearly twice as heavy as an inland Grizzly. Mode 1 pairs species within a tricky 1.2×–4× weight range so every round is a real test.</p>
+        <p>In Scale It!, drag the slider until the animal looks accurately sized beside a 175 cm (5 ft 9 in) human. The Daily 5 gives everyone the exact same five animals each calendar day, complete with a shareable emoji scorecard.</p>
+      </section>
+    </main>
+  
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div>
+        <a class="brand" href="https://www.explainmyworld.com/en/"><img src="../img/star.svg" width="28" height="28" alt="" />Explain my World</a>
+        <p>Complex things, simply shown.</p>
+        <div class="app-promo">
+          <img src="../img/app-space-160.webp" width="56" height="56" alt="" loading="lazy" />
+          <div>
+            <strong>Explain my World: Space</strong>
+            <p>Fly through the solar system and peek inside a planet. For ages 5–10, offline, no ads. For iPad, iPhone and Mac.</p>
+            <a class="store-btn" href="https://apps.apple.com/app/apple-store/id6845380141?pt=127791179&amp;ct=animalsize-web&amp;mt=8">View on the App Store <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Animal Size">
+        <strong>Animal Size</strong>
+        <a href="../">Size Tool</a>
+        <a href="../animals/">Animals</a>
+        <a href="../compare/">Matchups</a>
+        <a href="../guides/">Guides</a>
+        <a href="../posters/">Posters</a>
+        <a href="../quiz/" aria-current="page">Quiz</a>
+        <a href="../speed/">Speed Race</a>
+      </nav>
+      <nav aria-label="Explore our world">
+        <strong>Explore our world</strong>
+        <a href="https://www.explainmyworld.com/en/">Explain my World</a>
+        <a href="https://www.explainmyworld.com/en/explore/">Explore topics</a>
+        <a href="https://www.explainmyworld.com/en/tools/">Interactive tools</a>
+        <a href="https://dogsizecomparison.com">Dog Size Comparison</a>
+        <a href="../calculators/human-scale/">Human-to-Animal Calculator</a>
+      </nav>
+    </div>
+    <div class="wrap credits">
+      <span>© 2026 MILIVON · animalsize.com</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../calculators/human-scale/">Human-Scale Calculator</a>
+        <a href="../de/" hreflang="de">Deutsch</a>
+        <a href="../about/">About &amp; Data</a>
+        <a href="../legal-notice/">Legal Notice &amp; Privacy</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../js/animals-data.js?v=c3195f3c"></script>
+  <script src="../js/animal-images.js?v=03a60cb3"></script>
+  <script src="../js/animal-renderer.js?v=7e95efc7"></script>
+  <script src="../js/site.js?v=56c6e639"></script>
+  <script src="../js/quiz.js?v=f8f99814"></script>
+</body>
+</html>

@@ -13,10 +13,12 @@ const cards = {
   runners: ["greyhound", "Dog Size Comparison", dogs + "speed/?b=beagle,whippet,greyhound&x=none", "How fast is a Greyhound next to a Whippet and a Beagle?"],
   story: ["northwestern-wolf", "Explain my World", world + "knowledge/how-wolves-became-dogs/", "How did wolves become dogs?"],
   giants: ["giraffe", "Animal Size", "/?a=giraffe,african-bush-elephant", "Which stands taller, a giraffe or an elephant?"],
-  posters: ["ostrich", "Animal Size · Posters", "/posters/", "Download to-scale animal posters & wildlife lineups"]
+  posters: ["ostrich", "Animal Size · Posters", "/posters/", "Download to-scale animal posters & wildlife lineups"],
+  quiz: ["polar-bear", "Animal Size · Quiz", "/quiz/", "Play the Daily Animal Size & Scale Challenge"],
+  calc: ["blue-whale", "Animal Size · Calculator", "/calculators/human-scale/", "How many of you equal a Blue Whale?"]
 };
 const journeys = {
-  "/": ["posters", "whale", "race", "breeds", "worksheet", "dinosaur", "atlas"],
+  "/": ["quiz", "calc", "posters", "whale", "race", "breeds", "worksheet", "dinosaur", "atlas"],
   "/speed/": ["runners", "wolf"],
   "blue-whale": ["whale", "worksheet", "atlas"],
   "tyrannosaurus-rex": ["dinosaur", "fossils"],
